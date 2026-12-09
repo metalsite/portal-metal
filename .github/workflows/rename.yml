@@ -1,0 +1,26 @@
+name: Rename portal to index
+
+on:
+  push:
+    paths:
+      - '.github/workflows/rename.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename file and remove this workflow
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ ! -f portal-metal.html ]; then echo "Nothing to rename"; exit 0; fi
+          git mv portal-metal.html index.html
+          rm -rf .github
+          git add -A
+          git commit -m "Rename portal-metal.html to index.html"
+          git push
