@@ -348,13 +348,28 @@
       .atlas-map-wrap{
         position:relative; border:1px solid var(--line); border-radius:18px; overflow:hidden;
         background:radial-gradient(120% 140% at 50% 0%, #17171b 0%, #0c0c0e 60%, #070708 100%);
+        /* Caixa travada na proporção exata do viewBox (1000×460): fundo, massas
+           continentais e contornos interativos vivem no mesmo sistema de
+           coordenadas, sem object-fit, recorte ou escala independente. */
+        aspect-ratio:1000 / 460;
       }
-      .atlas-map-wrap svg{ display:block; width:100%; height:auto; touch-action:none; cursor:grab; }
+      .atlas-map-wrap svg{ display:block; width:100%; height:100%; touch-action:none; cursor:grab; }
       .atlas-map-wrap svg.dragging{ cursor:grabbing; }
-      .cont-path{ fill:#26262c; stroke:#45454e; stroke-width:1.4; transition:fill .18s ease; cursor:pointer; }
-      .cont-path:hover, .cont-path.hot{ fill:var(--red-dark); stroke:var(--red-ink); }
+      /* As massas continentais e os contornos interativos são os MESMOS
+         elementos <path>: desenho e área clicável nunca se desalinham.
+         Traço fino (1.1) para não esconder o limite real da costa, com o
+         brilho neon vermelho discreto já aprovado. */
+      .cont-path{
+        fill:#26262c; stroke:#93343a; stroke-width:1.1; stroke-linejoin:round; stroke-linecap:round;
+        filter:drop-shadow(0 0 2px rgba(210,31,38,.35));
+        transition:fill .18s ease, stroke .18s ease, filter .18s ease; cursor:pointer;
+      }
+      .cont-path:hover, .cont-path.hot{
+        fill:var(--red-dark); stroke:var(--red-ink);
+        filter:drop-shadow(0 0 7px rgba(255,42,48,.9));
+      }
       .cont-path.no-bands{ cursor:default; }
-      .cont-path.no-bands:hover{ fill:#26262c; stroke:#45454e; }
+      .cont-path.no-bands:hover{ fill:#26262c; stroke:#93343a; filter:drop-shadow(0 0 2px rgba(210,31,38,.35)); }
       .scene-dot{ fill:var(--red); stroke:#ffb3b5; stroke-width:.8; pointer-events:none; }
       .map-tip{
         position:absolute; z-index:3; pointer-events:none; display:none;
@@ -944,26 +959,30 @@
         </div>
 
         <div class="atlas-map-wrap" id="atlas-map-wrap">
-          <svg id="atlas-map" viewBox="0 0 1000 460" role="group" aria-label="Mapa-múndi interativo do thrash metal. Toque em um continente para filtrar o atlas.">
+          <!-- viewBox 1000×460 em projeção equiretangular: x = (lon+180)·1000/360,
+               y = (90−lat)·460/180. Grade, massas, contornos, pontos de cena e
+               marcadores de país (COORDS no script) usam TODOS este mesmo sistema,
+               recalibrados ponto a ponto sobre as costas reais de cada continente. -->
+          <svg id="atlas-map" viewBox="0 0 1000 460" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Mapa-múndi interativo do thrash metal. Toque em um continente para filtrar o atlas.">
             <g stroke="#232329" stroke-width="1" aria-hidden="true">
               <path d="M0 76 H1000 M0 153 H1000 M0 230 H1000 M0 306 H1000 M0 383 H1000" fill="none"/>
               <path d="M125 0 V460 M250 0 V460 M375 0 V460 M500 0 V460 M625 0 V460 M750 0 V460 M875 0 V460" fill="none"/>
             </g>
-            <path class="cont-path" data-cont="na" d="M58 92 L148 52 L262 46 L332 68 L356 108 L326 148 L306 168 L292 206 L258 236 L238 262 L208 252 L192 214 L152 200 L118 168 L88 140 L56 122 Z M96 60 L150 40 L168 58 L130 84 L94 82 Z"/>
-            <path class="cont-path" data-cont="ca" d="M206 250 L240 260 L252 288 L240 306 L216 288 L198 268 Z"/>
-            <path class="cont-path" data-cont="sa" d="M248 292 L302 272 L344 300 L350 352 L322 414 L292 444 L266 402 L250 344 Z"/>
-            <path class="cont-path" data-cont="eu" d="M462 58 L560 50 L606 88 L584 132 L544 144 L524 118 L498 144 L472 120 L452 92 Z M448 66 L472 54 L480 84 L456 92 Z M540 30 L596 26 L606 52 L556 58 Z"/>
-            <path class="cont-path" data-cont="af" d="M468 168 L562 158 L614 200 L604 282 L562 344 L512 334 L476 272 L458 212 Z"/>
-            <path class="cont-path" data-cont="as" d="M606 52 L762 42 L884 68 L926 118 L874 162 L836 150 L806 204 L762 192 L744 148 L684 162 L642 130 L602 108 Z M800 196 L826 190 L824 226 L802 224 Z M742 128 L772 118 L778 140 L748 148 Z"/>
-            <path class="cont-path" data-cont="oc" d="M818 300 L902 288 L946 318 L924 362 L852 364 L814 336 Z M934 372 L962 366 L964 384 L938 388 Z"/>
-            <path class="cont-path no-bands" data-cont="an" d="M40 430 L960 430 L960 452 L40 452 Z"/>
+            <path class="cont-path" data-cont="na" d="M30 78 L52 62 L95 52 L150 46 L205 47 L238 58 L262 52 L282 66 L306 60 L334 76 L324 96 L312 110 L300 124 L296 138 L286 152 L279 171 L269 160 L253 151 L234 156 L226 170 L240 188 L222 190 L206 184 L196 164 L186 146 L172 132 L158 126 L150 108 L132 96 L108 86 L72 88 L46 92 Z M352 50 L378 34 L402 32 L416 46 L408 70 L384 84 L360 72 L348 58 Z M260 175 L288 169 L290 175 L264 181 Z"/>
+            <path class="cont-path" data-cont="ca" d="M218 182 L246 187 L264 195 L280 200 L294 208 L290 221 L268 217 L247 208 L228 200 L213 194 Z"/>
+            <path class="cont-path" data-cont="sa" d="M288 214 C300 207 318 203 336 202 C352 203 362 209 368 221 C374 233 388 243 402 252 C404 264 398 276 388 287 C376 299 360 305 350 314 C342 322 334 336 326 350 C320 361 314 369 307 373 C300 364 295 348 293 328 C291 305 289 282 283 262 C279 248 277 234 279 222 C281 217 284 215 288 214 Z"/>
+            <path class="cont-path" data-cont="eu" d="M472 128 L479 115 L491 111 L498 101 L514 97 L524 88 L538 72 L556 54 L580 50 L602 58 L612 78 L600 100 L584 112 L574 124 L562 140 L560 146 L552 130 L540 121 L524 113 L509 117 L497 123 L484 135 L473 138 Z M482 72 L497 63 L503 76 L495 94 L483 91 L478 81 Z M461 75 L474 71 L477 83 L465 87 L459 82 Z M526 122 L540 124 L554 138 L558 148 L549 150 L537 136 L527 130 Z"/>
+            <path class="cont-path" data-cont="af" d="M472 143 C492 140 520 140 545 142 C565 144 582 147 592 155 C599 163 601 173 610 185 C620 192 634 197 641 203 C634 214 624 226 615 241 C608 256 604 274 595 293 C588 305 580 313 568 317 C558 318 550 306 544 290 C538 272 534 252 525 236 C518 226 508 219 497 218 C486 217 476 212 468 202 C459 193 453 181 457 166 C460 154 464 147 472 143 Z M617 261 L631 256 L637 274 L628 296 L615 283 Z"/>
+            <path class="cont-path" data-cont="as" d="M598 74 L640 56 L700 46 L770 43 L840 48 L892 58 L918 76 L908 100 L884 116 L862 128 L844 138 L824 156 L804 170 L786 184 L776 200 L778 216 L766 230 L756 250 L748 232 L740 214 L726 194 L708 178 L692 196 L676 222 L668 250 L676 254 L690 230 L706 204 L722 190 L712 170 L686 164 L656 168 L640 180 L622 198 L606 204 L598 188 L596 166 L588 146 L596 124 L594 98 Z M868 118 C878 106 890 100 898 106 C900 118 892 132 882 140 C874 134 866 128 868 118 Z M764 238 C780 232 798 232 808 240 C800 250 778 254 766 248 Z M816 240 C832 234 850 234 856 242 C848 252 826 256 818 250 Z M830 162 L842 160 L844 173 L832 175 Z M834 182 L846 176 L852 192 L842 206 L834 196 Z M838 132 L856 130 L858 146 L846 156 L836 146 Z"/>
+            <path class="cont-path" data-cont="oc" d="M819 283 L838 267 L866 260 L891 263 L909 275 L923 294 L917 316 L894 329 L864 332 L838 323 L821 305 Z M905 337 L920 335 L919 348 L904 348 Z M870 239 L906 231 L917 245 L881 253 Z M960 320 L972 328 L966 344 L950 340 L952 326 Z M936 356 L950 351 L953 366 L938 371 Z"/>
+            <path class="cont-path no-bands" data-cont="an" d="M30 430 C220 421 420 427 640 421 C780 418 900 423 970 429 L970 452 L30 452 Z"/>
             <g aria-hidden="true">
-              <circle class="scene-dot" cx="150" cy="150" r="4"/><circle class="scene-dot" cx="128" cy="176" r="4"/>
-              <circle class="scene-dot" cx="300" cy="140" r="4"/><circle class="scene-dot" cx="520" cy="105" r="4"/>
-              <circle class="scene-dot" cx="468" cy="82" r="4"/><circle class="scene-dot" cx="300" cy="330" r="4"/>
-              <circle class="scene-dot" cx="282" cy="318" r="4"/><circle class="scene-dot" cx="845" cy="120" r="4"/>
-              <circle class="scene-dot" cx="520" cy="250" r="4"/><circle class="scene-dot" cx="880" cy="325" r="4"/>
-              <circle class="scene-dot" cx="215" cy="272" r="4"/><circle class="scene-dot" cx="760" cy="170" r="4"/>
+              <circle class="scene-dot" cx="184" cy="129" r="4"/><circle class="scene-dot" cx="190" cy="141" r="4"/>
+              <circle class="scene-dot" cx="294" cy="126" r="4"/><circle class="scene-dot" cx="520" cy="100" r="4"/>
+              <circle class="scene-dot" cx="494" cy="86" r="4"/><circle class="scene-dot" cx="378" cy="281" r="4"/>
+              <circle class="scene-dot" cx="369" cy="291" r="4"/><circle class="scene-dot" cx="886" cy="128" r="4"/>
+              <circle class="scene-dot" cx="578" cy="296" r="4"/><circle class="scene-dot" cx="919" cy="310" r="4"/>
+              <circle class="scene-dot" cx="267" cy="205" r="4"/><circle class="scene-dot" cx="717" cy="176" r="4"/>
             </g>
           </svg>
           <div class="map-tools" aria-label="Ferramentas do mapa">
@@ -1715,20 +1734,22 @@
           "Alemanha": '<a href="https://metalsite.github.io/kreator/" target="_blank" rel="noopener">Fã site do Kreator</a>',
           "Brasil": '<a href="#banda-sepultura">Sepultura no portal — Beneath the Remains e Arise com player</a>'
         };
-        /* Posições aproximadas dos países no mapa esquemático (viewBox 1000×460) */
+        /* Posições dos países no MESMO sistema do mapa (viewBox 1000×460,
+           projeção equiretangular) — recalibradas para cair sobre a massa
+           continental de cada país nos contornos corrigidos acima. */
         var COORDS = {
-          "Canadá": [232, 92], "Estados Unidos": [212, 142], "México": [200, 224], "Costa Rica": [219, 273],
-          "Colômbia": [260, 298], "Peru": [272, 330], "Brasil": [308, 344], "Chile": [270, 384],
-          "Argentina": [288, 398], "Uruguai": [300, 386], "Reino Unido": [466, 80], "Dinamarca": [522, 84],
-          "Suécia": [546, 68], "Alemanha": [520, 104], "Países Baixos": [510, 98], "Bélgica": [508, 108],
-          "França": [498, 122], "Espanha": [486, 134], "Portugal": [476, 130], "Suíça": [516, 118],
-          "Itália": [524, 130], "Áustria": [532, 116], "Polônia": [550, 100], "República Tcheca": [540, 108],
-          "Hungria": [544, 118], "Grécia": [554, 140], "Finlândia": [556, 62], "Noruega": [528, 62],
-          "Rússia": [648, 78], "Ucrânia": [572, 104], "Turquia": [576, 140], "Israel": [580, 168],
-          "Egito": [566, 192], "África do Sul": [536, 302], "Botsuana": [526, 284], "Madagascar": [584, 282],
-          "Índia": [700, 168], "China": [778, 138], "Taiwan": [816, 160], "Coreia do Sul": [830, 132],
-          "Japão": [852, 116], "Tailândia": [764, 178], "Malásia": [776, 202], "Singapura": [782, 210],
-          "Indonésia": [798, 222], "Filipinas": [820, 176], "Austrália": [884, 326], "Nova Zelândia": [950, 380]
+          "Canadá": [206, 84], "Estados Unidos": [228, 128], "México": [217, 171], "Costa Rica": [267, 205],
+          "Colômbia": [294, 220], "Peru": [292, 253], "Brasil": [356, 256], "Chile": [303, 314],
+          "Argentina": [322, 319], "Uruguai": [344, 314], "Reino Unido": [492, 84], "Dinamarca": [528, 87],
+          "Suécia": [550, 72], "Alemanha": [528, 100], "Países Baixos": [514, 97], "Bélgica": [511, 102],
+          "França": [506, 110], "Espanha": [489, 128], "Portugal": [478, 130], "Suíça": [522, 110],
+          "Itália": [540, 132], "Áustria": [539, 110], "Polônia": [553, 97], "República Tcheca": [542, 102],
+          "Hungria": [553, 110], "Grécia": [561, 132], "Finlândia": [569, 66], "Noruega": [545, 68],
+          "Rússia": [700, 76], "Ucrânia": [589, 105], "Turquia": [597, 130], "Israel": [597, 151],
+          "Egito": [583, 161], "África do Sul": [569, 304], "Botsuana": [567, 286], "Madagascar": [626, 278],
+          "Índia": [695, 205], "China": [792, 141], "Taiwan": [836, 167], "Coreia do Sul": [850, 145],
+          "Japão": [886, 122], "Tailândia": [781, 192], "Malásia": [762, 232], "Singapura": [764, 243],
+          "Indonésia": [797, 245], "Filipinas": [839, 197], "Austrália": [872, 294], "Nova Zelândia": [958, 334]
         };
         function flagOf(code) {
           if (!code || code.length !== 2) return "";
