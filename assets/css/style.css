@@ -558,13 +558,35 @@ li.playing .t-name{ color:#fff; font-weight:600; }
 .scene ol b{ color:var(--gold); font-family:"Barlow Condensed", sans-serif; margin-right:8px; }
 .scene ol li{ display:grid; gap:6px; }
 .scene-album{ display:flex; flex-wrap:wrap; align-items:baseline; min-width:0; }
-.scene-full-btn{
+.scene-full-btn, .full-album-btn{
   justify-self:start; cursor:pointer; font-family:inherit; font-size:.72rem; font-weight:700;
   letter-spacing:.06em; text-transform:uppercase; color:#fff; background:var(--red);
   border:1px solid var(--red-dark); border-radius:999px; padding:6px 12px; min-height:32px;
 }
-.scene-full-btn:hover{ background:var(--red-dark); }
-.scene-full-btn[aria-expanded="true"]{ background:var(--red-dark); border-color:var(--red); }
+.scene-full-btn:hover, .full-album-btn:hover{ background:var(--red-dark); }
+.scene-full-btn[aria-expanded="true"], .full-album-btn[aria-expanded="true"]{ background:var(--red-dark); border-color:var(--red); }
+
+/* Botão "▶ full album" ao lado de todo álbum citado no portal
+   (cards, Mais thrash, países, ficha, show e Clássicos) */
+.full-album-btn{ margin-left:8px; vertical-align:middle; }
+.band .albums li, .more-albums li{
+  display:inline-flex; align-items:center; flex-wrap:wrap; gap:2px 0;
+}
+.band .albums li.has-video, .more-albums li.has-video{
+  flex-basis:100%; border-radius:14px; padding:10px 12px;
+}
+.band .albums .clip-panel, .more-albums .clip-panel,
+.pick ol .clip-panel, .sched .clip-panel, .calbums .clip-panel{
+  flex-basis:100%; width:100%;
+}
+.pick ol li{ flex-wrap:wrap; }
+.sched li{ flex-wrap:wrap; }
+.country-info .calbums li, .band-sheet .calbums li{ margin-bottom:8px; }
+.band-sheet .calbums{ margin:10px 0 0; padding-left:18px; }
+.album-full{ margin:12px 0 4px; }
+.album-full .full-album-btn{ margin-left:0; }
+.site-offers .full-album-btn{ margin-left:8px; }
+.site-offers li.has-video .clip-panel{ width:100%; }
 .scene .clip-panel{ margin-top:2px; }
 .scene .clip-panel-head{ font-size:.86rem; }
 
