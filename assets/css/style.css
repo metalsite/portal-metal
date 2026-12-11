@@ -514,6 +514,8 @@ li.playing .t-name{ color:#fff; font-weight:600; }
 .band-sheet .clip-list a{ color:var(--red-ink); font-weight:600; text-decoration:none; }
 .band-sheet .clip-list a:hover{ text-decoration:underline; }
 .band-sheet .clip-title{ margin:18px 0 0; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--faint); font-weight:600; }
+.tagchip.clipchip{ border-color:var(--red-dark); color:var(--red-ink); background:rgba(210,31,38,.1); }
+.band-sheet .clip-chan{ color:var(--faint); font-size:.8rem; }
 
 /* ---------- Cenas lendárias ---------- */
 .scenes{ display:grid; grid-template-columns:repeat(3, 1fr); gap:22px; }
