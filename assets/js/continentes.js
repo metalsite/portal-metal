@@ -3,10 +3,13 @@
    (flag-icons, códigos ISO 3166-1 alpha-2, sem emojis) antes do nome da
    banda e na ficha individual, painel de cada país (cena, cidades,
    álbuns representativos, músicas e a lista de bandas — sem
-   quantidade nem links de vídeos) e ficha da banda, onde os
-   videoclipes oficiais aparecem e tocam incorporados no próprio
-   site. Os dados vêm de bandas.js; a busca é ligada em main.js, que
-   chama PortalMetalContinentes.render(termo). */
+   quantidade nem links de vídeos) e ficha da banda, onde a
+   discografia completa de álbuns de estúdio (ano, título e
+   gravadora quando disponível, com o link "▶ full album" de cada
+   álbum que tem o disco completo no YouTube) e os videoclipes
+   oficiais aparecem e tocam incorporados no próprio site. Os dados
+   vêm de bandas.js e discografia.js; a busca é ligada em main.js,
+   que chama PortalMetalContinentes.render(termo). */
 (function () {
   "use strict";
   var D = window.PortalMetalDados;
@@ -16,6 +19,9 @@
   var ALBUMS = D.ALBUMS, COUNTRY_LINKS = D.COUNTRY_LINKS;
   var FULL_ALBUM_VIDEOS = D.FULL_ALBUM_VIDEOS || {};
   var VIDEO_SITES = D.VIDEO_SITES, CLIPS = D.CLIPS, CLIPS_NONE = D.CLIPS_NONE || {};
+  /* Discografia completa por banda ("Nome|País" -> [ano, título,
+     gravadora, videoId] por álbum de estúdio), de discografia.js. */
+  var DISCOGRAPHY = window.PortalMetalDiscografia || {};
 
   var CONTS = {
     na: "América do Norte", ca: "América Central e Caribe", sa: "América do Sul",
@@ -83,8 +89,8 @@
      e o ID fica em FULL_ALBUM_VIDEOS (bandas.js), chave
      "Banda — Álbum". Sem vídeo adequado, o botão abre o painel com
      'Vídeo indisponível para exibição no site'. */
-  function fullAlbumBtnHtml(band, album) {
-    var videoId = FULL_ALBUM_VIDEOS[band + " — " + album] || "";
+  function fullAlbumBtnHtml(band, album, videoIdOverride) {
+    var videoId = videoIdOverride || FULL_ALBUM_VIDEOS[band + " — " + album] || "";
     return '<button class="full-album-btn" type="button" aria-expanded="false"' +
       (videoId ? ' data-video-id="' + esc(videoId) + '"' : "") +
       ' data-band-name="' + esc(band) + '" data-clip-title="' + esc(album) + ' — full album"' +
@@ -340,7 +346,7 @@
       ? "Sim — pelo player de faixas do portal / fã site"
       : "Não cadastrado nesta base";
     document.getElementById("bm-note").textContent =
-      "Ficha da base de países do portal, em curadoria contínua. Histórico detalhado, formação, discografia completa e links oficiais entram conforme a confirmação das fontes — campos não confirmados aparecem como “não informado”. O player global do portal, com as faixas, fica sempre no topo da página.";
+      "Ficha da base de países do portal, em curadoria contínua. A discografia abaixo lista os álbuns de estúdio da banda, pesquisados em fontes como o MusicBrainz — campos não confirmados aparecem como “não informado”, nunca inventados. O player global do portal, com as faixas, fica sempre no topo da página.";
     var link = document.getElementById("bm-link");
     if (PORTAL[b.name]) {
       var ext = PORTAL[b.name][0].charAt(0) !== "#";
@@ -350,15 +356,45 @@
     closeVideo();
     var video = document.getElementById("bm-video");
     var vhtml = "";
-    /* Álbum(ns) representativo(s) desta banda citados no portal, com
-       o botão "▶ full album" incorporado, como em todo o site. */
-    var bandAlbums = (ALBUMS[b.country] || []).filter(function (a) {
-      var m = /^(.+?) — (.+?) \(\d{4}\)$/.exec(a);
-      return m && m[2] === b.name;
-    });
-    if (bandAlbums.length) {
-      vhtml += '<p class="clip-title">Álbum representativo — toque para assistir ao disco completo aqui no portal</p><ul class="calbums">' +
-        bandAlbums.map(countryAlbumHtml).join("") + "</ul>";
+    /* Discografia completa: todos os álbuns de estúdio da banda, com
+       ano, título e gravadora quando disponível. Cada álbum traz o
+       botão "▶ full album": o vídeo do disco completo, encontrado no
+       YouTube pela busca "[banda] - [álbum] - Full album", abre
+       incorporado logo abaixo do item, aqui no site — nunca em outra
+       aba. Sem vídeo adequado ou com a incorporação bloqueada, o
+       botão abre o painel com 'Vídeo indisponível para exibição no
+       site'. */
+    var disco = DISCOGRAPHY[b.name + "|" + b.country] || DISCOGRAPHY[b.name] || [];
+    if (disco.length) {
+      var withVideo = disco.filter(function (a) {
+        return a[3] || FULL_ALBUM_VIDEOS[b.name + " — " + a[1]];
+      }).length;
+      vhtml += '<p class="clip-title">Discografia — álbuns de estúdio (' + disco.length + ")</p>" +
+        '<p class="bnote disco-note">Toque em “▶ full album” para assistir ao disco completo incorporado aqui no portal' +
+        (withVideo ? " — " + withVideo + " de " + disco.length + " álbuns têm o full album no YouTube." : ".") + "</p>" +
+        '<ol class="disco-list">' +
+        disco.map(function (a) {
+          return "<li>" +
+            '<span class="disco-year">' + esc(a[0] || "—") + "</span>" +
+            '<span class="disco-main"><span class="disco-title">' + esc(a[1]) + "</span>" +
+            (a[2] ? '<small class="disco-label">' + esc(a[2]) + "</small>" : "") + "</span>" +
+            fullAlbumBtnHtml(b.name, a[1], a[3]) +
+            "</li>";
+        }).join("") + "</ol>";
+    } else {
+      vhtml += '<p class="clip-title">Discografia — álbuns de estúdio</p>' +
+        '<p class="bnote">A discografia desta banda ainda não foi confirmada nas fontes consultadas — nenhum álbum foi inventado nesta ficha.</p>';
+      /* Sem discografia confirmada, mantém o(s) álbum(ns)
+         representativo(s) já citados no portal, com o botão
+         "▶ full album" incorporado, como em todo o site. */
+      var bandAlbums = (ALBUMS[b.country] || []).filter(function (a) {
+        var m = /^(.+?) — (.+?) \(\d{4}\)$/.exec(a);
+        return m && m[2] === b.name;
+      });
+      if (bandAlbums.length) {
+        vhtml += '<p class="clip-title">Álbum representativo — toque para assistir ao disco completo aqui no portal</p><ul class="calbums">' +
+          bandAlbums.map(countryAlbumHtml).join("") + "</ul>";
+      }
     }
     if (CLIPS[b.name]) {
       vhtml += '<p class="clip-title">Videoclipes oficiais (' + CLIPS[b.name].length + ') — toque para assistir aqui no portal</p><ul class="clip-list">' +
