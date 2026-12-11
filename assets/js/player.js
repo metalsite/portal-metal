@@ -132,4 +132,13 @@
   seek.addEventListener("input", function () {
     if (audio.duration) audio.currentTime = seek.value / 1000 * audio.duration;
   });
+
+  /* Pausa pública: abrir um videoclipe incorporado na ficha da banda
+     pausa o áudio do topo; fechar o vídeo não retoma o áudio. */
+  window.PortalMetalPlayer = {
+    pause: function () {
+      if (!audio.paused) audio.pause();
+      mark(currentBtn);
+    }
+  };
 })();

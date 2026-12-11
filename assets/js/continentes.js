@@ -2,9 +2,11 @@
    Atalhos dos continentes, grade de bandeiras nacionais oficiais
    (flag-icons, códigos ISO 3166-1 alpha-2, sem emojis) antes do nome da
    banda e na ficha individual, painel de cada país (cena, cidades,
-   álbuns representativos, músicas e videoclipes) e ficha da banda.
-   Os dados vêm de bandas.js; a busca é ligada em main.js, que chama
-   PortalMetalContinentes.render(termo). */
+   álbuns representativos, músicas e a lista de bandas — sem
+   quantidade nem links de vídeos) e ficha da banda, onde os
+   videoclipes oficiais aparecem e tocam incorporados no próprio
+   site. Os dados vêm de bandas.js; a busca é ligada em main.js, que
+   chama PortalMetalContinentes.render(termo). */
 (function () {
   "use strict";
   var D = window.PortalMetalDados;
@@ -12,7 +14,7 @@
   var BANDS = D.BANDS, BAND_CODE = D.BAND_CODE;
   var PORTAL = D.PORTAL, PORTAL_AUDIO = D.PORTAL_AUDIO, STATUS = D.STATUS;
   var ALBUMS = D.ALBUMS, COUNTRY_LINKS = D.COUNTRY_LINKS;
-  var VIDEO_SITES = D.VIDEO_SITES, CLIPS = D.CLIPS;
+  var VIDEO_SITES = D.VIDEO_SITES, CLIPS = D.CLIPS, CLIPS_NONE = D.CLIPS_NONE || {};
 
   var CONTS = {
     na: "América do Norte", ca: "América Central e Caribe", sa: "América do Sul",
@@ -57,6 +59,10 @@
     contNavEl.appendChild(a);
   });
 
+  /* Painel do país (ao clicar na bandeira): só as bandas do país, sem
+     quantidade de vídeos, sem contagem de clipes e sem links de
+     vídeos — os videoclipes aparecem somente na ficha, ao clicar no
+     nome de uma banda. Aqui ficam apenas os links de músicas. */
   function countryLinksHtml(c, bs) {
     var links = [];
     if (COUNTRY_LINKS[c]) links.push(COUNTRY_LINKS[c]);
@@ -65,15 +71,9 @@
         var ext = PORTAL[b.name][0].charAt(0) !== "#";
         links.push('<a href="' + PORTAL[b.name][0] + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + '>🎵 ' + esc(b.name) + ' — ouvir as músicas</a>');
       }
-      if (VIDEO_SITES[b.name]) {
-        links.push('<a href="' + VIDEO_SITES[b.name][0] + '" target="_blank" rel="noopener">▶ ' + esc(b.name) + ' — videoclipes oficiais</a>');
-      }
-      if (CLIPS[b.name]) {
-        links.push('<a href="#ficha-' + esc(b.name) + '" data-open-band="' + esc(b.name) + '" data-open-country="' + esc(b.country) + '">▶ ' + esc(b.name) + ' — ' + CLIPS[b.name].length + ' videoclipes oficiais na ficha</a>');
-      }
     });
-    if (!links.length) return "<br><b>Músicas e videoclipes:</b> links oficiais não informados nesta base inicial.";
-    return '<div class="country-links" aria-label="Músicas e videoclipes de ' + esc(c) + '">' + links.join("") + "</div>";
+    if (!links.length) return "";
+    return '<div class="country-links" aria-label="Músicas de ' + esc(c) + '">' + links.join("") + "</div>";
   }
 
   function render(termo) {
@@ -134,8 +134,7 @@
             flagSpan(CODES[b.country], true) +
             '<span class="bname">' + esc(b.name) + "</span>" +
             '<span class="breg">' + esc(b.region || "Cidade não informada") + "</span>" +
-            '<span class="btags">' + b.tags.slice(0, 2).map(function (t) { return '<span class="tagchip">' + esc(t.replace(" Thrash Metal", "")) + "</span>"; }).join("") +
-            (CLIPS[b.name] ? '<span class="tagchip clipchip">▶ ' + CLIPS[b.name].length + " clipes</span>" : "") + "</span>" +
+            '<span class="btags">' + b.tags.slice(0, 2).map(function (t) { return '<span class="tagchip">' + esc(t.replace(" Thrash Metal", "")) + "</span>"; }).join("") + "</span>" +
             '<span class="byr">' + (b.year || "—") + "</span></button>";
         });
         html += "</div></article>";
@@ -187,14 +186,102 @@
     for (var r = 0; r < rows.length; r++) {
       rows[r].addEventListener("click", function () { openBand(this.getAttribute("data-band"), this.getAttribute("data-country")); });
     }
-    var openers = sessionsEl.querySelectorAll("[data-open-band]");
-    for (var o = 0; o < openers.length; o++) {
-      openers[o].addEventListener("click", function (e) {
-        e.preventDefault();
-        openBand(this.getAttribute("data-open-band"), this.getAttribute("data-open-country"));
-      });
-    }
   }
+
+  /* ----- Videoclipes incorporados na ficha -----
+     Ao clicar em um videoclipe, o player embutido abre diretamente
+     abaixo do item, dentro do site, em 16:9 responsivo, com a API do
+     YouTube IFrame Player e youtube-nocookie.com. O iframe só é
+     criado após o clique, há botão de fechar, apenas um vídeo fica
+     aberto por vez e abrir um vídeo pausa o áudio do player do topo
+     (fechar não retoma o áudio automaticamente). Se a incorporação
+     estiver bloqueada, aparece 'Vídeo indisponível para exibição no
+     site'. Nenhum clipe direciona para o YouTube em outra aba. */
+  var openClip = null; /* { btn, panel, player } */
+  var ytCallbacks = [];
+  var ytLoading = false;
+  function loadYouTubeApi(cb) {
+    if (window.YT && window.YT.Player) { cb(); return; }
+    ytCallbacks.push(cb);
+    if (ytLoading) return;
+    ytLoading = true;
+    var prevReady = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = function () {
+      if (prevReady) prevReady();
+      var cbs = ytCallbacks.slice();
+      ytCallbacks = [];
+      cbs.forEach(function (fn) { fn(); });
+    };
+    var script = document.createElement("script");
+    script.src = "https://www.youtube.com/iframe_api";
+    script.onerror = function () {
+      var cbs = ytCallbacks.slice();
+      ytCallbacks = [];
+      ytLoading = false;
+      cbs.forEach(function (fn) { fn(true); });
+    };
+    document.head.appendChild(script);
+  }
+  function showClipUnavailable(panel) {
+    var frame = panel.querySelector(".clip-frame");
+    if (frame) frame.innerHTML = '<p class="clip-unavailable">Vídeo indisponível para exibição no site</p>';
+  }
+  function closeVideo() {
+    if (!openClip) return;
+    if (openClip.player && openClip.player.destroy) {
+      try { openClip.player.destroy(); } catch (e) { /* player já removido */ }
+    }
+    if (openClip.panel && openClip.panel.parentNode) openClip.panel.parentNode.removeChild(openClip.panel);
+    if (openClip.btn) openClip.btn.setAttribute("aria-expanded", "false");
+    openClip = null;
+    /* Fechar o vídeo não retoma o áudio do topo automaticamente. */
+  }
+  function openVideo(btn) {
+    if (openClip && openClip.btn === btn) { closeVideo(); return; }
+    closeVideo();
+    if (window.PortalMetalPlayer) window.PortalMetalPlayer.pause();
+    var videoId = btn.getAttribute("data-video-id");
+    var band = btn.getAttribute("data-band-name");
+    var title = btn.getAttribute("data-clip-title");
+    var panel = document.createElement("div");
+    panel.className = "clip-panel";
+    panel.innerHTML =
+      '<div class="clip-panel-head"><span>▶ ' + esc(band) + " — " + esc(title) + ' — videoclipe oficial</span>' +
+      '<button class="clip-close" type="button" aria-label="Fechar o vídeo">✕</button></div>' +
+      '<div class="clip-frame"><div class="clip-target"></div></div>';
+    btn.parentNode.appendChild(panel);
+    btn.setAttribute("aria-expanded", "true");
+    var state = { btn: btn, panel: panel, player: null };
+    openClip = state;
+    panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    var timedOut = false;
+    var timer = setTimeout(function () {
+      timedOut = true;
+      if (openClip === state && !state.player) showClipUnavailable(panel);
+    }, 12000);
+    loadYouTubeApi(function (failed) {
+      clearTimeout(timer);
+      if (openClip !== state) return;
+      if (failed || timedOut || !(window.YT && window.YT.Player)) { showClipUnavailable(panel); return; }
+      state.player = new window.YT.Player(panel.querySelector(".clip-target"), {
+        host: "https://www.youtube-nocookie.com",
+        videoId: videoId,
+        playerVars: { autoplay: 1, rel: 0, playsinline: 1 },
+        events: {
+          onError: function () {
+            /* 101/150: incorporação bloqueada pelo detentor dos direitos */
+            if (openClip === state) showClipUnavailable(panel);
+          }
+        }
+      });
+    });
+  }
+  document.getElementById("bm-video").addEventListener("click", function (e) {
+    var closeBtn = e.target.closest(".clip-close");
+    if (closeBtn) { closeVideo(); return; }
+    var btn = e.target.closest(".clip-btn");
+    if (btn) openVideo(btn);
+  });
 
   /* ----- Ficha da banda ----- */
   var modal = document.getElementById("band-modal");
@@ -224,27 +311,36 @@
       link.innerHTML = '<a class="go-atlas" href="' + PORTAL[b.name][0] + '"' +
         (ext ? ' target="_blank" rel="noopener"' : "") + ">🎵 " + esc(PORTAL[b.name][1]) + " →</a>";
     } else { link.innerHTML = ""; }
+    closeVideo();
     var video = document.getElementById("bm-video");
     var vhtml = "";
+    if (CLIPS[b.name]) {
+      vhtml += '<p class="clip-title">Videoclipes oficiais (' + CLIPS[b.name].length + ') — toque para assistir aqui no portal</p><ul class="clip-list">' +
+        CLIPS[b.name].map(function (clip) {
+          var m = /[?&]v=([A-Za-z0-9_-]{11})/.exec(clip[1] || "");
+          var videoId = m ? m[1] : "";
+          return '<li><button class="clip-btn" type="button" aria-expanded="false" data-video-id="' + esc(videoId) +
+            '" data-band-name="' + esc(b.name) + '" data-clip-title="' + esc(clip[0]) + '">' +
+            '<span class="clip-chip">▶ vídeo</span><span class="clip-name">' + esc(b.name) + " — " + esc(clip[0]) + "</span>" +
+            (clip[2] ? '<small class="clip-chan">canal oficial: ' + esc(clip[2]) + "</small>" : "") +
+            "</button></li>";
+        }).join("") + "</ul>";
+    } else if (CLIPS_NONE[b.name]) {
+      vhtml += '<p class="clip-title">Videoclipes oficiais</p>' +
+        '<p class="bnote">Não foram encontrados 3 videoclipes desta banda em canais oficiais da banda ou da gravadora no YouTube — por isso nenhum link não oficial foi incluído nesta ficha.</p>';
+    } else {
+      vhtml += '<p class="clip-title">Videoclipes oficiais</p>' +
+        '<p class="bnote">Ainda não foram cadastrados videoclipes oficiais desta banda nesta ficha — nenhum link não oficial foi incluído.</p>';
+    }
     if (VIDEO_SITES[b.name]) {
       vhtml += '<a class="go-atlas" href="' + VIDEO_SITES[b.name][0] + '" target="_blank" rel="noopener">▶ ' + esc(VIDEO_SITES[b.name][1]) + " →</a>";
-    }
-    if (CLIPS[b.name]) {
-      vhtml += '<p class="clip-title">Videoclipes oficiais no YouTube (' + CLIPS[b.name].length + ')</p><ul class="clip-list">' +
-        CLIPS[b.name].map(function (clip) {
-          return '<li>▶ <a href="' + clip[1] + '" target="_blank" rel="noopener">' + esc(b.name) + " — " + esc(clip[0]) + "</a>" +
-            (clip[2] ? ' <small class="clip-chan">canal oficial: ' + esc(clip[2]) + "</small>" : "") + "</li>";
-        }).join("") + "</ul>";
-    } else if (b.country === "Canadá") {
-      vhtml += '<p class="clip-title">Videoclipes oficiais no YouTube</p>' +
-        '<p class="bnote">Não foram encontrados 3 videoclipes desta banda em canais oficiais da banda ou da gravadora no YouTube — por isso nenhum link não oficial foi incluído nesta ficha.</p>';
     }
     video.innerHTML = vhtml;
     modal.hidden = false;
     modal.classList.add("on");
     document.getElementById("bm-close").focus();
   }
-  function closeBand() { modal.classList.remove("on"); modal.hidden = true; }
+  function closeBand() { closeVideo(); modal.classList.remove("on"); modal.hidden = true; }
   document.getElementById("bm-close").addEventListener("click", closeBand);
   modal.addEventListener("click", function (e) { if (e.target === modal) closeBand(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeBand(); });

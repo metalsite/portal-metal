@@ -27,7 +27,7 @@
   Object.keys(CODES).forEach(function (nome) { CODE_NAME[CODES[nome]] = nome; });
   var NOTES = {
     "Estados Unidos": "O berço do thrash metal: a Bay Area de São Francisco, Los Angeles e a Costa Leste de Nova York criaram, em poucos anos, quase todas as vertentes do estilo — e o Big Four (Metallica, Slayer, Megadeth e Anthrax) saiu daqui.",
-    "Canadá": "Cena enxuta e influente, dividida entre o Quebec francófono do Voivod e a Ontário de Razor e Exciter, com forte veia progressiva e técnica — e uma nova geração de speed/heavy metal tradicional em Toronto e Edmonton (Skull Fist, Cauldron e Striker), ao lado do thrash do Warsenal, de Joliette. Voivod, Annihilator, Anvil, Sacrifice, Anonymus, D.B.C., Warsenal, Striker, Skull Fist e Cauldron têm videoclipes oficiais cadastrados na ficha de cada banda. Exciter, Razor, Obliveon, Slaughter, Piledriver e Beyond Possession não têm 3 videoclipes em canais oficiais da banda ou da gravadora no YouTube, por isso as fichas delas ficam sem links de vídeo — nenhum link não oficial foi incluído.",
+    "Canadá": "Cena enxuta e influente, dividida entre o Quebec francófono do Voivod e a Ontário de Razor e Exciter, com forte veia progressiva e técnica — e uma nova geração de speed/heavy metal tradicional em Toronto e Edmonton (Skull Fist, Cauldron e Striker), ao lado do thrash do Warsenal, de Joliette.",
     "Brasil": "Uma das cenas mais extremas e respeitadas do mundo, nascida em Belo Horizonte e São Paulo nos anos 80 e exportada para o planeta pelo Sepultura.",
     "Alemanha": "O lar do thrash teutônico: som mais áspero e violento que o americano, concentrado nas cidades industriais do Vale do Ruhr.",
     "Reino Unido": "O thrash britânico herdou a energia da NWOBHM e floresceu no fim dos anos 80, com Onslaught, Sabbat e Xentrix à frente.",
@@ -347,13 +347,14 @@
     "Alemanha": '<a href="https://metalsite.github.io/kreator/" target="_blank" rel="noopener">Fã site do Kreator</a>',
     "Brasil": '<a href="#banda-sepultura">Sepultura no portal — Beneath the Remains e Arise com player</a>'
   };
-  /* Videoclipes oficiais: fã sites com a central de clipes e clipes
-     avulsos do YouTube, somente de canais oficiais da banda ou da
-     gravadora (terceiro item = canal que publicou o vídeo, conferido
-     no YouTube). Bandas canadenses: mínimo de 3 clipes por banda;
-     Exciter, Razor, Obliveon, Slaughter, Piledriver e Beyond
-     Possession não têm 3 videoclipes em canais oficiais, por isso
-     ficam sem lista em vez de receber links não oficiais. */
+  /* Videoclipes oficiais do YouTube, somente de canais oficiais da
+     banda ou da gravadora (terceiro item = canal que publicou o
+     vídeo, conferido no YouTube), no mínimo 3 por banda. Os clipes
+     aparecem somente na ficha da banda e tocam incorporados no
+     próprio site (player embutido em continentes.js), nunca como
+     link para o YouTube em outra aba. Bandas pesquisadas sem 3
+     videoclipes em canais oficiais ficam em CLIPS_NONE, com a
+     explicação honesta na ficha e nenhum link não oficial. */
   var VIDEO_SITES = {
     "Slayer": ["https://metalsite.github.io/slayer/", "Videoclipes oficiais no fã site do Slayer"],
     "Kreator": ["https://metalsite.github.io/kreator/", "Videoclipes oficiais no fã site do Kreator"],
@@ -361,19 +362,18 @@
   };
   var CLIPS = {
     "Pantera": [
-      ["Cowboys from Hell", "https://www.youtube.com/watch?v=i97OkCXwotE"],
-      ["Psycho Holiday", "https://www.youtube.com/watch?v=JTDj-I8LiXM"],
-      ["Cemetery Gates", "https://www.youtube.com/watch?v=RVMvART9kb8"],
-      ["Mouth for War", "https://www.youtube.com/watch?v=a3JSbOt7CLo"],
-      ["Walk", "https://www.youtube.com/watch?v=AkFqg5wAuFk"],
-      ["This Love", "https://www.youtube.com/watch?v=tymWpEU8wpM"],
-      ["5 Minutes Alone", "https://www.youtube.com/watch?v=7m7njvwB-Ks"],
-      ["I'm Broken", "https://www.youtube.com/watch?v=2-V8kYT1pvE"],
-      ["Planet Caravan", "https://www.youtube.com/watch?v=kWChhdIgT6Q"],
-      ["Drag the Waters", "https://www.youtube.com/watch?v=4hx8TW6sYys"],
-      ["Revolution Is My Name", "https://www.youtube.com/watch?v=_XI1DD_vJuY"],
-      ["Piss", "https://www.youtube.com/watch?v=yeVJguP_T40"],
-      ["All Over Tonight", "https://www.youtube.com/watch?v=6wmFZ5QvlvM"]
+      ["Cowboys from Hell", "https://www.youtube.com/watch?v=i97OkCXwotE", "Pantera"],
+      ["Psycho Holiday", "https://www.youtube.com/watch?v=JTDj-I8LiXM", "Pantera"],
+      ["Cemetery Gates", "https://www.youtube.com/watch?v=RVMvART9kb8", "Pantera"],
+      ["Mouth for War", "https://www.youtube.com/watch?v=a3JSbOt7CLo", "Pantera"],
+      ["Walk", "https://www.youtube.com/watch?v=AkFqg5wAuFk", "Pantera"],
+      ["This Love", "https://www.youtube.com/watch?v=tymWpEU8wpM", "Pantera"],
+      ["5 Minutes Alone", "https://www.youtube.com/watch?v=7m7njvwB-Ks", "Pantera"],
+      ["I'm Broken", "https://www.youtube.com/watch?v=2-V8kYT1pvE", "Pantera"],
+      ["Planet Caravan", "https://www.youtube.com/watch?v=kWChhdIgT6Q", "Pantera"],
+      ["Drag the Waters", "https://www.youtube.com/watch?v=4hx8TW6sYys", "Pantera"],
+      ["Revolution Is My Name", "https://www.youtube.com/watch?v=_XI1DD_vJuY", "Pantera"],
+      ["Piss", "https://www.youtube.com/watch?v=yeVJguP_T40", "Pantera"]
     ],
     /* Canadá — videoclipes oficiais (canal da banda ou da gravadora) */
     "Voivod": [
@@ -446,7 +446,313 @@
       ["All or Nothing", "https://www.youtube.com/watch?v=AaW3Ok0Tph8", "Earache Records"],
       ["Nitebreaker", "https://www.youtube.com/watch?v=mmiNQu6tXB8", "Earache Records"],
       ["Hold Your Fire", "https://www.youtube.com/watch?v=vM2pDrtces4", "CauldronVEVO"]
+    ],
+    /* América do Norte — Estados Unidos — videoclipes oficiais (canal da banda ou da gravadora) */
+    "Metallica": [
+      ["One", "https://www.youtube.com/watch?v=WM8bTdBs-cw", "Metallica"],
+      ["Enter Sandman", "https://www.youtube.com/watch?v=CD-E-LDc384", "Metallica"],
+      ["Nothing Else Matters", "https://www.youtube.com/watch?v=tAGnKpE4NCI", "Metallica"],
+      ["Lux Æterna", "https://www.youtube.com/watch?v=_u-7rWKnVVo", "Metallica"]
+    ],
+    "Megadeth": [
+      ["Holy Wars... The Punishment Due", "https://www.youtube.com/watch?v=9d4ui9q7eDM", "megadethvevo"],
+      ["Peace Sells", "https://www.youtube.com/watch?v=rdEupVsL07E", "megadethvevo"],
+      ["Hangar 18", "https://www.youtube.com/watch?v=rUGIocJK9Tc", "megadethvevo"],
+      ["Symphony of Destruction", "https://www.youtube.com/watch?v=vfpgpf6QVnI", "megadethvevo"]
+    ],
+    "Anthrax": [
+      ["Madhouse", "https://www.youtube.com/watch?v=uGHsxMqpL0c", "AnthraxVEVO"],
+      ["Indians", "https://www.youtube.com/watch?v=RzpRU347BDU", "AnthraxVEVO"],
+      ["Caught in a Mosh", "https://www.youtube.com/watch?v=zlLn0UicWrM", "AnthraxVEVO"],
+      ["Got the Time", "https://www.youtube.com/watch?v=be7iNHw8QoQ", "AnthraxVEVO"]
+    ],
+    "Testament": [
+      ["Over the Wall", "https://www.youtube.com/watch?v=V8Hr6S_uzCw", "Testament"],
+      ["Practice What You Preach", "https://www.youtube.com/watch?v=FQfgET6TxDY", "Testament"],
+      ["Souls of Black", "https://www.youtube.com/watch?v=8YT8XX-640w", "Testament"],
+      ["More Than Meets the Eye", "https://www.youtube.com/watch?v=09rHDabBQfA", "Nuclear Blast Records"]
+    ],
+    "Exodus": [
+      ["The Toxic Waltz", "https://www.youtube.com/watch?v=n3xC1I2rXHE", "Exodus"],
+      ["War Is My Shepherd", "https://www.youtube.com/watch?v=0hI9b4f9cJA", "Exodus"],
+      ["Blood In, Blood Out", "https://www.youtube.com/watch?v=6c69S3pD8qI", "Nuclear Blast Records"],
+      ["Downfall", "https://www.youtube.com/watch?v=u95JTXzyHyA", "Exodus"]
+    ],
+    "Slayer": [
+      ["Seasons in the Abyss", "https://www.youtube.com/watch?v=DECp8LKurKs", "SlayerVEVO"],
+      ["War Ensemble", "https://www.youtube.com/watch?v=jqnC54vbUbU", "SlayerVEVO"],
+      ["Bloodline", "https://www.youtube.com/watch?v=WfKUWvVCwvE", "SlayerVEVO"],
+      ["Repentless", "https://www.youtube.com/watch?v=yjb0j9l1sz4", "Slayer"]
+    ],
+    "Overkill": [
+      ["Hello from the Gutter", "https://www.youtube.com/watch?v=BwJbu_llZGY", "Atlantic Records"],
+      ["Armorist", "https://www.youtube.com/watch?v=c_c3GBrWsao", "Nuclear Blast Records"],
+      ["Scorched", "https://www.youtube.com/watch?v=NZ8XxTkXc2c", "Nuclear Blast Records"],
+      ["Bring Me the Night", "https://www.youtube.com/watch?v=3AnXxcqWv1o", "Nuclear Blast Records"]
+    ],
+    "Death Angel": [
+      ["Lost", "https://www.youtube.com/watch?v=GVYl_hiD1oQ", "Nuclear Blast Records"],
+      ["Left for Dead", "https://www.youtube.com/watch?v=GS2x1nqJgkY", "Nuclear Blast Records"],
+      ["I Came for Blood", "https://www.youtube.com/watch?v=BNuliOVJ8O8", "Nuclear Blast Records"],
+      ["Thicker Than Blood", "https://www.youtube.com/watch?v=qP0CkT8dg68", "Nuclear Blast Records"]
+    ],
+    "Suicidal Tendencies": [
+      ["Possessed to Skate (Redux)", "https://www.youtube.com/watch?v=CYFs2CW2RKY", "suicidaltendencies"],
+      ["You Can't Bring Me Down", "https://www.youtube.com/watch?v=nxcJW6bs5os", "SuicidalTndncsVEVO"],
+      ["Nobody Hears", "https://www.youtube.com/watch?v=xp7svl4l5Dk", "SuicidalTndncsVEVO"],
+      ["Trip at the Brain", "https://www.youtube.com/watch?v=XDheLViZbrk", "SuicidalTndncsVEVO"]
+    ],
+    "Sacred Reich": [
+      ["Awakening", "https://www.youtube.com/watch?v=awCqzmUVbQc", "Metal Blade Records"],
+      ["Manifest Reality", "https://www.youtube.com/watch?v=PTFqlbarn5M", "Metal Blade Records"],
+      ["Salvation", "https://www.youtube.com/watch?v=7QGvcSD5V8A", "Metal Blade Records"],
+      ["Something to Believe", "https://www.youtube.com/watch?v=jNNCSWW4OF0", "Metal Blade Records"]
+    ],
+    /* América Central e Caribe — México e Costa Rica — videoclipes oficiais (canal da banda ou da gravadora) */
+    "Transmetal": [
+      ["México Bárbaro", "https://www.youtube.com/watch?v=BMzr-4jrsws", "Discos Denver"],
+      ["Perpetua Monstruosidad", "https://www.youtube.com/watch?v=MhiX8VfgkEc", "Discos Denver"],
+      ["Abysmal Emptiness", "https://www.youtube.com/watch?v=yTu6DjdmKNs", "Discos Denver"]
+    ],
+    "Chemicide": [
+      ["Violence Prevails", "https://www.youtube.com/watch?v=LEMxlxvuf7k", "LISTENABLE RECORDS"],
+      ["Overload", "https://www.youtube.com/watch?v=FKJ_T8s7jhA", "Chemicide"],
+      ["Barred Existence", "https://www.youtube.com/watch?v=2J_i4jnXVtM", "Chemicide"],
+      ["Strike As One", "https://www.youtube.com/watch?v=AJGtvPVsO2Q", "Chemicide"]
+    ],
+    /* América do Sul — Brasil, Argentina e Chile — videoclipes oficiais (canal da banda ou da gravadora) */
+    "Sepultura": [
+      ["Inner Self", "https://www.youtube.com/watch?v=8wL8GjSeo3M", "Roadrunner Records"],
+      ["Arise", "https://www.youtube.com/watch?v=6BOHpjIZyx0", "Roadrunner Records"],
+      ["Dead Embryonic Cells", "https://www.youtube.com/watch?v=c7Z8Ww1EmMk", "Roadrunner Records"],
+      ["Territory", "https://www.youtube.com/watch?v=Q_WHGV5bejk", "Roadrunner Records"],
+      ["Roots Bloody Roots", "https://www.youtube.com/watch?v=F_6IjeprfEs", "Roadrunner Records"]
+    ],
+    "Korzus": [
+      ["Agony", "https://www.youtube.com/watch?v=y39yXh_IJ6Q", "KORZUS"],
+      ["Truth", "https://www.youtube.com/watch?v=rYJIFPFuxQk", "KORZUS"],
+      ["No Light Within", "https://www.youtube.com/watch?v=UL4NXkeFKz8", "KORZUS"],
+      ["You Can't Stop Me", "https://www.youtube.com/watch?v=eaoZ8GSfJmo", "KORZUS"]
+    ],
+    "Torture Squad": [
+      ["Storms", "https://www.youtube.com/watch?v=QJDO-jMiREc", "TORTURE SQUAD"],
+      ["Pátria Livre", "https://www.youtube.com/watch?v=K4jMtsbNqlQ", "TORTURE SQUAD"],
+      ["Chaos Corporation", "https://www.youtube.com/watch?v=v8pABCZtQl0", "TORTURE SQUAD"],
+      ["Horror and Torture", "https://www.youtube.com/watch?v=liBJGeE7rog", "TORTURE SQUAD"]
+    ],
+    "Claustrofobia": [
+      ["The Greatest Temptation", "https://www.youtube.com/watch?v=UdvC7MT7FS0", "CLAUSTROFOBIA OFFICIAL"],
+      ["Unleeched", "https://www.youtube.com/watch?v=3tTHAu5Pbz4", "CLAUSTROFOBIA OFFICIAL"],
+      ["Stronger Than Faith", "https://www.youtube.com/watch?v=EPBxxs6a_K8", "CLAUSTROFOBIA OFFICIAL"],
+      ["Vira Lata", "https://www.youtube.com/watch?v=urDrgxd_f3o", "CLAUSTROFOBIA OFFICIAL"]
+    ],
+    "Horcas": [
+      ["Ciego para Ver", "https://www.youtube.com/watch?v=m5pGxFqpOrg", "Horcas_Official"],
+      ["El Diablo", "https://www.youtube.com/watch?v=dxP-tTLXR8E", "Horcas_Official"],
+      ["Sin Salida", "https://www.youtube.com/watch?v=Urg1sHS2IPY", "PopArt Discos"],
+      ["Punto Final", "https://www.youtube.com/watch?v=RKayRixlUJY", "PopArt Discos"]
+    ],
+    "Malón": [
+      ["Un Cielo Rojo", "https://www.youtube.com/watch?v=g-Q9fzLxX80", "Malón Oficial"],
+      ["Paraíso de Cristal", "https://www.youtube.com/watch?v=1Q4dYseodgk", "Malón Oficial"],
+      ["Impulsando el Encuentro", "https://www.youtube.com/watch?v=MNtu0K1Nq9Y", "Malón Oficial"],
+      ["Pacto Pesado", "https://www.youtube.com/watch?v=h6NxZObBQUk", "Malón Oficial"]
+    ],
+    "Criminal": [
+      ["Zona de Sacrificio", "https://www.youtube.com/watch?v=lBjyw4HkMNM", "Metal Blade Records"],
+      ["Self Destruction", "https://www.youtube.com/watch?v=kZz6RnUqQNs", "criminalchile"],
+      ["New Disorder", "https://www.youtube.com/watch?v=L0G-JeZG4_I", "criminalchile"],
+      ["Collide", "https://www.youtube.com/watch?v=TawGaPQ5Rkk", "criminalchile"]
+    ],
+    /* Europa — Alemanha, Reino Unido, Suíça, Dinamarca, Suécia, Polônia, Itália, França, Espanha, Países Baixos, Grécia e Bélgica — videoclipes oficiais (canal da banda ou da gravadora) */
+    "Kreator": [
+      ["Betrayer", "https://www.youtube.com/watch?v=mQVo5T0L5yg", "Kreator"],
+      ["People of the Lie", "https://www.youtube.com/watch?v=s4wg2eBIvRk", "Kreator"],
+      ["Violent Revolution", "https://www.youtube.com/watch?v=4ntwKzpX9Cg", "Kreator"],
+      ["Enemy of God", "https://www.youtube.com/watch?v=xnu0pqMab9U", "Kreator"],
+      ["Hate Über Alles", "https://www.youtube.com/watch?v=YVfEW5mgrd0", "Nuclear Blast Records"]
+    ],
+    "Sodom": [
+      ["Silence Is Consent", "https://www.youtube.com/watch?v=grpSsWOtYYU", "Sodom"],
+      ["Stigmatized", "https://www.youtube.com/watch?v=8ifyH9UVxXk", "Steamhammer"],
+      ["Friendly Fire", "https://www.youtube.com/watch?v=3WsdM3_AoWk", "Steamhammer"],
+      ["Witchhunter", "https://www.youtube.com/watch?v=fct4rx7L9uo", "Steamhammer"]
+    ],
+    "Destruction": [
+      ["Desecrators (of the New Age)", "https://www.youtube.com/watch?v=EwcdTeegsNk", "Destruction"],
+      ["Hate Is My Fuel", "https://www.youtube.com/watch?v=VP54QRBfq3M", "Destruction"],
+      ["Under Attack", "https://www.youtube.com/watch?v=KNmbUDA0Spg", "Nuclear Blast Records"],
+      ["Betrayal", "https://www.youtube.com/watch?v=jc5uyQYLaVc", "Nuclear Blast Records"]
+    ],
+    "Tankard": [
+      ["(Empty) Tankard", "https://www.youtube.com/watch?v=UK5ZZRQ5Tmc", "Noise Records"],
+      ["Stay Thirsty", "https://www.youtube.com/watch?v=Ec51yi2yYq4", "AFM Records"],
+      ["A Girl Called Cerveza", "https://www.youtube.com/watch?v=NgCRPriksBk", "Nuclear Blast Records"],
+      ["R.I.B. (Rest in Beer)", "https://www.youtube.com/watch?v=NK6c58ZkJBo", "Nuclear Blast Records"]
+    ],
+    "Onslaught": [
+      ["The Sound of Violence", "https://www.youtube.com/watch?v=duUULTUwTT0", "AFM Records"],
+      ["66Fucking6", "https://www.youtube.com/watch?v=x4gMbHLUv_k", "AFM Records"],
+      ["Bow Down to the Clowns", "https://www.youtube.com/watch?v=lQNNQt2wdtc", "AFM Records"],
+      ["A Perfect Day to Die", "https://www.youtube.com/watch?v=Zv2XgaTALo0", "AFM Records"]
+    ],
+    "Xentrix": [
+      ["Seven Words", "https://www.youtube.com/watch?v=dU7ohrvEvxg", "LISTENABLE RECORDS"],
+      ["Bury the Pain", "https://www.youtube.com/watch?v=dCrprIf86qE", "Xentrix"],
+      ["Allied with the Enemy", "https://www.youtube.com/watch?v=um2hh7RkhI8", "LISTENABLE RECORDS"],
+      ["Nil by Mouth", "https://www.youtube.com/watch?v=ClicnsaQ_GA", "LISTENABLE RECORDS"]
+    ],
+    "Gama Bomb": [
+      ["Terrorscope", "https://www.youtube.com/watch?v=tC5ljfysYGY", "AFM Records"],
+      ["Bring Out the Monster", "https://www.youtube.com/watch?v=Mwo_8T7t_RY", "AFM Records"],
+      ["Sheer Khan", "https://www.youtube.com/watch?v=vhMEIWGAi2I", "Prosthetic Records"],
+      ["Sea Savage", "https://www.youtube.com/watch?v=cIHydHQanfI", "Prosthetic Records"]
+    ],
+    "Coroner": [
+      ["Masked Jackal", "https://www.youtube.com/watch?v=q1rl_shoKDU", "Coroner"],
+      ["Last Entertainment", "https://www.youtube.com/watch?v=2xQieroe6_8", "Coroner"],
+      ["I Want You (She's So Heavy)", "https://www.youtube.com/watch?v=IYz-7tFOvrI", "Coroner"],
+      ["Renewal", "https://www.youtube.com/watch?v=3O8PtResaY8", "Coroner"]
+    ],
+    "Celtic Frost": [
+      ["Circle of the Tyrants", "https://www.youtube.com/watch?v=E9UMIQmlLxw", "Celtic Frost"],
+      ["Wine in My Hand (Third from the Sun)", "https://www.youtube.com/watch?v=d5bc6fh7C2I", "Celtic Frost"],
+      ["A Dying God Coming into Human Flesh", "https://www.youtube.com/watch?v=dW6RXTjm4iA", "Century Media Records"]
+    ],
+    "Artillery": [
+      ["In Thrash We Trust", "https://www.youtube.com/watch?v=PAprfMOy3iY", "Metal Blade Records"],
+      ["Legions", "https://www.youtube.com/watch?v=sG8A0zugWmY", "Metal Blade Records"],
+      ["Live by the Scythe", "https://www.youtube.com/watch?v=61imtFBEBNM", "Metal Blade Records"],
+      ["The Face of Fear", "https://www.youtube.com/watch?v=jh9Cna-8b0M", "Metal Blade Records"]
+    ],
+    "The Haunted": [
+      ["All Against All", "https://www.youtube.com/watch?v=ijfCXBSqKAc", "Century Media Records"],
+      ["No Compromise", "https://www.youtube.com/watch?v=KX1LBADDICk", "Century Media Records"],
+      ["The Drowning", "https://www.youtube.com/watch?v=IxlR3gmHrY8", "Century Media Records"],
+      ["Chasm", "https://www.youtube.com/watch?v=8vmSE4abxwk", "Earache Records"]
+    ],
+    "Acid Drinkers": [
+      ["Love Shack", "https://www.youtube.com/watch?v=-6s9OQIvD80", "Mystic Production TV"],
+      ["Hit the Road Jack", "https://www.youtube.com/watch?v=OyIeeFjctbI", "Mystic Production TV"],
+      ["Swallow the Needle", "https://www.youtube.com/watch?v=anolZApldLU", "Mystic Production TV"]
+    ],
+    "Necrodeath": [
+      ["The Master of Mayhem", "https://www.youtube.com/watch?v=nJ886ZIp-xM", "NECRODEATH Official"],
+      ["Metempsychosis", "https://www.youtube.com/watch?v=MeAbJaJPg4Y", "NECRODEATH Official"],
+      ["Smell of Blood", "https://www.youtube.com/watch?v=658QgPjqXpw", "NECRODEATH Official"],
+      ["Process of Violation", "https://www.youtube.com/watch?v=NCnNsuwdYxk", "NECRODEATH Official"]
+    ],
+    "Loudblast": [
+      ["Todestrieb", "https://www.youtube.com/watch?v=I9Qe-h0HyXA", "Loudblast Official"],
+      ["Disquieting Beliefs", "https://www.youtube.com/watch?v=ioaBBwjDXfI", "Loudblast Official"],
+      ["Cross the Threshold", "https://www.youtube.com/watch?v=drUy1xO2GGM", "Loudblast Official"],
+      ["Ascending Straight in Circles", "https://www.youtube.com/watch?v=sU2-nEmt2z4", "LISTENABLE RECORDS"]
+    ],
+    "Angelus Apatrida": [
+      ["Farewell", "https://www.youtube.com/watch?v=FvLJ_i_So30", "Century Media Records"],
+      ["Serpents on Parade", "https://www.youtube.com/watch?v=P-j1w4Zj31o", "Century Media Records"],
+      ["Indoctrinate", "https://www.youtube.com/watch?v=cCReKPDMubs", "Century Media Records"],
+      ["Cold", "https://www.youtube.com/watch?v=xb50ooBETEc", "Century Media Records"]
+    ],
+    "Crisix": [
+      ["Ultra Thrash", "https://www.youtube.com/watch?v=uq8zQIP5sxY", "Crisix"],
+      ["Macarena Mosh", "https://www.youtube.com/watch?v=WdnaQtRrqxg", "Crisix"],
+      ["World Needs Mosh", "https://www.youtube.com/watch?v=TEDXQtqLT1s", "Crisix"],
+      ["Brutal Gadget", "https://www.youtube.com/watch?v=EK8Ea-ed3dQ", "Crisix"]
+    ],
+    "Pestilence": [
+      ["Sempiternvs", "https://www.youtube.com/watch?v=BCkvtPdZYGQ", "Agonia Records"],
+      ["Deificvs", "https://www.youtube.com/watch?v=IcUAvP-gEwk", "Agonia Records"],
+      ["Morbvs Propagationem", "https://www.youtube.com/watch?v=ZORCcePzoE8", "Agonia Records"]
+    ],
+    "Suicidal Angels": [
+      ["Apokathilosis", "https://www.youtube.com/watch?v=VqIFRfnZFec", "Nuclear Blast Records"],
+      ["Purified by Fire", "https://www.youtube.com/watch?v=85pPL_68NYc", "Nuclear Blast Records"],
+      ["Division of Blood", "https://www.youtube.com/watch?v=YGZ519dUppw", "NoiseArt Records"],
+      ["Bloodbath", "https://www.youtube.com/watch?v=zFNvi1mtJlc", "NoiseArt Records"]
+    ],
+    "Evil Invaders": [
+      ["Fast, Loud 'n' Rude", "https://www.youtube.com/watch?v=zhgwRBb48VI", "Napalm Records"],
+      ["Raising Hell", "https://www.youtube.com/watch?v=yG-Go0J1E34", "Napalm Records"],
+      ["Pulses of Pleasure", "https://www.youtube.com/watch?v=gn021SaIFHU", "Napalm Records"],
+      ["Mental Penitentiary", "https://www.youtube.com/watch?v=EZLEH9uSJlI", "Napalm Records"]
+    ],
+    /* África — África do Sul e Egito — videoclipes oficiais (canal da banda ou da gravadora) */
+    "Terminatryx": [
+      ["Shadow", "https://www.youtube.com/watch?v=eTvk-7Zz5rc", "TERMINATRYX"],
+      ["Siek + Sat", "https://www.youtube.com/watch?v=e3AP8PPqF9s", "TERMINATRYX"],
+      ["Virus", "https://www.youtube.com/watch?v=lDiRabFQXvg", "TERMINATRYX"],
+      ["Gone", "https://www.youtube.com/watch?v=NeiJPjnqfkM", "TERMINATRYX"]
+    ],
+    "Scarab": [
+      ["Bloodmoon Shadows", "https://www.youtube.com/watch?v=VMFd32e9Ppg", "Scarab Egypt"],
+      ["Serpents of the Nile (lyric video oficial)", "https://www.youtube.com/watch?v=uI6k2oAiGYM", "Scarab Egypt"],
+      ["Coffin Texts (lyric video oficial)", "https://www.youtube.com/watch?v=Z7XWiaAcM9E", "Scarab Egypt"],
+      ["Circles of Verminejya (lyric video oficial)", "https://www.youtube.com/watch?v=iak5NDINSPQ", "Scarab Egypt"]
+    ],
+    /* Ásia — Japão, Índia, Taiwan, Indonésia e Israel — videoclipes oficiais (canal da banda ou da gravadora) */
+    "United": [
+      ["Arise", "https://www.youtube.com/watch?v=Rl7mqUG1pyo", "SPIRITUAL BEAST"],
+      ["Trapped Fake World", "https://www.youtube.com/watch?v=42u7aDGHdOU", "SPIRITUAL BEAST"],
+      ["Fight Fear Kill", "https://www.youtube.com/watch?v=w-7N3KNBx-E", "SPIRITUAL BEAST"]
+    ],
+    "Outrage": [
+      ["My Final Day", "https://www.youtube.com/watch?v=COfyh2X-_bE", "UNIVERSAL MUSIC JAPAN"],
+      ["Summer Rain", "https://www.youtube.com/watch?v=QecaFO2J3zc", "OUTRAGE"],
+      ["Under Control of Law", "https://www.youtube.com/watch?v=MhURNhoRUlc", "OutrageVEVO"],
+      ["Machete III", "https://www.youtube.com/watch?v=3z9NxVdC5X4", "OutrageVEVO"]
+    ],
+    "Kryptos": [
+      ["Full Throttle", "https://www.youtube.com/watch?v=9YswLXyHdYk", "AFM Records"],
+      ["Afterburner", "https://www.youtube.com/watch?v=VnwcFnQw8-U", "AFM Records"],
+      ["Force of Danger", "https://www.youtube.com/watch?v=jaQuufDVYnk", "AFM Records"],
+      ["Electrify", "https://www.youtube.com/watch?v=tCEWUewMa_E", "AFM Records"]
+    ],
+    "Chthonic": [
+      ["Defenders of Bú-Tik Palace", "https://www.youtube.com/watch?v=a5z-AOdCAx8", "CHTHONIC 閃靈"],
+      ["Takao", "https://www.youtube.com/watch?v=e_UkowmQs30", "CHTHONIC 閃靈"],
+      ["Supreme Pain for the Tyrant", "https://www.youtube.com/watch?v=4jYsu5-TJQ8", "CHTHONIC 閃靈"],
+      ["Broken Jade", "https://www.youtube.com/watch?v=heF_NPJbv8Y", "CHTHONIC 閃靈"]
+    ],
+    "Seringai": [
+      ["Sejati", "https://www.youtube.com/watch?v=UIOWM-Hqepo", "seringaiofficial"],
+      ["Selamanya", "https://www.youtube.com/watch?v=ZfUbSD_iV0k", "seringaiofficial"],
+      ["Adrenalin Merusuh", "https://www.youtube.com/watch?v=eu_l4gy6FbA", "seringaiofficial"],
+      ["Ishtarkult", "https://www.youtube.com/watch?v=kpjdYqQ9cp0", "seringaiofficial"]
+    ],
+    "Hammercult": [
+      ["Metal Rules Tonight", "https://www.youtube.com/watch?v=_fNJN7yDs6o", "Steamhammer"],
+      ["Steelcrusher", "https://www.youtube.com/watch?v=dmvkW7EqsFI", "Steamhammer"],
+      ["Above the Ruins", "https://www.youtube.com/watch?v=q_G2e0WBwPo", "HammercultMetal"]
+    ],
+    /* Oceania — Austrália — videoclipes oficiais (canal da banda ou da gravadora) */
+    "Harlott": [
+      ["The Joyful Stain", "https://www.youtube.com/watch?v=MgdX6aZAAjM", "Metal Blade Records"],
+      ["Trial by Liar", "https://www.youtube.com/watch?v=dbqfEKcpr0A", "Metal Blade Records"],
+      ["Idol Minded", "https://www.youtube.com/watch?v=DPG6BfMukI8", "Metal Blade Records"],
+      ["First World Solutions", "https://www.youtube.com/watch?v=XCDTJZpBUMs", "Metal Blade Records"]
+    ],
+    "Desecrator": [
+      ["Thrash Is a Verb", "https://www.youtube.com/watch?v=xT2rlCbjRok", "Desecrator"],
+      ["Belly of the Beast", "https://www.youtube.com/watch?v=qP4pYe2CeOk", "Desecrator"],
+      ["Balancing on a Blade", "https://www.youtube.com/watch?v=OS_xmtVCpcI", "Desecrator"],
+      ["Summoning", "https://www.youtube.com/watch?v=C0jAd4lZ9HM", "Desecrator"]
+    ],
+    "Hidden Intent": [
+      ["Addicted to Thrash", "https://www.youtube.com/watch?v=b5B0rVKPcCU", "hiddenintentofficial"],
+      ["Breaking Point", "https://www.youtube.com/watch?v=ZQ7hsxVBgIM", "hiddenintentofficial"],
+      ["The Ruins", "https://www.youtube.com/watch?v=scE5RPKqrys", "hiddenintentofficial"],
+      ["Prey for Your Death", "https://www.youtube.com/watch?v=1GepJjub7UY", "hiddenintentofficial"]
     ]
+  };
+  /* Bandas pesquisadas no YouTube sem 3 videoclipes em canais oficiais
+     da banda ou da gravadora: a ficha explica isso e nenhum link não
+     oficial é incluído. */
+  var CLIPS_NONE = {
+    "Exciter": 1, "Razor": 1, "Obliveon": 1, "Slaughter": 1,
+    "Piledriver": 1, "Beyond Possession": 1, "Violator": 1,
+    "Ratos de Porão": 1, "Wrust": 1, "Mortal Sin": 1, "Cromok": 1,
+    "Impiety": 1, "Agro": 1
   };
 
   /* Fontes de áudio das tracklists: cada faixa com botão de play no
@@ -551,6 +857,7 @@
     COUNTRY_LINKS: COUNTRY_LINKS,
     VIDEO_SITES: VIDEO_SITES,
     CLIPS: CLIPS,
+    CLIPS_NONE: CLIPS_NONE,
     FAIXAS: FAIXAS
   };
 })();
