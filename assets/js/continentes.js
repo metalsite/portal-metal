@@ -188,15 +188,17 @@
     }
   }
 
-  /* ----- Videoclipes incorporados na ficha -----
-     Ao clicar em um videoclipe, o player embutido abre diretamente
-     abaixo do item, dentro do site, em 16:9 responsivo, com a API do
-     YouTube IFrame Player e youtube-nocookie.com. O iframe só é
-     criado após o clique, há botão de fechar, apenas um vídeo fica
-     aberto por vez e abrir um vídeo pausa o áudio do player do topo
-     (fechar não retoma o áudio automaticamente). Se a incorporação
-     estiver bloqueada, aparece 'Vídeo indisponível para exibição no
-     site'. Nenhum clipe direciona para o YouTube em outra aba. */
+  /* ----- Vídeos incorporados (ficha da banda e cenas lendárias) -----
+     Ao clicar em um videoclipe da ficha ou em um link "▶ full album"
+     de um álbum das Legendary Thrash Scenes, o player embutido abre
+     diretamente abaixo do item, dentro do site, em 16:9 responsivo,
+     com a API do YouTube IFrame Player e youtube-nocookie.com. O
+     iframe só é criado após o clique, há botão de fechar, apenas um
+     vídeo fica aberto por vez e abrir um vídeo pausa o áudio do
+     player do topo (fechar não retoma o áudio automaticamente). Se a
+     incorporação estiver bloqueada ou não houver vídeo adequado,
+     aparece 'Vídeo indisponível para exibição no site'. Nenhum vídeo
+     direciona para o YouTube em outra aba. */
   var openClip = null; /* { btn, panel, player } */
   var ytCallbacks = [];
   var ytLoading = false;
@@ -243,10 +245,13 @@
     var videoId = btn.getAttribute("data-video-id");
     var band = btn.getAttribute("data-band-name");
     var title = btn.getAttribute("data-clip-title");
+    var label = btn.hasAttribute("data-video-label")
+      ? btn.getAttribute("data-video-label") : "videoclipe oficial";
     var panel = document.createElement("div");
     panel.className = "clip-panel";
     panel.innerHTML =
-      '<div class="clip-panel-head"><span>▶ ' + esc(band) + " — " + esc(title) + ' — videoclipe oficial</span>' +
+      '<div class="clip-panel-head"><span>▶ ' + esc(band) + " — " + esc(title) +
+      (label ? " — " + esc(label) : "") + "</span>" +
       '<button class="clip-close" type="button" aria-label="Fechar o vídeo">✕</button></div>' +
       '<div class="clip-frame"><div class="clip-target"></div></div>';
     btn.parentNode.appendChild(panel);
@@ -254,6 +259,7 @@
     var state = { btn: btn, panel: panel, player: null };
     openClip = state;
     panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    if (!videoId) { showClipUnavailable(panel); return; }
     var timedOut = false;
     var timer = setTimeout(function () {
       timedOut = true;
@@ -276,12 +282,14 @@
       });
     });
   }
-  document.getElementById("bm-video").addEventListener("click", function (e) {
+  function onVideoAreaClick(e) {
     var closeBtn = e.target.closest(".clip-close");
     if (closeBtn) { closeVideo(); return; }
-    var btn = e.target.closest(".clip-btn");
+    var btn = e.target.closest(".clip-btn, .scene-full-btn");
     if (btn) openVideo(btn);
-  });
+  }
+  document.getElementById("bm-video").addEventListener("click", onVideoAreaClick);
+  document.getElementById("legendarias").addEventListener("click", onVideoAreaClick);
 
   /* ----- Ficha da banda ----- */
   var modal = document.getElementById("band-modal");
