@@ -554,8 +554,19 @@ li.playing .t-name{ color:#fff; font-weight:600; }
 .scene h4{ margin:16px 0 7px; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--faint); font-weight:600; }
 .scene ul{ margin:0; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:6px; }
 .scene ul li{ font-size:.8rem; font-weight:600; padding:4px 9px; border:1px solid var(--line); border-radius:999px; background:var(--bg-3); }
-.scene ol{ margin:0; padding:0; list-style:none; display:grid; gap:6px; font-size:.9rem; color:var(--muted); }
+.scene ol{ margin:0; padding:0; list-style:none; display:grid; gap:10px; font-size:.9rem; color:var(--muted); }
 .scene ol b{ color:var(--gold); font-family:"Barlow Condensed", sans-serif; margin-right:8px; }
+.scene ol li{ display:grid; gap:6px; }
+.scene-album{ display:flex; flex-wrap:wrap; align-items:baseline; min-width:0; }
+.scene-full-btn{
+  justify-self:start; cursor:pointer; font-family:inherit; font-size:.72rem; font-weight:700;
+  letter-spacing:.06em; text-transform:uppercase; color:#fff; background:var(--red);
+  border:1px solid var(--red-dark); border-radius:999px; padding:6px 12px; min-height:32px;
+}
+.scene-full-btn:hover{ background:var(--red-dark); }
+.scene-full-btn[aria-expanded="true"]{ background:var(--red-dark); border-color:var(--red); }
+.scene .clip-panel{ margin-top:2px; }
+.scene .clip-panel-head{ font-size:.86rem; }
 
 /* ---------- Ficha da banda ---------- */
 .band-modal{
