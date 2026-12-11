@@ -511,11 +511,38 @@ li.playing .t-name{ color:#fff; font-weight:600; }
 .atlas-note{ color:var(--faint); font-size:.88rem; margin-top:18px; max-width:80ch; }
 .atlas-empty{ color:var(--muted); border:1px dashed var(--line); border-radius:14px; padding:22px; margin-top:18px; }
 .band-sheet .clip-list{ margin:14px 0 0; padding:0; list-style:none; display:grid; gap:7px; }
-.band-sheet .clip-list a{ color:var(--red-ink); font-weight:600; text-decoration:none; }
-.band-sheet .clip-list a:hover{ text-decoration:underline; }
 .band-sheet .clip-title{ margin:18px 0 0; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--faint); font-weight:600; }
-.tagchip.clipchip{ border-color:var(--red-dark); color:var(--red-ink); background:rgba(210,31,38,.1); }
 .band-sheet .clip-chan{ color:var(--faint); font-size:.8rem; }
+.clip-btn{
+  width:100%; display:flex; align-items:center; gap:10px; flex-wrap:wrap; text-align:left; cursor:pointer;
+  background:var(--bg-3); border:1px solid var(--line); border-radius:10px; color:var(--ink);
+  padding:10px 12px; min-height:48px; font-family:inherit; font-size:.95rem;
+}
+.clip-btn:hover{ border-color:var(--red); }
+.clip-btn[aria-expanded="true"]{ border-color:var(--red); background:rgba(210,31,38,.1); }
+.clip-chip{
+  flex:0 0 auto; font-size:.72rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+  border:1px solid var(--red-dark); color:#fff; background:var(--red); border-radius:999px; padding:4px 10px;
+}
+.clip-btn .clip-name{ font-weight:600; flex:1 1 auto; min-width:0; }
+.clip-panel{ margin-top:8px; border:1px solid var(--red-dark); border-radius:12px; overflow:hidden; background:#000; }
+.clip-panel-head{
+  display:flex; align-items:center; gap:12px; padding:10px 12px;
+  background:var(--bg-3); font-weight:600; font-size:.92rem;
+}
+.clip-panel-head span{ flex:1; min-width:0; }
+.clip-close{
+  flex:0 0 auto; width:38px; height:38px; border-radius:50%; border:1px solid var(--line);
+  background:var(--bg-2); color:var(--ink); cursor:pointer; font-size:1rem; line-height:1;
+  display:inline-flex; align-items:center; justify-content:center;
+}
+.clip-close:hover{ border-color:var(--red); color:var(--red-ink); }
+.clip-frame{ position:relative; aspect-ratio:16 / 9; width:100%; background:#000; }
+.clip-frame iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+.clip-unavailable{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center;
+  padding:20px; color:var(--muted); font-weight:600;
+}
 
 /* ---------- Cenas lendárias ---------- */
 .scenes{ display:grid; grid-template-columns:repeat(3, 1fr); gap:22px; }
