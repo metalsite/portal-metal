@@ -14,6 +14,7 @@
   var BANDS = D.BANDS, BAND_CODE = D.BAND_CODE;
   var PORTAL = D.PORTAL, PORTAL_AUDIO = D.PORTAL_AUDIO, STATUS = D.STATUS;
   var ALBUMS = D.ALBUMS, COUNTRY_LINKS = D.COUNTRY_LINKS;
+  var FULL_ALBUM_VIDEOS = D.FULL_ALBUM_VIDEOS || {};
   var VIDEO_SITES = D.VIDEO_SITES, CLIPS = D.CLIPS, CLIPS_NONE = D.CLIPS_NONE || {};
 
   var CONTS = {
@@ -60,9 +61,10 @@
   });
 
   /* Painel do país (ao clicar na bandeira): só as bandas do país, sem
-     quantidade de vídeos, sem contagem de clipes e sem links de
-     vídeos — os videoclipes aparecem somente na ficha, ao clicar no
-     nome de uma banda. Aqui ficam apenas os links de músicas. */
+     quantidade de vídeos e sem contagem de clipes — os videoclipes
+     aparecem somente na ficha, ao clicar no nome de uma banda. Os
+     álbuns representativos citados aqui trazem o botão
+     "▶ full album", como todo álbum citado no portal. */
   function countryLinksHtml(c, bs) {
     var links = [];
     if (COUNTRY_LINKS[c]) links.push(COUNTRY_LINKS[c]);
@@ -74,6 +76,24 @@
     });
     if (!links.length) return "";
     return '<div class="country-links" aria-label="Músicas de ' + esc(c) + '">' + links.join("") + "</div>";
+  }
+
+  /* Botão "▶ full album" de um álbum citado no portal: o vídeo foi
+     encontrado no YouTube pela busca "[banda] - [álbum] - Full album"
+     e o ID fica em FULL_ALBUM_VIDEOS (bandas.js), chave
+     "Banda — Álbum". Sem vídeo adequado, o botão abre o painel com
+     'Vídeo indisponível para exibição no site'. */
+  function fullAlbumBtnHtml(band, album) {
+    var videoId = FULL_ALBUM_VIDEOS[band + " — " + album] || "";
+    return '<button class="full-album-btn" type="button" aria-expanded="false"' +
+      (videoId ? ' data-video-id="' + esc(videoId) + '"' : "") +
+      ' data-band-name="' + esc(band) + '" data-clip-title="' + esc(album) + ' — full album"' +
+      ' data-video-label="" aria-label="Assistir ao álbum completo ' + esc(album) + ", de " + esc(band) + ', aqui no site">▶ full album</button>';
+  }
+  function countryAlbumHtml(a) {
+    var m = /^(.+?) — (.+?) \(\d{4}\)$/.exec(a);
+    if (!m) return "<li>" + esc(a) + "</li>";
+    return "<li><span>" + esc(a) + "</span> " + fullAlbumBtnHtml(m[2], m[1]) + "</li>";
   }
 
   function render(termo) {
@@ -125,7 +145,7 @@
           '<div class="country-info"><b>' + flagOf(CODES[c]) + " " + esc(c) + "</b> · " + esc(CONTS[k]) + "<br><b>Resumo da cena:</b> " +
           esc(NOTES[c] || "Histórico da cena em curadoria — ainda não informado nesta base inicial.") +
           (Object.keys(regions).length ? "<br><b>Cidades e regiões da cena:</b> " + esc(Object.keys(regions).sort().join(" · ")) + "." : "") +
-          (ALBUMS[c] ? '<br><b>Álbuns representativos do país:</b><ul class="calbums">' + ALBUMS[c].map(function (a) { return "<li>" + esc(a) + "</li>"; }).join("") + "</ul>" : "<br><b>Álbuns representativos:</b> não informados nesta base inicial.") +
+          (ALBUMS[c] ? '<br><b>Álbuns representativos do país:</b><ul class="calbums">' + ALBUMS[c].map(countryAlbumHtml).join("") + "</ul>" : "<br><b>Álbuns representativos:</b> não informados nesta base inicial.") +
           countryLinksHtml(c, BANDS.filter(function (b) { return b.country === c; })) +
           "</div>" +
           '<div class="band-rows">';
@@ -188,9 +208,12 @@
     }
   }
 
-  /* ----- Vídeos incorporados (ficha da banda e cenas lendárias) -----
+  /* ----- Vídeos incorporados (ficha da banda e álbuns citados) -----
      Ao clicar em um videoclipe da ficha ou em um link "▶ full album"
-     de um álbum das Legendary Thrash Scenes, o player embutido abre
+     de qualquer álbum citado no portal (cards das bandas, Mais
+     thrash metal, álbuns representativos dos países, Legendary
+     Thrash Scenes, show em São Paulo e Clássicos essenciais), o
+     player embutido abre
      diretamente abaixo do item, dentro do site, em 16:9 responsivo,
      com a API do YouTube IFrame Player e youtube-nocookie.com. O
      iframe só é criado após o clique, há botão de fechar, apenas um
@@ -234,6 +257,7 @@
       try { openClip.player.destroy(); } catch (e) { /* player já removido */ }
     }
     if (openClip.panel && openClip.panel.parentNode) openClip.panel.parentNode.removeChild(openClip.panel);
+    if (openClip.item) openClip.item.classList.remove("has-video");
     if (openClip.btn) openClip.btn.setAttribute("aria-expanded", "false");
     openClip = null;
     /* Fechar o vídeo não retoma o áudio do topo automaticamente. */
@@ -256,7 +280,9 @@
       '<div class="clip-frame"><div class="clip-target"></div></div>';
     btn.parentNode.appendChild(panel);
     btn.setAttribute("aria-expanded", "true");
-    var state = { btn: btn, panel: panel, player: null };
+    var item = btn.closest("li");
+    if (item) item.classList.add("has-video");
+    var state = { btn: btn, panel: panel, player: null, item: item };
     openClip = state;
     panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
     if (!videoId) { showClipUnavailable(panel); return; }
@@ -285,11 +311,13 @@
   function onVideoAreaClick(e) {
     var closeBtn = e.target.closest(".clip-close");
     if (closeBtn) { closeVideo(); return; }
-    var btn = e.target.closest(".clip-btn, .scene-full-btn");
+    var btn = e.target.closest(".clip-btn, .scene-full-btn, .full-album-btn");
     if (btn) openVideo(btn);
   }
-  document.getElementById("bm-video").addEventListener("click", onVideoAreaClick);
-  document.getElementById("legendarias").addEventListener("click", onVideoAreaClick);
+  /* Delegação no documento: os botões "▶ full album" estão espalhados
+     por todas as seções e também são criados na renderização dos
+     países e da ficha. */
+  document.addEventListener("click", onVideoAreaClick);
 
   /* ----- Ficha da banda ----- */
   var modal = document.getElementById("band-modal");
@@ -322,6 +350,16 @@
     closeVideo();
     var video = document.getElementById("bm-video");
     var vhtml = "";
+    /* Álbum(ns) representativo(s) desta banda citados no portal, com
+       o botão "▶ full album" incorporado, como em todo o site. */
+    var bandAlbums = (ALBUMS[b.country] || []).filter(function (a) {
+      var m = /^(.+?) — (.+?) \(\d{4}\)$/.exec(a);
+      return m && m[2] === b.name;
+    });
+    if (bandAlbums.length) {
+      vhtml += '<p class="clip-title">Álbum representativo — toque para assistir ao disco completo aqui no portal</p><ul class="calbums">' +
+        bandAlbums.map(countryAlbumHtml).join("") + "</ul>";
+    }
     if (CLIPS[b.name]) {
       vhtml += '<p class="clip-title">Videoclipes oficiais (' + CLIPS[b.name].length + ') — toque para assistir aqui no portal</p><ul class="clip-list">' +
         CLIPS[b.name].map(function (clip) {
