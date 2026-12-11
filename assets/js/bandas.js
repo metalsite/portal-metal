@@ -27,7 +27,7 @@
   Object.keys(CODES).forEach(function (nome) { CODE_NAME[CODES[nome]] = nome; });
   var NOTES = {
     "Estados Unidos": "O berço do thrash metal: a Bay Area de São Francisco, Los Angeles e a Costa Leste de Nova York criaram, em poucos anos, quase todas as vertentes do estilo — e o Big Four (Metallica, Slayer, Megadeth e Anthrax) saiu daqui.",
-    "Canadá": "Cena enxuta e influente, dividida entre o Quebec francófono do Voivod e a Ontário de Razor e Exciter, com forte veia progressiva e técnica.",
+    "Canadá": "Cena enxuta e influente, dividida entre o Quebec francófono do Voivod e a Ontário de Razor e Exciter, com forte veia progressiva e técnica — e uma nova geração de speed/heavy metal tradicional em Toronto e Edmonton (Skull Fist, Cauldron e Striker), ao lado do thrash do Warsenal, de Joliette. Voivod, Annihilator, Anvil, Sacrifice, Anonymus, D.B.C., Warsenal, Striker, Skull Fist e Cauldron têm videoclipes oficiais cadastrados na ficha de cada banda. Exciter, Razor, Obliveon, Slaughter, Piledriver e Beyond Possession não têm 3 videoclipes em canais oficiais da banda ou da gravadora no YouTube, por isso as fichas delas ficam sem links de vídeo — nenhum link não oficial foi incluído.",
     "Brasil": "Uma das cenas mais extremas e respeitadas do mundo, nascida em Belo Horizonte e São Paulo nos anos 80 e exportada para o planeta pelo Sepultura.",
     "Alemanha": "O lar do thrash teutônico: som mais áspero e violento que o americano, concentrado nas cidades industriais do Vale do Ruhr.",
     "Reino Unido": "O thrash britânico herdou a energia da NWOBHM e floresceu no fim dos anos 80, com Onslaught, Sabbat e Xentrix à frente.",
@@ -89,6 +89,10 @@
 "Slaughter;Canadá;Toronto, Ontário;na;1984;Canadian Thrash Metal",
 "Piledriver;Canadá;Toronto, Ontário;na;1984;Canadian Thrash Metal",
 "Beyond Possession;Canadá;Calgary, Alberta;na;1985;Canadian Thrash Metal|Crossover Thrash",
+"Warsenal;Canadá;Joliette, Quebec;na;2012;Canadian Thrash Metal|Speed/Thrash Metal",
+"Striker;Canadá;Edmonton, Alberta;na;2007;Speed/Thrash Metal",
+"Skull Fist;Canadá;Toronto, Ontário;na;2006;Speed Metal",
+"Cauldron;Canadá;Toronto, Ontário;na;2006;Heavy Metal",
 "Transmetal;México;Cidade do México;ca;1987;Traditional Thrash Metal",
 "Strike Master;México;Cidade do México;ca;2005;Traditional Thrash Metal",
 "Chemicide;Costa Rica;San José;ca;;Traditional Thrash Metal",
@@ -319,6 +323,8 @@
     "Testament": "Ativa", "Exodus": "Ativa", "Sepultura": "Ativa", "Kreator": "Ativa",
     "Sodom": "Ativa", "Destruction": "Ativa", "Tankard": "Ativa", "Voivod": "Ativa",
     "Annihilator": "Ativa", "Overkill": "Ativa", "Sacred Reich": "Ativa", "Coroner": "Ativa",
+    "Anvil": "Ativa", "Sacrifice": "Ativa", "Anonymus": "Ativa", "D.B.C.": "Ativa",
+    "Warsenal": "Ativa", "Striker": "Ativa", "Skull Fist": "Ativa", "Cauldron": "Ativa",
     "Artillery": "Ativa", "Onslaught": "Ativa", "Korzus": "Ativa", "Violator": "Ativa",
     "Celtic Frost": "Encerrada (2008)", "Sarcófago": "Encerrada (2000)",
     "V8": "Encerrada (1987)", "Hermética": "Encerrada (1997)",
@@ -326,7 +332,7 @@
   };
   var ALBUMS = {
     "Estados Unidos": ["Master of Puppets — Metallica (1986)", "Reign in Blood — Slayer (1986)", "Rust in Peace — Megadeth (1990)"],
-    "Canadá": ["Killing Technology — Voivod (1987)", "Alice in Hell — Annihilator (1989)"],
+    "Canadá": ["Metal on Metal — Anvil (1982)", "Killing Technology — Voivod (1987)", "Alice in Hell — Annihilator (1989)", "Soldiers of Misfortune — Sacrifice (1990)"],
     "Brasil": ["I.N.R.I. — Sarcófago (1987)", "Beneath the Remains — Sepultura (1989)", "Arise — Sepultura (1991)"],
     "Alemanha": ["Pleasure to Kill — Kreator (1986)", "Release from Agony — Destruction (1987)", "Agent Orange — Sodom (1989)"],
     "Reino Unido": ["The Force — Onslaught (1986)", "History of a Time to Come — Sabbat (1988)"],
@@ -341,8 +347,13 @@
     "Alemanha": '<a href="https://metalsite.github.io/kreator/" target="_blank" rel="noopener">Fã site do Kreator</a>',
     "Brasil": '<a href="#banda-sepultura">Sepultura no portal — Beneath the Remains e Arise com player</a>'
   };
-  /* Videoclipes: fã sites com a central de clipes e clipes oficiais avulsos
-     (links do YouTube fornecidos pelo administrador do portal). */
+  /* Videoclipes oficiais: fã sites com a central de clipes e clipes
+     avulsos do YouTube, somente de canais oficiais da banda ou da
+     gravadora (terceiro item = canal que publicou o vídeo, conferido
+     no YouTube). Bandas canadenses: mínimo de 3 clipes por banda;
+     Exciter, Razor, Obliveon, Slaughter, Piledriver e Beyond
+     Possession não têm 3 videoclipes em canais oficiais, por isso
+     ficam sem lista em vez de receber links não oficiais. */
   var VIDEO_SITES = {
     "Slayer": ["https://metalsite.github.io/slayer/", "Videoclipes oficiais no fã site do Slayer"],
     "Kreator": ["https://metalsite.github.io/kreator/", "Videoclipes oficiais no fã site do Kreator"],
@@ -363,6 +374,78 @@
       ["Revolution Is My Name", "https://www.youtube.com/watch?v=_XI1DD_vJuY"],
       ["Piss", "https://www.youtube.com/watch?v=yeVJguP_T40"],
       ["All Over Tonight", "https://www.youtube.com/watch?v=6wmFZ5QvlvM"]
+    ],
+    /* Canadá — videoclipes oficiais (canal da banda ou da gravadora) */
+    "Voivod": [
+      ["Ravenous Medicine", "https://www.youtube.com/watch?v=SVJjbUsS2OU", "Noise Records"],
+      ["Tribal Convictions", "https://www.youtube.com/watch?v=yAI7gWFbvMM", "Noise Records"],
+      ["Psychic Vacuum", "https://www.youtube.com/watch?v=c0Miy1nppIU", "Noise Records"],
+      ["Clouds in My House", "https://www.youtube.com/watch?v=hC4E6mtKDls", "VoivodVEVO"],
+      ["Obsolete Beings", "https://www.youtube.com/watch?v=8ToK9VLJcxU", "Century Media Records"],
+      ["Synchro Anarchy", "https://www.youtube.com/watch?v=hryt9k8Zql8", "Century Media Records"]
+    ],
+    "Annihilator": [
+      ["Alison Hell", "https://www.youtube.com/watch?v=pTYHYglem-M", "Roadrunner Records"],
+      ["Stonewall", "https://www.youtube.com/watch?v=oooqGHuWuXU", "Roadrunner Records"],
+      ["Set the World on Fire", "https://www.youtube.com/watch?v=b8UlPDMJWsM", "Roadrunner Records"],
+      ["King of the Kill", "https://www.youtube.com/watch?v=0VsiK-yASzY", "Annihilator Official"],
+      ["21", "https://www.youtube.com/watch?v=HmkdbE_0PqA", "Annihilator Official"],
+      ["Armed to the Teeth", "https://www.youtube.com/watch?v=vrG4n8aZWIU", "Annihilator Official"]
+    ],
+    "Anvil": [
+      ["Metal on Metal", "https://www.youtube.com/watch?v=4dYP_psMuOU", "UnidiscMusic"],
+      ["Hope in Hell", "https://www.youtube.com/watch?v=3-mVoUYMVoc", "Steamhammer"],
+      ["Legal at Last", "https://www.youtube.com/watch?v=17u1hj34Ygw", "AFM Records"],
+      ["Ghost Shadow", "https://www.youtube.com/watch?v=RWCtuy3wp5o", "AFM Records"],
+      ["Take a Lesson", "https://www.youtube.com/watch?v=BZPbnuvsqQA", "AFM Records"],
+      ["Feed Your Fantasy", "https://www.youtube.com/watch?v=8dhQoQ7dptA", "AFM Records"]
+    ],
+    "Sacrifice": [
+      ["Re-Animation", "https://www.youtube.com/watch?v=vAYiL6V8VO0", "Sacrifice Official"],
+      ["Soldiers of Misfortune", "https://www.youtube.com/watch?v=YyATO665LgM", "Sacrifice Official"],
+      ["As the World Burns", "https://www.youtube.com/watch?v=p3ulfs8yw04", "Sacrifice Official"],
+      ["Antidote of Poison", "https://www.youtube.com/watch?v=kISqU7lqvp8", "Sacrifice Official"],
+      ["Missile", "https://www.youtube.com/watch?v=Hq0WtMSz-80", "Sacrifice Official"]
+    ],
+    "Anonymus": [
+      ["Enragé", "https://www.youtube.com/watch?v=fbIXmDrUHx4", "AnonymusTV"],
+      ["Décrisse", "https://www.youtube.com/watch?v=W9dshQG9MaU", "AnonymusTV"],
+      ["Un pied dans la tombe", "https://www.youtube.com/watch?v=OhGkmPScI8c", "AnonymusTV"],
+      ["Virtually Insane", "https://www.youtube.com/watch?v=PByC6eqhcUQ", "AnonymusTV"],
+      ["Suffer the Consequences", "https://www.youtube.com/watch?v=LkKQxTFFask", "AnonymusTV"],
+      ["Sous Pression", "https://www.youtube.com/watch?v=m0e8JnZEqlM", "Bam&Co-Heavy"]
+    ],
+    "D.B.C.": [
+      ["The Genesis Explosion", "https://www.youtube.com/watch?v=FTvGXib8YpU", "DBC - Dead Brain Cells"],
+      ["Final Act", "https://www.youtube.com/watch?v=1A0RBFAaNhk", "DBC - Dead Brain Cells"],
+      ["Pendulum (lyric video oficial)", "https://www.youtube.com/watch?v=GDgyjvpKuoU", "DBC - Dead Brain Cells"]
+    ],
+    "Warsenal": [
+      ["Dying on Stage", "https://www.youtube.com/watch?v=S1VvsOCYgG4", "Punishment 18 Records"],
+      ["NightStalker", "https://www.youtube.com/watch?v=6gHmfGHucGg", "Punishment 18 Records"],
+      ["Mass Grave Mass", "https://www.youtube.com/watch?v=MARrGrJVAas", "Massacre Records"],
+      ["Feeding the Wildfire", "https://www.youtube.com/watch?v=_D9S3uHL9Wg", "Massacre Records"],
+      ["Forever Lost", "https://www.youtube.com/watch?v=5GLdCYg2JUM", "The Svart Records Channel"]
+    ],
+    "Striker": [
+      ["Former Glory", "https://www.youtube.com/watch?v=JHVXIqJWZ4A", "Striker"],
+      ["On the Run", "https://www.youtube.com/watch?v=9j5uASFLkHw", "Striker"],
+      ["Phoenix Lights", "https://www.youtube.com/watch?v=KTihxzza7Q4", "Striker"],
+      ["Start Again", "https://www.youtube.com/watch?v=2Zb-Pmo7bFA", "Napalm Records"],
+      ["Fight for Your Life", "https://www.youtube.com/watch?v=Q3copluhs1E", "Napalm Records"]
+    ],
+    "Skull Fist": [
+      ["Head öf the Pack", "https://www.youtube.com/watch?v=HKUTpRhVYR4", "The Skull Fist Family"],
+      ["Commit to Rock", "https://www.youtube.com/watch?v=JpEZolbRkGg", "The Skull Fist Family"],
+      ["Bad for Good", "https://www.youtube.com/watch?v=GZ0pOmZLE8w", "The Skull Fist Family"],
+      ["You Belong to Me", "https://www.youtube.com/watch?v=AbGtTcRVupU", "The Skull Fist Family"],
+      ["Don't Cross Me", "https://www.youtube.com/watch?v=gNNrZZGMBuY", "The Skull Fist Family"]
+    ],
+    "Cauldron": [
+      ["Chained Up in Chains", "https://www.youtube.com/watch?v=QeJAZGLayBA", "Earache Records"],
+      ["All or Nothing", "https://www.youtube.com/watch?v=AaW3Ok0Tph8", "Earache Records"],
+      ["Nitebreaker", "https://www.youtube.com/watch?v=mmiNQu6tXB8", "Earache Records"],
+      ["Hold Your Fire", "https://www.youtube.com/watch?v=vM2pDrtces4", "CauldronVEVO"]
     ]
   };
 

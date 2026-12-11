@@ -69,7 +69,7 @@
         links.push('<a href="' + VIDEO_SITES[b.name][0] + '" target="_blank" rel="noopener">▶ ' + esc(b.name) + ' — videoclipes oficiais</a>');
       }
       if (CLIPS[b.name]) {
-        links.push('<a href="#ficha-' + esc(b.name) + '" data-open-band="' + esc(b.name) + '" data-open-country="' + esc(b.country) + '">▶ ' + esc(b.name) + ' — lista de videoclipes na ficha</a>');
+        links.push('<a href="#ficha-' + esc(b.name) + '" data-open-band="' + esc(b.name) + '" data-open-country="' + esc(b.country) + '">▶ ' + esc(b.name) + ' — ' + CLIPS[b.name].length + ' videoclipes oficiais na ficha</a>');
       }
     });
     if (!links.length) return "<br><b>Músicas e videoclipes:</b> links oficiais não informados nesta base inicial.";
@@ -134,7 +134,8 @@
             flagSpan(CODES[b.country], true) +
             '<span class="bname">' + esc(b.name) + "</span>" +
             '<span class="breg">' + esc(b.region || "Cidade não informada") + "</span>" +
-            '<span class="btags">' + b.tags.slice(0, 2).map(function (t) { return '<span class="tagchip">' + esc(t.replace(" Thrash Metal", "")) + "</span>"; }).join("") + "</span>" +
+            '<span class="btags">' + b.tags.slice(0, 2).map(function (t) { return '<span class="tagchip">' + esc(t.replace(" Thrash Metal", "")) + "</span>"; }).join("") +
+            (CLIPS[b.name] ? '<span class="tagchip clipchip">▶ ' + CLIPS[b.name].length + " clipes</span>" : "") + "</span>" +
             '<span class="byr">' + (b.year || "—") + "</span></button>";
         });
         html += "</div></article>";
@@ -229,10 +230,14 @@
       vhtml += '<a class="go-atlas" href="' + VIDEO_SITES[b.name][0] + '" target="_blank" rel="noopener">▶ ' + esc(VIDEO_SITES[b.name][1]) + " →</a>";
     }
     if (CLIPS[b.name]) {
-      vhtml += '<p class="clip-title">Videoclipes oficiais no YouTube</p><ul class="clip-list">' +
+      vhtml += '<p class="clip-title">Videoclipes oficiais no YouTube (' + CLIPS[b.name].length + ')</p><ul class="clip-list">' +
         CLIPS[b.name].map(function (clip) {
-          return '<li>▶ <a href="' + clip[1] + '" target="_blank" rel="noopener">' + esc(b.name) + " — " + esc(clip[0]) + "</a></li>";
+          return '<li>▶ <a href="' + clip[1] + '" target="_blank" rel="noopener">' + esc(b.name) + " — " + esc(clip[0]) + "</a>" +
+            (clip[2] ? ' <small class="clip-chan">canal oficial: ' + esc(clip[2]) + "</small>" : "") + "</li>";
         }).join("") + "</ul>";
+    } else if (b.country === "Canadá") {
+      vhtml += '<p class="clip-title">Videoclipes oficiais no YouTube</p>' +
+        '<p class="bnote">Não foram encontrados 3 videoclipes desta banda em canais oficiais da banda ou da gravadora no YouTube — por isso nenhum link não oficial foi incluído nesta ficha.</p>';
     }
     video.innerHTML = vhtml;
     modal.hidden = false;
