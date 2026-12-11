@@ -78,26 +78,28 @@
 
   function render(termo) {
     var q = norm((termo || "").trim());
+    function bandMatches(b) {
+      return !q || norm(b.name + " " + b.country + " " + b.region + " " + b.tags.join(" ")).indexOf(q) >= 0;
+    }
     var totalBands = 0, totalCountries = 0;
     var html = "";
     CONT_ORDER.forEach(function (k) {
       var countries = countriesOfCont(k).filter(function (c) {
         if (!q) return true;
         return BANDS.some(function (b) {
-          return b.cont === k && b.country === c &&
-            norm(b.name + " " + b.country + " " + b.region + " " + b.tags.join(" ")).indexOf(q) >= 0;
+          return b.cont === k && b.country === c && bandMatches(b);
         });
       });
       if (!countries.length) return;
       var nBands = countries.reduce(function (acc, c) {
-        return acc + BANDS.filter(function (b) { return b.cont === k && b.country === c; }).length;
+        return acc + BANDS.filter(function (b) { return b.cont === k && b.country === c && bandMatches(b); }).length;
       }, 0);
       totalBands += nBands; totalCountries += countries.length;
       html += '<div class="cont-session" id="cont-' + k + '">' +
         '<div class="cont-head"><h3>' + esc(CONTS[k]) + '</h3><span>' + countries.length + " país(es) · " + nBands + " banda(s) — toque em uma bandeira</span></div>" +
         '<div class="flag-grid" role="group" aria-label="Países de ' + esc(CONTS[k]) + '">';
       countries.forEach(function (c) {
-        var n = BANDS.filter(function (b) { return b.country === c; }).length;
+        var n = BANDS.filter(function (b) { return b.country === c && bandMatches(b); }).length;
         html += '<button class="flag-card" type="button" data-country="' + esc(c) + '" data-cont="' + k + '" aria-expanded="false">' +
           '<span class="flag-big">' + flagOf(CODES[c]) + "</span>" +
           '<span class="fname">' + esc(c) + "</span>" +
@@ -108,9 +110,7 @@
         var bs = BANDS.filter(function (b) { return b.country === c; }).slice()
           .sort(function (a, b) { return a.name.localeCompare(b.name, "pt-BR"); });
         if (q) {
-          var match = bs.filter(function (b) {
-            return norm(b.name + " " + b.country + " " + b.region + " " + b.tags.join(" ")).indexOf(q) >= 0;
-          });
+          var match = bs.filter(bandMatches);
           if (match.length) bs = match;
         }
         var regions = {};

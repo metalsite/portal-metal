@@ -26,9 +26,10 @@
   var CODE_NAME = {};
   Object.keys(CODES).forEach(function (nome) { CODE_NAME[CODES[nome]] = nome; });
   var NOTES = {
-    "Estados Unidos": "O berço do thrash metal: a Bay Area de São Francisco, Los Angeles e a Costa Leste de Nova York criaram, em poucos anos, quase todas as vertentes do estilo — e o Big Four (Metallica, Slayer, Megadeth e Anthrax) saiu daqui.",
+    "Estados Unidos": "O berço do thrash metal: a Bay Area de São Francisco, Los Angeles e a Costa Leste de Nova York criaram, em poucos anos, quase todas as vertentes do estilo — e o Big Four (Metallica, Slayer, Megadeth e Anthrax) saiu daqui. Também é o berço do death metal: a Flórida de Death, Morbid Angel, Obituary e Deicide e Nova York de Cannibal Corpse e Suffocation definiram o estilo.",
     "Canadá": "Cena enxuta e influente, dividida entre o Quebec francófono do Voivod e a Ontário de Razor e Exciter, com forte veia progressiva e técnica — e uma nova geração de speed/heavy metal tradicional em Toronto e Edmonton (Skull Fist, Cauldron e Striker), ao lado do thrash do Warsenal, de Joliette.",
-    "Brasil": "Uma das cenas mais extremas e respeitadas do mundo, nascida em Belo Horizonte e São Paulo nos anos 80 e exportada para o planeta pelo Sepultura.",
+    "Brasil": "Uma das cenas mais extremas e respeitadas do mundo, nascida em Belo Horizonte e São Paulo nos anos 80 e exportada para o planeta pelo Sepultura — e, no death metal, pelo Krisiun, de Ijuí, e pelo NervoChaos, de São Paulo.",
+    "Suécia": "A Suécia é a capital europeia do death metal: Estocolmo criou o som sueco de Entombed, Dismember, Grave e Unleashed, e Gotemburgo respondeu com o death melódico do At the Gates, que influenciou o metal moderno inteiro.",
     "Alemanha": "O lar do thrash teutônico: som mais áspero e violento que o americano, concentrado nas cidades industriais do Vale do Ruhr.",
     "Reino Unido": "O thrash britânico herdou a energia da NWOBHM e floresceu no fim dos anos 80, com Onslaught, Sabbat e Xentrix à frente.",
     "Suíça": "Poucas bandas, impacto enorme: a técnica do Coroner e a escuridão do Celtic Frost influenciaram gerações inteiras do metal extremo.",
@@ -69,7 +70,7 @@
 "Juggernaut;Estados Unidos;Texas;na;1985;Progressive Thrash Metal",
 "D.R.I.;Estados Unidos;Texas;na;1982;Crossover Thrash",
 "Nasty Savage;Estados Unidos;Flórida;na;1983;Traditional Thrash Metal",
-"Atheist;Estados Unidos;Flórida;na;1984;Technical Thrash Metal|Progressive Thrash Metal",
+"Atheist;Estados Unidos;Flórida;na;1984;Technical Thrash Metal|Progressive Thrash Metal|Death Metal|Technical Death Metal",
 "Solstice;Estados Unidos;Flórida;na;1990;Traditional Thrash Metal",
 "Sacred Reich;Estados Unidos;Arizona;na;1985;Traditional Thrash Metal",
 "Flotsam and Jetsam;Estados Unidos;Arizona;na;1981;Traditional Thrash Metal|Speed/Thrash Metal",
@@ -198,7 +199,7 @@
 "Muro;Espanha;Madri;eu;1981;Speed/Thrash Metal",
 "Soziedad Alkoholika;Espanha;Vitoria-Gasteiz;eu;1988;Crossover Thrash",
 "Angelus Apatrida;Espanha;Albacete;eu;2000;Traditional Thrash Metal",
-"Pestilence;Países Baixos;Enschede;eu;1986;Technical Thrash Metal",
+"Pestilence;Países Baixos;Enschede;eu;1986;Technical Thrash Metal|Death Metal|Technical Death Metal",
 "Thanatos;Países Baixos;Roterdã;eu;1984;Traditional Thrash Metal",
 "Mandator;Países Baixos;;eu;1983;Traditional Thrash Metal",
 "Dead Head;Países Baixos;Kampen;eu;1989;Traditional Thrash Metal",
@@ -288,8 +289,82 @@
 "Voice of Destruction;África do Sul;Cidade do Cabo;af;;Traditional Thrash Metal",
 "Terminatryx;África do Sul;Cidade do Cabo;af;2002;Traditional Thrash Metal",
 "Wrust;Botsuana;Gaborone;af;2000;Traditional Thrash Metal",
-"Scarab;Egito;Cairo;af;2006;Traditional Thrash Metal",
-"Tselatra;Madagascar;;af;;Traditional Thrash Metal"
+"Scarab;Egito;Cairo;af;2006;Death Metal|Old School Death Metal",
+"Tselatra;Madagascar;;af;;Traditional Thrash Metal",
+/* Death metal — América do Norte */
+"Death;Estados Unidos;Orlando, Flórida;na;1983;Death Metal|Progressive Death Metal",
+"Morbid Angel;Estados Unidos;Tampa, Flórida;na;1983;Death Metal|Old School Death Metal",
+"Obituary;Estados Unidos;Tampa, Flórida;na;1984;Death Metal|Old School Death Metal",
+"Deicide;Estados Unidos;Tampa, Flórida;na;1987;Death Metal|Old School Death Metal",
+"Cannibal Corpse;Estados Unidos;Buffalo, Nova York;na;1988;Death Metal|Brutal Death Metal",
+"Suffocation;Estados Unidos;Centereach, Nova York;na;1988;Death Metal|Brutal Death Metal|Technical Death Metal",
+"Immolation;Estados Unidos;Yonkers, Nova York;na;1986;Death Metal|Old School Death Metal",
+"Incantation;Estados Unidos;Johnstown, Pensilvânia;na;1989;Death Metal|Old School Death Metal",
+"Autopsy;Estados Unidos;Concord, Califórnia;na;1987;Death Metal|Death/Doom Metal",
+"Possessed;Estados Unidos;El Sobrante, Califórnia;na;1982;Death Metal|Death/Thrash Metal",
+"Nile;Estados Unidos;Greenville, Carolina do Sul;na;1993;Death Metal|Technical Death Metal",
+"Dying Fetus;Estados Unidos;Upper Marlboro, Maryland;na;1991;Death Metal|Brutal Death Metal",
+"Cryptopsy;Canadá;Montreal, Quebec;na;1988;Death Metal|Technical Death Metal",
+"Kataklysm;Canadá;Montreal, Quebec;na;1991;Death Metal|Melodic Death Metal",
+"Gorguts;Canadá;Sherbrooke, Quebec;na;1989;Death Metal|Technical Death Metal|Progressive Death Metal",
+/* Death metal — América Central e Caribe */
+"Cenotaph;México;Cidade do México;ca;1988;Death Metal|Old School Death Metal",
+/* Death metal — América do Sul */
+"Krisiun;Brasil;Ijuí, Rio Grande do Sul;sa;1990;Death Metal|Brutal Death Metal",
+"NervoChaos;Brasil;São Paulo, São Paulo;sa;1996;Death Metal|Old School Death Metal",
+"Headhunter D.C.;Brasil;Salvador, Bahia;sa;1987;Death Metal|Old School Death Metal",
+"Mystifier;Brasil;Salvador, Bahia;sa;1989;Death Metal|Blackened Death Metal",
+"Masacre;Colômbia;Medellín;sa;1988;Death Metal|Old School Death Metal",
+"Mortem;Peru;Lima;sa;1986;Death Metal|Blackened Death Metal",
+"Atomic Aggressor;Chile;Santiago;sa;1985;Death Metal|Old School Death Metal",
+/* Death metal — Europa */
+"Entombed;Suécia;Estocolmo;eu;1987;Death Metal|Swedish Death Metal",
+"Dismember;Suécia;Estocolmo;eu;1988;Death Metal|Swedish Death Metal",
+"Grave;Suécia;Visby, Gotland;eu;1986;Death Metal|Swedish Death Metal",
+"Unleashed;Suécia;Estocolmo;eu;1989;Death Metal|Swedish Death Metal",
+"At the Gates;Suécia;Gotemburgo;eu;1990;Death Metal|Melodic Death Metal",
+"Arch Enemy;Suécia;Halmstad;eu;1995;Death Metal|Melodic Death Metal",
+"Amon Amarth;Suécia;Tumba;eu;1992;Death Metal|Melodic Death Metal",
+"Bloodbath;Suécia;Estocolmo;eu;1998;Death Metal|Swedish Death Metal",
+"Amorphis;Finlândia;Helsinque;eu;1990;Death Metal|Melodic Death Metal|Progressive Metal",
+"Children of Bodom;Finlândia;Espoo;eu;1993;Death Metal|Melodic Death Metal",
+"Insomnium;Finlândia;Joensuu;eu;1997;Death Metal|Melodic Death Metal",
+"Cadaver;Noruega;Råde;eu;1988;Death Metal|Old School Death Metal",
+"Illdisposed;Dinamarca;Aarhus;eu;1991;Death Metal|Melodic Death Metal",
+"Bolt Thrower;Reino Unido;Coventry, Inglaterra;eu;1986;Death Metal|Old School Death Metal",
+"Carcass;Reino Unido;Liverpool, Inglaterra;eu;1985;Death Metal|Melodic Death Metal|Grindcore",
+"Napalm Death;Reino Unido;Meriden, Inglaterra;eu;1981;Death Metal|Grindcore",
+"Benediction;Reino Unido;Birmingham, Inglaterra;eu;1989;Death Metal|Old School Death Metal",
+"Asphyx;Países Baixos;Oldenzaal;eu;1987;Death Metal|Death/Doom Metal",
+"Gorefest;Países Baixos;Goes;eu;1989;Death Metal|Old School Death Metal",
+"Sinister;Países Baixos;Schiedam;eu;1988;Death Metal|Old School Death Metal",
+"Morgoth;Alemanha;Meschede;eu;1985;Death Metal|Old School Death Metal",
+"Necrophagist;Alemanha;Karlsruhe;eu;1992;Death Metal|Technical Death Metal",
+"Obscura;Alemanha;Landshut;eu;2002;Death Metal|Technical Death Metal|Progressive Death Metal",
+"Vader;Polônia;Olsztyn;eu;1983;Death Metal|Death/Thrash Metal",
+"Behemoth;Polônia;Gdańsk;eu;1991;Death Metal|Blackened Death Metal",
+"Decapitated;Polônia;Krosno;eu;1996;Death Metal|Technical Death Metal",
+"Gojira;França;Bayonne;eu;1996;Death Metal|Progressive Death Metal",
+"Benighted;França;Saint-Étienne;eu;1998;Death Metal|Brutal Death Metal",
+"Fleshgod Apocalypse;Itália;Perugia;eu;2007;Death Metal|Symphonic Death Metal|Technical Death Metal",
+"Avulsed;Espanha;Madri;eu;1991;Death Metal|Old School Death Metal",
+"Septicflesh;Grécia;Atenas;eu;1990;Death Metal|Symphonic Death Metal",
+"Aborted;Bélgica;Waregem;eu;1995;Death Metal|Brutal Death Metal",
+"Belphegor;Áustria;Salzburgo;eu;1991;Death Metal|Blackened Death Metal",
+"Krabathor;República Tcheca;Uherské Hradiště;eu;1984;Death Metal|Old School Death Metal",
+/* Death metal — Ásia */
+"Defiled;Japão;Tóquio;as;1992;Death Metal|Brutal Death Metal",
+"Coffins;Japão;Tóquio;as;1996;Death Metal|Death/Doom Metal",
+"Jasad;Indonésia;Bandung;as;1990;Death Metal|Brutal Death Metal",
+"Deadsquad;Indonésia;Jacarta;as;2006;Death Metal|Technical Death Metal",
+"Demonic Resurrection;Índia;Mumbai;as;2000;Death Metal|Blackened Death Metal|Symphonic Death Metal",
+"Melechesh;Israel;Jerusalém;as;1993;Death Metal|Blackened Death Metal",
+/* Death metal — Oceania */
+"Psycroptic;Austrália;Hobart, Tasmânia;oc;1999;Death Metal|Technical Death Metal",
+"Disembowelment;Austrália;Melbourne;oc;1989;Death Metal|Death/Doom Metal",
+"Ulcerate;Nova Zelândia;Auckland;oc;2000;Death Metal|Technical Death Metal|Progressive Death Metal",
+/* Death metal — África */
+"Vulvodynia;África do Sul;Durban;af;2013;Death Metal|Brutal Death Metal"
   ];
   var BANDS = RAW.map(function (line) {
     var p = line.split(";");
@@ -331,7 +406,7 @@
     "Holocausto": "Encerrada", "Demolition Hammer": "Ativa", "Vio-lence": "Ativa"
   };
   var ALBUMS = {
-    "Estados Unidos": ["Master of Puppets — Metallica (1986)", "Reign in Blood — Slayer (1986)", "Rust in Peace — Megadeth (1990)"],
+    "Estados Unidos": ["Master of Puppets — Metallica (1986)", "Reign in Blood — Slayer (1986)", "Rust in Peace — Megadeth (1990)", "Human — Death (1991)", "Tomb of the Mutilated — Cannibal Corpse (1992)"],
     "Canadá": ["Metal on Metal — Anvil (1982)", "Killing Technology — Voivod (1987)", "Alice in Hell — Annihilator (1989)", "Soldiers of Misfortune — Sacrifice (1990)"],
     "Brasil": ["I.N.R.I. — Sarcófago (1987)", "Beneath the Remains — Sepultura (1989)", "Arise — Sepultura (1991)"],
     "Alemanha": ["Pleasure to Kill — Kreator (1986)", "Release from Agony — Destruction (1987)", "Agent Orange — Sodom (1989)"],
@@ -340,7 +415,8 @@
     "Japão": ["Envenom — Sabbat (1991)", "Black Clouds — Outrage (1988)"],
     "Argentina": ["Luchando por el Metal — V8 (1983)", "Ácido Argentino — Hermética (1991)"],
     "Chile": ["Victimized — Criminal (1994)"],
-    "Austrália": ["Mayhemic Destruction — Mortal Sin (1987)", "Face of Despair — Mortal Sin (1989)"]
+    "Austrália": ["Mayhemic Destruction — Mortal Sin (1987)", "Face of Despair — Mortal Sin (1989)"],
+    "Suécia": ["Left Hand Path — Entombed (1990)", "Like an Ever Flowing Stream — Dismember (1991)", "Slaughter of the Soul — At the Gates (1995)"]
   };
   var COUNTRY_LINKS = {
     "Estados Unidos": '<a href="https://metalsite.github.io/slayer/" target="_blank" rel="noopener">Fã site do Slayer</a> · <a href="#banda-metallica">Metallica no portal</a>',
@@ -743,6 +819,333 @@
       ["Breaking Point", "https://www.youtube.com/watch?v=ZQ7hsxVBgIM", "hiddenintentofficial"],
       ["The Ruins", "https://www.youtube.com/watch?v=scE5RPKqrys", "hiddenintentofficial"],
       ["Prey for Your Death", "https://www.youtube.com/watch?v=1GepJjub7UY", "hiddenintentofficial"]
+    ],
+    /* Death metal — América do Norte — videoclipes oficiais (canal da banda ou da gravadora) */
+    "Morbid Angel": [
+      ["Immortal Rites", "https://www.youtube.com/watch?v=1spDf2sbuxk", "Earache Records"],
+      ["Blessed Are the Sick", "https://www.youtube.com/watch?v=ZQICnj5pPKs", "Earache Records"],
+      ["God of Emptiness", "https://www.youtube.com/watch?v=lyPvUIt_YWg", "Earache Records"],
+      ["Where the Slime Live", "https://www.youtube.com/watch?v=F0cn5iAQjbY", "Earache Records"]
+    ],
+    "Obituary": [
+      ["The End Complete", "https://www.youtube.com/watch?v=rE34z7uVjSM", "Roadrunner Records"],
+      ["Insane", "https://www.youtube.com/watch?v=ehQtpXHCdJI", "Roadrunner Records"],
+      ["Ten Thousand Ways to Die", "https://www.youtube.com/watch?v=tEznVpX4MBE", "RelapseRecords"],
+      ["Dying of Everything", "https://www.youtube.com/watch?v=H-4r3ZjRhts", "RelapseRecords"]
+    ],
+    "Deicide": [
+      ["Scars of the Crucifix", "https://www.youtube.com/watch?v=-l-OiglL460", "DeicideVEVO"],
+      ["Homage for Satan", "https://www.youtube.com/watch?v=IJkMrl4AG8w", "Earache Records"],
+      ["End the Wrath of God", "https://www.youtube.com/watch?v=hOYXgRzkl2k", "Century Media Records"],
+      ["Bury the Cross... With Your Christ", "https://www.youtube.com/watch?v=9Pj67ZU89i4", "Deicide"]
+    ],
+    "Cannibal Corpse": [
+      ["Staring Through the Eyes of the Dead", "https://www.youtube.com/watch?v=dFTUkFyO4ro", "Metal Blade Records"],
+      ["Devoured by Vermin", "https://www.youtube.com/watch?v=u58IHiS6Yg4", "Metal Blade Records"],
+      ["Evisceration Plague", "https://www.youtube.com/watch?v=7_lZ6jkcivA", "Cannibal Corpse"],
+      ["Blood Blind", "https://www.youtube.com/watch?v=2JeV-xpW57w", "Metal Blade Records"]
+    ],
+    "Suffocation": [
+      ["Abomination Reborn", "https://www.youtube.com/watch?v=i6nrglujp1U", "RelapseRecords"],
+      ["Surgery of Impalement", "https://www.youtube.com/watch?v=mCmuTAROzh0", "RelapseRecords"],
+      ["Seraphim Enslavement", "https://www.youtube.com/watch?v=ba8VAT8ivPE", "Nuclear Blast Records"],
+      ["As Grace Descends", "https://www.youtube.com/watch?v=Jp1YSf_5mr8", "Nuclear Blast Records"]
+    ],
+    "Immolation": [
+      ["Adversary", "https://www.youtube.com/watch?v=K1Z-u9HnK0E", "Nuclear Blast Records"],
+      ["Bend Towards the Dark", "https://www.youtube.com/watch?v=ma9KpLwqZJs", "Nuclear Blast Records"],
+      ["Attrition", "https://www.youtube.com/watch?v=aSAX6hpiTZM", "Nuclear Blast Records"],
+      ["When the Jackals Come", "https://www.youtube.com/watch?v=1u7wZFkmaVA", "Nuclear Blast Records"]
+    ],
+    "Incantation": [
+      ["Carrion Prophecy", "https://www.youtube.com/watch?v=xWrpn9ew9Yo", "Incantation Death Metal"],
+      ["Invoked Infinity", "https://www.youtube.com/watch?v=LCKZZ7avUes", "LISTENABLE RECORDS"],
+      ["Fury's Manifesto", "https://www.youtube.com/watch?v=-kpneyOf5WA", "RelapseRecords"],
+      ["Entrails of the Hag Queen", "https://www.youtube.com/watch?v=PjDElBhjA7c", "RelapseRecords"]
+    ],
+    "Autopsy": [
+      ["Rabid Funeral", "https://www.youtube.com/watch?v=vZhA3osY7xQ", "PeacevilleRecords"],
+      ["Throatsaw (lyric video animado oficial)", "https://www.youtube.com/watch?v=P6MlcBhvN2s", "PeacevilleRecords"],
+      ["Skin by Skin (lyric video oficial)", "https://www.youtube.com/watch?v=fY1XB7Jlaeo", "PeacevilleRecords"]
+    ],
+    "Nile": [
+      ["Sacrifice Unto Sebek", "https://www.youtube.com/watch?v=09dFfqdVDi0", "RelapseRecords"],
+      ["Sarcophagus", "https://www.youtube.com/watch?v=X4pzLJdHddU", "RelapseRecords"],
+      ["Execration Text", "https://www.youtube.com/watch?v=44jRUTKDLYI", "RelapseRecords"],
+      ["Enduring the Eternal Molestation of Flame", "https://www.youtube.com/watch?v=99KHIkENKBM", "Nuclear Blast Records"]
+    ],
+    "Dying Fetus": [
+      ["One Shot, One Kill", "https://www.youtube.com/watch?v=gvJt9IqoGVU", "RelapseRecords"],
+      ["Homicidal Retribution", "https://www.youtube.com/watch?v=wc6eSBmJRxc", "RelapseRecords"],
+      ["Your Treachery Will Die With You", "https://www.youtube.com/watch?v=i8Jjy3Zy7kk", "RelapseRecords"],
+      ["Compulsion for Cruelty", "https://www.youtube.com/watch?v=eknenF4E72c", "RelapseRecords"]
+    ],
+    "Cryptopsy": [
+      ["Worship Your Demons", "https://www.youtube.com/watch?v=sB_wCYF4BCM", "Century Media Records"],
+      ["The Pestilence That Walketh in Darkness", "https://www.youtube.com/watch?v=AmFLcAraMi0", "Century Media Records"],
+      ["In Abeyance", "https://www.youtube.com/watch?v=-uQXG3xLgAI", "Nuclear Blast Records"],
+      ["Until There's Nothing Left", "https://www.youtube.com/watch?v=MYjdfXLFHqA", "Season of Mist"]
+    ],
+    "Kataklysm": [
+      ["Shadows and Dust", "https://www.youtube.com/watch?v=s7FgQscltl8", "Nuclear Blast Records"],
+      ["Taking the World by Storm", "https://www.youtube.com/watch?v=_Gawms8BM3o", "Nuclear Blast Records"],
+      ["The Black Sheep", "https://www.youtube.com/watch?v=V-KME77Pi60", "Nuclear Blast Records"],
+      ["Goliath", "https://www.youtube.com/watch?v=0zkef7hf3eU", "Nuclear Blast Records"]
+    ],
+    /* Death metal — América do Sul — videoclipes oficiais (canal da banda ou da gravadora) */
+    "Krisiun": [
+      ["Murderer", "https://www.youtube.com/watch?v=RvyCH9e32mw", "Century Media Records"],
+      ["Blood of Lions", "https://www.youtube.com/watch?v=liaSRd_Aw0o", "Century Media Records"],
+      ["Scourge of the Enthroned", "https://www.youtube.com/watch?v=mKg7oGhv79E", "Century Media Records"],
+      ["Serpent Messiah", "https://www.youtube.com/watch?v=09OcuA6D01c", "Century Media Records"]
+    ],
+    "NervoChaos": [
+      ["Whisperer in Darkness", "https://www.youtube.com/watch?v=LhuH7cvfuIM", "Hammerheart Records"],
+      ["Of Evil and Men", "https://www.youtube.com/watch?v=xkS4a67P6Lo", "Hammerheart Records"],
+      ["Torn Apart", "https://www.youtube.com/watch?v=l7hShNhlbXg", "Emanzipation Productions"],
+      ["The Devil's Man", "https://www.youtube.com/watch?v=BYE24002mn8", "Black Lion Records TV"]
+    ],
+    "Masacre": [
+      ["Donde habita el mal", "https://www.youtube.com/watch?v=QBoiK7sFWD0", "MASACRE Metal Oficial"],
+      ["Reality Death", "https://www.youtube.com/watch?v=9y0H8lRvevQ", "MASACRE Metal Oficial"],
+      ["La guerra", "https://www.youtube.com/watch?v=EJWcEc3AQOk", "MASACRE Metal Oficial"]
+    ],
+    /* Death metal — Europa — videoclipes oficiais (canal da banda ou da gravadora) */
+    "Entombed": [
+      ["Left Hand Path", "https://www.youtube.com/watch?v=oX4KTg3W3Bc", "Earache Records"],
+      ["Stranger Aeons", "https://www.youtube.com/watch?v=bNY3pKJ0A-A", "Earache Records"],
+      ["Hollowman", "https://www.youtube.com/watch?v=skn3VFz5pUM", "Earache Records"],
+      ["Wolverine Blues", "https://www.youtube.com/watch?v=uNi0tsCU-6g", "Earache Records"]
+    ],
+    "Dismember": [
+      ["Soon to Be Dead", "https://www.youtube.com/watch?v=Uro5IKdCzcc", "Dismember"],
+      ["Dreaming in Red", "https://www.youtube.com/watch?v=A7B-IzWFmpA", "Dismember"],
+      ["Casket Garden", "https://www.youtube.com/watch?v=WLAk13Q2t3U", "Nuclear Blast Records"],
+      ["Skinfather", "https://www.youtube.com/watch?v=Zgy8GT6urT4", "Nuclear Blast Records"]
+    ],
+    "Unleashed": [
+      ["Before the Creation of Time", "https://www.youtube.com/watch?v=R3UHfA5dCAw", "Century Media Records"],
+      ["The One Insane", "https://www.youtube.com/watch?v=kLBi26ie2cw", "Century Media Records"],
+      ["War Comes Again", "https://www.youtube.com/watch?v=fa0oVVeVAbk", "Napalm Records"],
+      ["You Are the Warrior!", "https://www.youtube.com/watch?v=S72MNNQGqjY", "Napalm Records"]
+    ],
+    "At the Gates": [
+      ["Blinded by Fear", "https://www.youtube.com/watch?v=nCtjAmtIGf0", "Earache Records"],
+      ["Death and the Labyrinth", "https://www.youtube.com/watch?v=hzjshF0TFm8", "Century Media Records"],
+      ["To Drink from the Night Itself", "https://www.youtube.com/watch?v=dhru7gT0cIE", "Century Media Records"],
+      ["The Nightmare of Being", "https://www.youtube.com/watch?v=_piYcbufqrw", "Century Media Records"]
+    ],
+    "Arch Enemy": [
+      ["Nemesis", "https://www.youtube.com/watch?v=n9AcG0glVu4", "Century Media Records"],
+      ["War Eternal", "https://www.youtube.com/watch?v=InRMwptcgAo", "Century Media Records"],
+      ["The Eagle Flies Alone", "https://www.youtube.com/watch?v=mjF1rmSV1dM", "Century Media Records"],
+      ["Handshake with Hell", "https://www.youtube.com/watch?v=dsuhfOD7emE", "Arch Enemy"]
+    ],
+    "Amon Amarth": [
+      ["Twilight of the Thunder God", "https://www.youtube.com/watch?v=mfcTbK-U1YQ", "Amon Amarth"],
+      ["Guardians of Asgaard", "https://www.youtube.com/watch?v=ARnBgW5XgSo", "Metal Blade Records"],
+      ["Deceiver of the Gods", "https://www.youtube.com/watch?v=CpAcxbtXUgQ", "Metal Blade Records"],
+      ["Destroyer of the Universe", "https://www.youtube.com/watch?v=5aaOqUYG8Tw", "Metal Blade Records"]
+    ],
+    "Bloodbath": [
+      ["Zombie Inferno", "https://www.youtube.com/watch?v=QlDMQZYNoFU", "Napalm Records"],
+      ["Putrefying Corpse", "https://www.youtube.com/watch?v=O7IGI-5GiHk", "Napalm Records"],
+      ["No God Before Me (lyric video oficial)", "https://www.youtube.com/watch?v=a4UYW5Oty2o", "Napalm Records"],
+      ["Carved (lyric video oficial)", "https://www.youtube.com/watch?v=W7Pi_T_DtlU", "Napalm Records"]
+    ],
+    "Amorphis": [
+      ["Black Winter Day", "https://www.youtube.com/watch?v=FxG5pjI8wLk", "RelapseRecords"],
+      ["House of Sleep", "https://www.youtube.com/watch?v=V9epeO7r8vs", "Amorphis"],
+      ["Silent Waters", "https://www.youtube.com/watch?v=tb2gjwq1WXg", "Reigning Phoenix Music"],
+      ["Amongst Stars", "https://www.youtube.com/watch?v=Jg2VqUTNjsw", "Reigning Phoenix Music"]
+    ],
+    "Children of Bodom": [
+      ["Deadnight Warrior", "https://www.youtube.com/watch?v=Ux76AcQfrnw", "cobofficial"],
+      ["Sixpounder", "https://www.youtube.com/watch?v=09KScSe4hIc", "cobofficial"],
+      ["Trashed, Lost & Strungout", "https://www.youtube.com/watch?v=5YipVQtdrGM", "cobofficial"],
+      ["Smile Pretty for the Devil", "https://www.youtube.com/watch?v=f69eXZv_vpE", "Spinefarm"]
+    ],
+    "Insomnium": [
+      ["While We Sleep", "https://www.youtube.com/watch?v=vBZ5SLJmfdw", "Century Media Records"],
+      ["Heart Like a Grave", "https://www.youtube.com/watch?v=Xy5KAHD2uak", "Century Media Records"],
+      ["Valediction", "https://www.youtube.com/watch?v=_ZLguQ-8w3M", "Century Media Records"],
+      ["Lilian", "https://www.youtube.com/watch?v=rSU9I4W8czE", "Century Media Records"]
+    ],
+    "Cadaver": [
+      ["Decomposed Metal Skin", "https://www.youtube.com/watch?v=t4sezOk6GKQ", "Candlelight"],
+      ["The Age of the Offended", "https://www.youtube.com/watch?v=REoAdw9H3HE", "Nuclear Blast Records"],
+      ["Reborn", "https://www.youtube.com/watch?v=n4KKJ2iNnJM", "Nuclear Blast Records"],
+      ["Years of Nothing", "https://www.youtube.com/watch?v=50vgBfDWmN0", "Nuclear Blast Records"]
+    ],
+    "Illdisposed": [
+      ["Eyes Popping Out", "https://www.youtube.com/watch?v=yFoijhIiQtc", "Massacre Records"],
+      ["Lay Low", "https://www.youtube.com/watch?v=p6COZApE9OE", "Massacre Records"],
+      ["...For the Dead", "https://www.youtube.com/watch?v=FtzGtpHF74o", "Massacre Records"],
+      ["Your Darkest Son (lyric video oficial)", "https://www.youtube.com/watch?v=dSOCQ_JBKwI", "Massacre Records"]
+    ],
+    "Carcass": [
+      ["Corporal Jigsore Quandary", "https://www.youtube.com/watch?v=F5nGo7yUtlE", "Earache Records"],
+      ["Incarnated Solvent Abuse", "https://www.youtube.com/watch?v=AfjYYh2AWrs", "Earache Records"],
+      ["Heartwork", "https://www.youtube.com/watch?v=ZpbpOgUybBM", "Earache Records"],
+      ["Unfit for Human Consumption", "https://www.youtube.com/watch?v=5KKYJD09qCk", "Nuclear Blast Records"]
+    ],
+    "Napalm Death": [
+      ["Plague Rages", "https://www.youtube.com/watch?v=ZaCsZAaXlU4", "Earache Records"],
+      ["Greed Killing", "https://www.youtube.com/watch?v=rLQvYoeqhfo", "Earache Records"],
+      ["The Wolf I Feed", "https://www.youtube.com/watch?v=el5ewJxBASo", "Century Media Records"],
+      ["Contagion", "https://www.youtube.com/watch?v=RCKYm2Gw8JA", "Century Media Records"]
+    ],
+    "Benediction": [
+      ["The Grotesque", "https://www.youtube.com/watch?v=ZzbqDDY7_5o", "Benediction Band"],
+      ["Stormcrow", "https://www.youtube.com/watch?v=M1vv1zPiJUE", "Nuclear Blast Records"],
+      ["Iterations of I", "https://www.youtube.com/watch?v=MUcd_koHUn8", "Nuclear Blast Records"],
+      ["Engines of War", "https://www.youtube.com/watch?v=X32lPrjt0Vw", "Nuclear Blast Records"]
+    ],
+    "Asphyx": [
+      ["Death the Brutal Way", "https://www.youtube.com/watch?v=XNChRN79Z7E", "Century Media Records"],
+      ["Deathhammer", "https://www.youtube.com/watch?v=IXhyzGc7_pc", "Century Media Records"],
+      ["The Nameless Elite", "https://www.youtube.com/watch?v=RnlmBNeopmE", "Century Media Records"],
+      ["Botox Implosion", "https://www.youtube.com/watch?v=9zw241m3JRQ", "Century Media Records"]
+    ],
+    "Gorefest": [
+      ["Erase", "https://www.youtube.com/watch?v=25Wgpi7JVaY", "Nuclear Blast Records"],
+      ["For the Masses", "https://www.youtube.com/watch?v=g1YH7PFy3no", "Nuclear Blast Records"],
+      ["Soul Survivor", "https://www.youtube.com/watch?v=N0EcW36q534", "Nuclear Blast Records"]
+    ],
+    "Sinister": [
+      ["Neurophobic", "https://www.youtube.com/watch?v=CYKoKR9kBiY", "Massacre Records"],
+      ["The Strangulation (lyric video oficial)", "https://www.youtube.com/watch?v=ZQme9xDjxs4", "Massacre Records"],
+      ["Blood Soaked Domain (lyric video oficial)", "https://www.youtube.com/watch?v=yTtNLIanrrQ", "Massacre Records"],
+      ["Apostles of the Weak (lyric video oficial)", "https://www.youtube.com/watch?v=OyihcZLeLLc", "Massacre Records"]
+    ],
+    "Morgoth": [
+      ["Isolated", "https://www.youtube.com/watch?v=OTb9HFabDrI", "Century Media Records"],
+      ["Sold Baptism", "https://www.youtube.com/watch?v=f6U3bqRUY0I", "Century Media Records"],
+      ["Under the Surface", "https://www.youtube.com/watch?v=jj4wcIP4Hy4", "Century Media Records"],
+      ["Traitor", "https://www.youtube.com/watch?v=TNO7bZHtznw", "Century Media Records"]
+    ],
+    "Obscura": [
+      ["The Anticosmic Overload", "https://www.youtube.com/watch?v=mesr2siegRg", "RelapseRecords"],
+      ["Akroasis", "https://www.youtube.com/watch?v=BNAqGrVrcMw", "RelapseRecords"],
+      ["Diluvium", "https://www.youtube.com/watch?v=-jypdLnySvA", "RelapseRecords"],
+      ["When Stars Collide", "https://www.youtube.com/watch?v=YQdGX_zefvg", "Nuclear Blast Records"]
+    ],
+    "Vader": [
+      ["Dark Age", "https://www.youtube.com/watch?v=fDOlnMNC53g", "Earache Records"],
+      ["Sword of the Witcher", "https://www.youtube.com/watch?v=2Rx_AA5GfNE", "Vader"],
+      ["Helleluyah (God Is Dead)", "https://www.youtube.com/watch?v=AhsxaLXSN64", "Vader"],
+      ["Cold Demons", "https://www.youtube.com/watch?v=LPdbZOoSI8k", "Vader"]
+    ],
+    "Behemoth": [
+      ["Conquer All", "https://www.youtube.com/watch?v=38j-i8jH7xk", "Behemoth"],
+      ["Ov Fire and the Void", "https://www.youtube.com/watch?v=HCysz_0Hicg", "Behemoth"],
+      ["Blow Your Trumpets Gabriel", "https://www.youtube.com/watch?v=Czx-OIyrQwQ", "Nuclear Blast Records"],
+      ["Bartzabel", "https://www.youtube.com/watch?v=Dhfy9TPga-c", "Behemoth"]
+    ],
+    "Decapitated": [
+      ["Spheres of Madness", "https://www.youtube.com/watch?v=8DgX6uf9DKY", "Earache Records"],
+      ["Day 69", "https://www.youtube.com/watch?v=R2AxbuC4ab0", "Earache Records"],
+      ["Earth Scar", "https://www.youtube.com/watch?v=yR7AnukIl8U", "Nuclear Blast Records"],
+      ["Cancer Culture", "https://www.youtube.com/watch?v=IG5nXhGptj4", "Nuclear Blast Records"]
+    ],
+    "Gojira": [
+      ["To Sirius", "https://www.youtube.com/watch?v=Dq4SvG4UrL0", "Gojira"],
+      ["L'Enfant Sauvage", "https://www.youtube.com/watch?v=BGHlZwMYO9g", "Gojira"],
+      ["Stranded", "https://www.youtube.com/watch?v=FNdC_3LR2AI", "Gojira"],
+      ["Amazonia", "https://www.youtube.com/watch?v=B4CcX720DW4", "Gojira"]
+    ],
+    "Benighted": [
+      ["Leatherface", "https://www.youtube.com/watch?v=oPDH83tFa9o", "Season of Mist"],
+      ["A Personified Evil", "https://www.youtube.com/watch?v=N2JGKyKoork", "Season of Mist"],
+      ["Scars", "https://www.youtube.com/watch?v=CW8FUPC5UbA", "Season of Mist"],
+      ["Metastasis", "https://www.youtube.com/watch?v=dAARJR60bzg", "Season of Mist"]
+    ],
+    "Fleshgod Apocalypse": [
+      ["The Violation", "https://www.youtube.com/watch?v=xjKyzwqIT7s", "Nuclear Blast Records"],
+      ["Epilogue", "https://www.youtube.com/watch?v=LXLl68Llf8E", "Nuclear Blast Records"],
+      ["Pathfinder", "https://www.youtube.com/watch?v=cAyR_wS1kxY", "Nuclear Blast Records"],
+      ["Sugar", "https://www.youtube.com/watch?v=Xmq3iyW02b8", "Nuclear Blast Records"]
+    ],
+    "Avulsed": [
+      ["Dead Flesh Awakened", "https://www.youtube.com/watch?v=NVG_D8j1Hzw", "XtreemMusic"],
+      ["Let Me Taste Your Flesh", "https://www.youtube.com/watch?v=_JhX2wRLHTM", "avulsedvideos"],
+      ["Lacerate to Dominate", "https://www.youtube.com/watch?v=ufrm5Aa9qsk", "XtreemMusic"],
+      ["Phoenix Cryptobiosis", "https://www.youtube.com/watch?v=C2yup8CidkI", "XtreemMusic"]
+    ],
+    "Septicflesh": [
+      ["Prometheus", "https://www.youtube.com/watch?v=7jB7OVYZUjs", "Season of Mist"],
+      ["Portrait of a Headless Man", "https://www.youtube.com/watch?v=Kdg4DLAPC4A", "Season of Mist"],
+      ["Martyr", "https://www.youtube.com/watch?v=9TXPzW5m-4c", "Season of Mist"],
+      ["Neuromancer", "https://www.youtube.com/watch?v=tyKJueEk0XM", "Nuclear Blast Records"]
+    ],
+    "Aborted": [
+      ["The Extirpation Agenda", "https://www.youtube.com/watch?v=UFQwMxVIwWM", "Century Media Records"],
+      ["Vespertine Decay", "https://www.youtube.com/watch?v=i6h1GPZi-g8", "Century Media Records"],
+      ["Dementophobia", "https://www.youtube.com/watch?v=zqolrLALUOY", "Century Media Records"],
+      ["Death Cult", "https://www.youtube.com/watch?v=TCCU0p7CbOw", "Nuclear Blast Records"]
+    ],
+    "Belphegor": [
+      ["Bondage Goat Zombie", "https://www.youtube.com/watch?v=2OuO6bHkC34", "Belphegor"],
+      ["Hell's Ambassador", "https://www.youtube.com/watch?v=D0bIQyMsK9Q", "Nuclear Blast Records"],
+      ["Der Geistertreiber", "https://www.youtube.com/watch?v=riOykB8uB_A", "Nuclear Blast Records"],
+      ["The Devils", "https://www.youtube.com/watch?v=fWrmIqRNFQw", "Belphegor"]
+    ],
+    "Krabathor": [
+      ["Pacifistic Death", "https://www.youtube.com/watch?v=uBAwZ7zlano", "HYPNOS official"],
+      ["Apocrypha", "https://www.youtube.com/watch?v=ihcL-Crfz3U", "HYPNOS official"],
+      ["Unnecessarity", "https://www.youtube.com/watch?v=3Yd_VH66Qmo", "HYPNOS official"],
+      ["Liquid", "https://www.youtube.com/watch?v=y8C6hcQ-qmo", "HYPNOS official"]
+    ],
+    /* Death metal — Ásia — videoclipes oficiais (canal da banda ou da gravadora) */
+    "Defiled": [
+      ["Portal", "https://www.youtube.com/watch?v=EIiQ4IV_AD8", "Season of Mist"],
+      ["Obsession", "https://www.youtube.com/watch?v=OpiUZbWDVYc", "Season of Mist"],
+      ["Horror Beyond Horror", "https://www.youtube.com/watch?v=qK-VnCKq2q0", "Season of Mist"],
+      ["Altered State", "https://www.youtube.com/watch?v=8V-fQLi863M", "Season of Mist"]
+    ],
+    "Jasad": [
+      ["Getih Jang Getih V.2", "https://www.youtube.com/watch?v=GpFh_jt_C7M", "JASAD OFFICIAL"],
+      ["Siliwangi", "https://www.youtube.com/watch?v=lxS8SkJJx2c", "JASAD OFFICIAL"],
+      ["Pasukan Karuhun", "https://www.youtube.com/watch?v=oJPVmHfaOa4", "JASAD OFFICIAL"],
+      ["Pancamakara (lyric video oficial)", "https://www.youtube.com/watch?v=H8ahyMDsQCY", "JASAD OFFICIAL"]
+    ],
+    "Deadsquad": [
+      ["Curse of the Black Plague", "https://www.youtube.com/watch?v=WZhWH_AlDtI", "Deadsquad Official"],
+      ["Patriot Moral Prematur", "https://www.youtube.com/watch?v=mKiXiYd-V_Q", "Deadsquad Official"],
+      ["Enigmatic Pandemonium", "https://www.youtube.com/watch?v=AyYtuePAB1A", "Deadsquad Official"],
+      ["Bangsat Kuasa", "https://www.youtube.com/watch?v=IqXJkiJOOkY", "Deadsquad Official"]
+    ],
+    "Demonic Resurrection": [
+      ["The Unrelenting Surge of Vengeance", "https://www.youtube.com/watch?v=QiAPUC5VXFw", "Candlelight"],
+      ["Narasimha — The Man-Lion", "https://www.youtube.com/watch?v=DVQkEAdVwUU", "Demonic Resurrection"],
+      ["Krishna — The Cowherd", "https://www.youtube.com/watch?v=NxX06WMVFto", "Demonic Resurrection"],
+      ["Death, Desolation and Despair", "https://www.youtube.com/watch?v=hsCABUlP-b8", "Demonic Resurrection"]
+    ],
+    "Melechesh": [
+      ["Grand Gathas of Baal Sin", "https://www.youtube.com/watch?v=0O5D0A-YHxg", "Nuclear Blast Records"],
+      ["Lost Tribes (lyric video oficial)", "https://www.youtube.com/watch?v=jvmUJV_qxTQ", "Nuclear Blast Records"],
+      ["Multiple Truths (lyric video oficial)", "https://www.youtube.com/watch?v=euzd-Om57vM", "Nuclear Blast Records"],
+      ["Raptors of Anzu (lyric video oficial)", "https://www.youtube.com/watch?v=gESmxS7AcQg", "Reigning Phoenix Music"]
+    ],
+    /* Death metal — Oceania — videoclipes oficiais (canal da banda ou da gravadora) */
+    "Psycroptic": [
+      ["Cold", "https://www.youtube.com/watch?v=Bquz9LScP3E", "Prosthetic Records"],
+      ["Enslavement", "https://www.youtube.com/watch?v=LAnirAjOZ9c", "Prosthetic Records"],
+      ["Initiate", "https://www.youtube.com/watch?v=IHbu2xKP59A", "Nuclear Blast Records"],
+      ["Ashes of a New Dawn", "https://www.youtube.com/watch?v=MamKCyTy9z8", "Metal Blade Records"]
+    ],
+    "Ulcerate": [
+      ["Dissolved Orders", "https://www.youtube.com/watch?v=3Ke2f1tvxCQ", "Debemur Morti Productions"],
+      ["The Dawn Is Hollow", "https://www.youtube.com/watch?v=l31Xj44vJEA", "Debemur Morti Productions"],
+      ["To See Death Just Once", "https://www.youtube.com/watch?v=UgpXvSzaqjo", "Debemur Morti Productions"],
+      ["To Flow Through Ashen Hearts", "https://www.youtube.com/watch?v=5uOHFoEHCkc", "Debemur Morti Productions"]
+    ],
+    /* Death metal — África — videoclipes oficiais (canal da banda ou da gravadora) */
+    "Vulvodynia": [
+      ["Eternal Wasteland of Galaxies", "https://www.youtube.com/watch?v=yypdPjtc4To", "Unique Leader Records"],
+      ["Twin Tyrants", "https://www.youtube.com/watch?v=Ih1eV02h6zo", "Unique Leader Records"],
+      ["Artificial Divinity", "https://www.youtube.com/watch?v=X2NQ0kOmp64", "Unique Leader Records"],
+      ["The Randlord", "https://www.youtube.com/watch?v=AdCzPWP6-Us", "Unique Leader Records"]
     ]
   };
   /* Bandas pesquisadas no YouTube sem 3 videoclipes em canais oficiais
@@ -752,7 +1155,9 @@
     "Exciter": 1, "Razor": 1, "Obliveon": 1, "Slaughter": 1,
     "Piledriver": 1, "Beyond Possession": 1, "Violator": 1,
     "Ratos de Porão": 1, "Wrust": 1, "Mortal Sin": 1, "Cromok": 1,
-    "Impiety": 1, "Agro": 1
+    "Impiety": 1, "Agro": 1,
+    /* Death metal pesquisado sem 3 videoclipes oficiais */
+    "Atheist": 1, "Death": 1, "Possessed": 1, "Gorguts": 1, "Cenotaph": 1, "Headhunter D.C.": 1, "Mystifier": 1, "Mortem": 1, "Atomic Aggressor": 1, "Grave": 1, "Bolt Thrower": 1, "Necrophagist": 1, "Coffins": 1, "Disembowelment": 1
   };
 
   /* Fontes de áudio das tracklists: cada faixa com botão de play no
