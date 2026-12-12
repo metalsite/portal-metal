@@ -107,7 +107,11 @@
     function bandMatches(b) {
       return !q || norm(b.name + " " + b.country + " " + b.region + " " + b.tags.join(" ")).indexOf(q) >= 0;
     }
-    var totalBands = 0, totalCountries = 0;
+    var totalBands = 0;
+    /* Países únicos no total: um país com bandas em mais de um
+       continente (ex.: Chipre, na Europa e na Ásia) conta uma só vez
+       no contador geral — nunca somado por continente. */
+    var uniqueCountries = {};
     var html = "";
     CONT_ORDER.forEach(function (k) {
       var countries = countriesOfCont(k).filter(function (c) {
@@ -120,7 +124,8 @@
       var nBands = countries.reduce(function (acc, c) {
         return acc + BANDS.filter(function (b) { return b.cont === k && b.country === c && bandMatches(b); }).length;
       }, 0);
-      totalBands += nBands; totalCountries += countries.length;
+      totalBands += nBands;
+      countries.forEach(function (c) { uniqueCountries[c] = 1; });
       html += '<div class="cont-session" id="cont-' + k + '">' +
         '<div class="cont-head"><h3>' + esc(CONTS[k]) + '</h3><span>' + countries.length + " país(es) · " + nBands + " banda(s) — toque em uma bandeira</span></div>" +
         '<div class="flag-grid" role="group" aria-label="Países de ' + esc(CONTS[k]) + '">';
@@ -172,7 +177,7 @@
       countEl.innerHTML = "<b>0</b> banda(s) encontrada(s).";
       return;
     }
-    countEl.innerHTML = "<b>" + totalBands + "</b> banda(s) em <b>" + totalCountries + "</b> país(es) e <b>" + CONT_ORDER.length + "</b> continentes — toque em uma bandeira para abrir as bandas do país.";
+    countEl.innerHTML = "<b>" + totalBands + "</b> banda(s) em <b>" + Object.keys(uniqueCountries).length + "</b> país(es) e <b>" + CONT_ORDER.length + "</b> continentes — toque em uma bandeira para abrir as bandas do país.";
     sessionsEl.innerHTML = html;
     bindSessions();
   }
