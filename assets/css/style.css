@@ -437,6 +437,9 @@ li.playing .t-name{ color:#fff; font-weight:600; }
 .fi-tg{ background-image:url("../img/flags/tg.svg"); }
 .fi-ao{ background-image:url("../img/flags/ao.svg"); }
 .fi-ke{ background-image:url("../img/flags/ke.svg"); }
+.fi-pr{ background-image:url("../img/flags/pr.svg"); }
+.fi-md{ background-image:url("../img/flags/md.svg"); }
+.fi-sv{ background-image:url("../img/flags/sv.svg"); }
 .band-flag{ font-size:1.15rem; margin-right:10px; }
 .band .band-name .band-flag{ font-size:1.45rem; margin-right:12px; }
 .tband-info h3 .band-flag{ font-size:1.35rem; }
