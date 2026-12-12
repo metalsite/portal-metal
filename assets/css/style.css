@@ -411,6 +411,20 @@ li.playing .t-name{ color:#fff; font-weight:600; }
 .fi-uy{ background-image:url("../img/flags/uy.svg"); }
 .fi-ve{ background-image:url("../img/flags/ve.svg"); }
 .fi-za{ background-image:url("../img/flags/za.svg"); }
+.fi-dz{ background-image:url("../img/flags/dz.svg"); }
+.fi-am{ background-image:url("../img/flags/am.svg"); }
+.fi-sa{ background-image:url("../img/flags/sa.svg"); }
+.fi-ba{ background-image:url("../img/flags/ba.svg"); }
+.fi-cy{ background-image:url("../img/flags/cy.svg"); }
+.fi-cu{ background-image:url("../img/flags/cu.svg"); }
+.fi-ee{ background-image:url("../img/flags/ee.svg"); }
+.fi-ge{ background-image:url("../img/flags/ge.svg"); }
+.fi-iq{ background-image:url("../img/flags/iq.svg"); }
+.fi-lv{ background-image:url("../img/flags/lv.svg"); }
+.fi-lt{ background-image:url("../img/flags/lt.svg"); }
+.fi-lk{ background-image:url("../img/flags/lk.svg"); }
+.fi-tn{ background-image:url("../img/flags/tn.svg"); }
+.fi-vn{ background-image:url("../img/flags/vn.svg"); }
 .band-flag{ font-size:1.15rem; margin-right:10px; }
 .band .band-name .band-flag{ font-size:1.45rem; margin-right:12px; }
 .tband-info h3 .band-flag{ font-size:1.35rem; }
