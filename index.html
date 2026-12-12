@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="data:," />
     <title>Portal Metal — Slayer · Kreator · Pantera · Metallica · Megadeth · Anthrax · Testament · Exodus · Sepultura</title>
-    <meta name="description" content="Portal do thrash e do death metal: fã sites de Slayer, Kreator e Pantera e, aqui mesmo, Metallica, Megadeth, Anthrax, Testament, Exodus e Sepultura com seus principais álbuns e player de áudio nas faixas, bandas de thrash e death metal de todos os continentes com videoclipes oficiais, além do show em São Paulo." />
+    <meta name="description" content="Portal de metal: fã sites de Slayer, Kreator e Pantera e, aqui mesmo, Metallica, Megadeth, Anthrax, Testament, Exodus e Sepultura com player de áudio nas faixas, além de bandas de thrash, death, black, doom, heavy metal tradicional, NWOBHM, power, speed, groove, melodic death, grindcore, metal progressivo, folk, pagan, viking, sinfônico, gótico, nu metal e metalcore de todos os continentes, com discografias, videoclipes oficiais e full albums incorporados." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Metal+Mania&family=Barlow+Condensed:wght@500;600;700&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -57,7 +57,7 @@
       <div class="hero-in">
         <h1>PORTAL <span>METAL</span></h1>
         <p class="trio">Slayer · Kreator · Pantera · + 6 bandas</p>
-        <p class="lead">Três fã sites, um só portal — e agora muito mais thrash e death metal. Aqui você entra direto no site de cada banda e, sem sair do portal, ouve os álbuns essenciais de Metallica, Megadeth, Anthrax, Testament, Exodus e Sepultura, com player nas faixas, e explora bandas de thrash e death metal de todos os continentes.</p>
+        <p class="lead">Três fã sites, um só portal — e agora o metal inteiro. Aqui você entra direto no site de cada banda e, sem sair do portal, ouve os álbuns essenciais de Metallica, Megadeth, Anthrax, Testament, Exodus e Sepultura, com player nas faixas, e explora bandas de thrash, death, black, doom, heavy metal tradicional, power, folk, sinfônico, nu metal, metalcore e muitos outros gêneros, de todos os continentes.</p>
         <div class="hero-cta">
           <a class="btn btn-red" href="#bandas">Conhecer as bandas</a>
           <a class="btn btn-ghost" href="#mais-thrash">Ouvir mais thrash</a>
@@ -66,8 +66,8 @@
         <div class="hero-stats" aria-label="Números do portal">
           <div><b>9</b><small>bandas no portal</small></div>
           <div><b>3</b><small>fã sites completos</small></div>
-          <div><b>2.118</b><small>álbuns nas discografias das fichas</small></div>
-          <div><b>1981</b><small>o ano em que tudo começou</small></div>
+          <div><b>3.453</b><small>álbuns nas discografias das fichas</small></div>
+          <div><b>1968</b><small>o ano em que tudo começou</small></div>
         </div>
       </div>
     </div>
@@ -459,17 +459,39 @@
       <section id="continentes">
         <div class="sec-head">
           <h2>Bandas por <em>continente e país</em></h2>
-          <p>O metal do mundo inteiro, organizado por continente e país: bandas de thrash metal e de death metal lado a lado, da Flórida de Death e Morbid Angel à Suécia de Entombed e At the Gates, do Krisiun brasileiro ao Vulvodynia sul-africano. Toque na bandeira de um país para ver as bandas da cena local. Toque no nome de uma banda para abrir a ficha completa dela, com a discografia de álbuns de estúdio — ano, título e gravadora quando disponível — e os videoclipes oficiais incorporados para assistir aqui mesmo no portal, sem sair do site. Cada álbum da discografia, assim como os álbuns representativos de cada país, traz o botão “▶ full album”, para assistir ao disco completo incorporado no portal quando ele está no YouTube. Quando um dado não está confirmado, ele aparece como “não informado”, nunca inventado.</p>
+          <p>O metal do mundo inteiro, organizado por continente e país: thrash e death metal lado a lado com black metal, doom metal e seus subgêneros, heavy metal tradicional e NWOBHM, power, speed e groove metal, melodic death metal, grindcore e deathgrind, metal progressivo, folk, pagan e viking metal, metal sinfônico e gótico, nu metal e metalcore — da Noruega do Mayhem ao Brasil do Angra, da Inglaterra do Iron Maiden ao Japão do Loudness, do Krisiun brasileiro ao Týr das Ilhas Faroé. Use os botões de gênero ou a busca para filtrar. Toque na bandeira de um país para ver as bandas da cena local. Toque no nome de uma banda para abrir a ficha completa dela, com a discografia de álbuns de estúdio — ano, título e gravadora quando disponível — e os videoclipes oficiais incorporados para assistir aqui mesmo no portal, sem sair do site. Cada álbum da discografia, assim como os álbuns representativos de cada país, traz o botão “▶ full album”, para assistir ao disco completo incorporado no portal quando ele está no YouTube. Quando um dado não está confirmado, ele aparece como “não informado”, nunca inventado.</p>
         </div>
 
         <nav class="cont-nav" id="cont-nav" aria-label="Ir para um continente"></nav>
 
         <div class="paises-controls" role="search">
-          <label>Buscar banda, país ou cidade
-            <input type="search" id="paises-q" placeholder="Ex.: Kreator, death metal, Brasil, Bay Area…" autocomplete="off" />
+          <label>Buscar banda, país, cidade ou gênero
+            <input type="search" id="paises-q" placeholder="Ex.: Kreator, black metal, doom metal, Brasil, Bay Area…" autocomplete="off" />
           </label>
           <button class="atlas-clear" type="button" id="paises-clear">Ver todos os países</button>
         </div>
+        <nav class="genre-nav" aria-label="Filtrar por gênero">
+          <button type="button" data-genre="" aria-pressed="true">Todos</button>
+          <button type="button" data-genre="thrash metal" aria-pressed="false">Thrash Metal</button>
+          <button type="button" data-genre="death metal" aria-pressed="false">Death Metal</button>
+          <button type="button" data-genre="black metal" aria-pressed="false">Black Metal</button>
+          <button type="button" data-genre="doom metal" aria-pressed="false">Doom Metal</button>
+          <button type="button" data-genre="heavy metal tradicional" aria-pressed="false">Heavy Tradicional</button>
+          <button type="button" data-genre="nwobhm" aria-pressed="false">NWOBHM</button>
+          <button type="button" data-genre="power metal" aria-pressed="false">Power Metal</button>
+          <button type="button" data-genre="speed metal" aria-pressed="false">Speed Metal</button>
+          <button type="button" data-genre="groove metal" aria-pressed="false">Groove Metal</button>
+          <button type="button" data-genre="melodic death metal" aria-pressed="false">Melodic Death</button>
+          <button type="button" data-genre="grindcore" aria-pressed="false">Grindcore</button>
+          <button type="button" data-genre="metal progressivo" aria-pressed="false">Progressivo</button>
+          <button type="button" data-genre="folk metal" aria-pressed="false">Folk Metal</button>
+          <button type="button" data-genre="pagan metal" aria-pressed="false">Pagan Metal</button>
+          <button type="button" data-genre="viking metal" aria-pressed="false">Viking Metal</button>
+          <button type="button" data-genre="metal sinfonico" aria-pressed="false">Sinfônico</button>
+          <button type="button" data-genre="metal gotico" aria-pressed="false">Gótico</button>
+          <button type="button" data-genre="nu metal" aria-pressed="false">Nu Metal</button>
+          <button type="button" data-genre="metalcore" aria-pressed="false">Metalcore</button>
+        </nav>
         <p class="atlas-count" id="paises-count" aria-live="polite"></p>
 
         <div id="cont-sessions"></div>
@@ -702,8 +724,8 @@
           <a href="https://metalsite.github.io/kreator/" target="_blank" rel="noopener">Kreator</a>
           <a href="https://metalsite.github.io/pantera/" target="_blank" rel="noopener">Pantera</a>
         </div>
-        <p>Portal de fã que reúne os três fã sites, mais seis bandas de thrash metal e bandas de thrash e death metal de todos os continentes. Os áudios — nos fã sites e nas faixas de Metallica, Megadeth, Anthrax, Exodus e Sepultura aqui do portal — vêm de itens públicos do Archive.org; os videoclipes — nos fã sites e nas fichas das bandas aqui do portal — são incorporados dos canais oficiais das bandas e das gravadoras no YouTube; e todo álbum citado no portal tem um botão “▶ full album” com o disco completo incorporado do YouTube, encontrado pela busca “[nome da banda] - [álbum] - Full album”. As discografias das fichas — 2.118 álbuns de estúdio de 316 das 318 bandas do portal — foram pesquisadas em fontes como o MusicBrainz; nas duas bandas sem discografia confirmada nas fontes consultadas, a ficha diz isso em vez de inventar álbuns.</p>
-        <p>Fan portal bringing together the three fan sites, six more thrash metal bands and thrash and death metal bands from every continent. Audio — on the fan sites and on the Metallica, Megadeth, Anthrax, Exodus and Sepultura tracks here on the portal — comes from public Archive.org items; the music videos — on the fan sites and in the band profiles here on the portal — are embedded from the bands' and labels' official YouTube channels; and every album mentioned on the portal has a “▶ full album” button with the full record embedded from YouTube, found by searching “[band name] - [album] - Full album”. The discographies in the band profiles — 2,118 studio albums by 316 of the portal's 318 bands — were researched in sources such as MusicBrainz; for the two bands with no discography confirmed in the sources consulted, the profile says so instead of inventing albums.</p>
+        <p>Portal de fã que reúne os três fã sites, mais seis bandas de thrash metal e bandas de thrash, death, black, doom, heavy metal tradicional, NWOBHM, power, speed, groove, melodic death, grindcore, metal progressivo, folk, pagan, viking, sinfônico, gótico, nu metal e metalcore de todos os continentes. Os áudios — nos fã sites e nas faixas de Metallica, Megadeth, Anthrax, Exodus e Sepultura aqui do portal — vêm de itens públicos do Archive.org; os videoclipes — nos fã sites e nas fichas das bandas aqui do portal — são incorporados dos canais oficiais das bandas e das gravadoras no YouTube; e todo álbum citado no portal tem um botão “▶ full album” com o disco completo incorporado do YouTube, encontrado pela busca “[nome da banda] - [álbum] - Full album”. As discografias das fichas — 3.453 álbuns de estúdio de 448 das 450 bandas do portal — foram pesquisadas em fontes como o MusicBrainz; nas bandas sem discografia confirmada nas fontes consultadas, a ficha diz isso em vez de inventar álbuns. Bandas sem 3 videoclipes em canais oficiais da banda ou da gravadora têm isso explicado na ficha, sem links não oficiais.</p>
+        <p>Fan portal bringing together the three fan sites, six more thrash metal bands and thrash, death, black, doom, traditional heavy metal, NWOBHM, power, speed, groove, melodic death, grindcore, progressive, folk, pagan, viking, symphonic, gothic, nu metal and metalcore bands from every continent. Audio — on the fan sites and on the Metallica, Megadeth, Anthrax, Exodus and Sepultura tracks here on the portal — comes from public Archive.org items; the music videos — on the fan sites and in the band profiles here on the portal — are embedded from the bands' and labels' official YouTube channels; and every album mentioned on the portal has a “▶ full album” button with the full record embedded from YouTube, found by searching “[band name] - [album] - Full album”. The discographies in the band profiles — 3,453 studio albums by 448 of the portal's 450 bands — were researched in sources such as MusicBrainz; for bands with no discography confirmed in the sources consulted, the profile says so instead of inventing albums. Bands without 3 music videos on official band or label channels have that explained in their profile, with no unofficial links.</p>
       </div>
     </footer>
 
