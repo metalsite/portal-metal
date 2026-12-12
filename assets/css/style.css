@@ -428,6 +428,7 @@ li.playing .t-name{ color:#fff; font-weight:600; }
 .fi-az{ background-image:url("../img/flags/az.svg"); }
 .fi-lu{ background-image:url("../img/flags/lu.svg"); }
 .fi-ir{ background-image:url("../img/flags/ir.svg"); }
+.fi-kz{ background-image:url("../img/flags/kz.svg"); }
 .band-flag{ font-size:1.15rem; margin-right:10px; }
 .band .band-name .band-flag{ font-size:1.45rem; margin-right:12px; }
 .tband-info h3 .band-flag{ font-size:1.35rem; }
