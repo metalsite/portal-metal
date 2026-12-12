@@ -7,16 +7,35 @@
 (function () {
   "use strict";
 
-  /* ---------- Busca por banda, país ou cidade ---------- */
+  /* ---------- Busca por banda, país, cidade ou gênero ---------- */
   var qEl = document.getElementById("paises-q");
+  var genreBtns = document.querySelectorAll(".genre-nav button[data-genre]");
+  function markGenre(value) {
+    genreBtns.forEach(function (btn) {
+      var on = btn.getAttribute("data-genre") === value;
+      btn.classList.toggle("on", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
   qEl.addEventListener("input", function () {
+    markGenre(qEl.value.trim().toLowerCase());
     window.PortalMetalContinentes.render(qEl.value);
+  });
+  genreBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var genre = btn.getAttribute("data-genre");
+      qEl.value = genre;
+      markGenre(genre);
+      window.PortalMetalContinentes.render(genre);
+    });
   });
   document.getElementById("paises-clear").addEventListener("click", function () {
     qEl.value = "";
+    markGenre("");
     window.PortalMetalContinentes.render("");
     document.getElementById("continentes").scrollIntoView({ behavior: "smooth", block: "start" });
   });
+  markGenre("");
   window.PortalMetalContinentes.render(qEl.value);
 
   /* ---------- Contagem regressiva do show em SP ---------- */

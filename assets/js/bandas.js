@@ -20,7 +20,7 @@
     "China": "CN", "Taiwan": "TW", "Coreia do Sul": "KR", "Tailândia": "TH",
     "Bangladesh": "BD", "Nepal": "NP", "Paquistão": "PK", "Hong Kong": "HK",
     "Austrália": "AU", "Nova Zelândia": "NZ", "África do Sul": "ZA", "Egito": "EG",
-    "Madagascar": "MG", "Botsuana": "BW"
+    "Madagascar": "MG", "Botsuana": "BW", "Irlanda": "IE", "Ilhas Faroé": "FO"
   };
   /* Mapa reverso: código ISO 3166-1 alpha-2 → nome do país (rótulo da bandeira) */
   var CODE_NAME = {};
@@ -36,7 +36,24 @@
     "Japão": "Cena fervorosa e extrema, ativa desde o início dos anos 80, com forte tradição de black/thrash e de thrash clássico.",
     "Argentina": "A Argentina construiu a cena mais organizada da América do Sul espanhola, do pioneirismo do V8 ao thrash de Hermética e Horcas.",
     "Chile": "O Chile sustenta uma das plateias mais fiéis do metal mundial e uma cena thrash ativa desde os anos 80, em torno de Santiago.",
-    "Austrália": "Isolada geograficamente, a Austrália manteve uma cena thrash fiel desde os anos 80, com Sydney e Melbourne como polos."
+    "Austrália": "Isolada geograficamente, a Austrália manteve uma cena thrash fiel desde os anos 80, com Sydney e Melbourne como polos.",
+    "Finlândia": "A Finlândia é uma potência do metal melódico: power metal do Stratovarius, metal sinfônico do Nightwish, melodic death de Children of Bodom, Kalmah e Insomnium, folk metal de Finntroll e Korpiklaani e o funeral doom do Skepticism.",
+    "Noruega": "A Noruega é a terra do black metal: Mayhem, Darkthrone, Immortal, Emperor, Satyricon e Dimmu Borgir criaram o som e a estética do gênero nos anos 90, ao lado do viking metal do Enslaved e do progressivo do Leprous.",
+    "Países Baixos": "Os Países Baixos unem o death metal clássico de Asphyx, Gorefest e Sinister ao metal sinfônico e gótico de Epica, Within Temptation, Delain e The Gathering.",
+    "Polônia": "A Polônia mistura o death metal de Vader, Behemoth e Decapitated com o black metal do Mgła, de Cracóvia, um dos nomes mais respeitados do black metal moderno.",
+    "Itália": "A Itália vai do thrash de Bulldozer e Necrodeath ao power sinfônico do Rhapsody of Fire, ao gótico do Lacuna Coil e ao death sinfônico do Fleshgod Apocalypse.",
+    "Grécia": "A Grécia é a casa do black metal melódico do Rotting Christ, de Atenas, e do death sinfônico do Septicflesh, além da cena thrash de Suicidal Angels e Bio-Cancer.",
+    "Portugal": "Portugal tem no Moonspell, da Amadora, seu maior nome internacional, pioneiro do metal gótico, ao lado da cena thrash de Sacred Sin, R.A.M.P. e Switchtense.",
+    "Rússia": "A Rússia aparece no portal com o thrash de Aspid e Shah e com o folk/pagan metal do Arkona, de Moscou, que canta em russo as tradições eslavas.",
+    "Hungria": "A Hungria é representada pelo thrash do Moby Dick e do Tormentor e pelo groove metal do Ektomorf, de Mezőkovácsháza.",
+    "Bélgica": "A Bélgica vai do thrash de Cyclone e Evil Invaders ao death metal do Aborted e ao speed/black metal do Bütcher, de Antuérpia.",
+    "Dinamarca": "A Dinamarca, do thrash do Artillery ao melodic death do Illdisposed, é uma cena pequena e muito respeitada no metal europeu.",
+    "França": "A França une o thrash de Loudblast e Massacra ao death progressivo do Gojira, de Bayonne, um dos maiores nomes do metal moderno.",
+    "Espanha": "A Espanha tem cena thrash forte, com Legion, Crisix e Angelus Apatrida, e o death metal do Avulsed, de Madri.",
+    "África do Sul": "A África do Sul lidera a cena africana do portal, com o thrash do Agro e o brutal death do Vulvodynia, de Durban.",
+    "México": "O México, com Transmetal e Strike Master no thrash e o Cenotaph no death metal, é um dos pilares do metal latino-americano.",
+    "Irlanda": "A Irlanda deu ao metal o pagan/black metal do Primordial, de Skerries, que mistura a história e a mitologia irlandesas com o metal extremo desde 1987.",
+    "Ilhas Faroé": "Do arquipélago atlântico das Ilhas Faroé veio o Týr, de Tórshavn, que levou o folk e o viking metal das sagas nórdicas para o mundo inteiro.",
   };
   /* Nome;País;Cidade/região;Continente;Ano (vazio = não informado);Vertentes */
   var RAW = [
@@ -364,7 +381,157 @@
 "Disembowelment;Austrália;Melbourne;oc;1989;Death Metal|Death/Doom Metal",
 "Ulcerate;Nova Zelândia;Auckland;oc;2000;Death Metal|Technical Death Metal|Progressive Death Metal",
 /* Death metal — África */
-"Vulvodynia;África do Sul;Durban;af;2013;Death Metal|Brutal Death Metal"
+"Vulvodynia;África do Sul;Durban;af;2013;Death Metal|Brutal Death Metal",
+/* Black metal */
+"Mayhem;Noruega;Langhus;eu;1984;Black Metal",
+"Darkthrone;Noruega;Kolbotn;eu;1986;Black Metal",
+"Immortal;Noruega;Bergen;eu;1991;Black Metal",
+"Emperor;Noruega;Notodden;eu;1991;Black Metal|Metal Sinfônico|Symphonic Metal",
+"Satyricon;Noruega;Oslo;eu;1991;Black Metal",
+"Dimmu Borgir;Noruega;Oslo;eu;1993;Black Metal|Metal Sinfônico|Symphonic Metal",
+"Marduk;Suécia;Norrköping;eu;1990;Black Metal",
+"Watain;Suécia;Uppsala;eu;1998;Black Metal",
+"Dissection;Suécia;Strömstad;eu;1989;Black Metal|Melodic Death Metal",
+"Rotting Christ;Grécia;Atenas;eu;1987;Black Metal",
+"Mgła;Polônia;Cracóvia;eu;2000;Black Metal",
+"Amen Corner;Brasil;Curitiba, Paraná;sa;1992;Black Metal",
+"Wolves in the Throne Room;Estados Unidos;Olympia, Washington;na;2002;Black Metal",
+/* Doom metal — tradicional */
+"Black Sabbath;Reino Unido;Birmingham, Inglaterra;eu;1968;Doom Metal|Doom Tradicional|Heavy Metal Tradicional",
+"Candlemass;Suécia;Estocolmo;eu;1984;Doom Metal|Doom Tradicional|Epic Doom Metal",
+"Saint Vitus;Estados Unidos;Los Angeles, Califórnia;na;1979;Doom Metal|Doom Tradicional",
+"Pentagram;Estados Unidos;Alexandria, Virgínia;na;1971;Doom Metal|Doom Tradicional",
+"Trouble;Estados Unidos;Chicago, Illinois;na;1979;Doom Metal|Doom Tradicional",
+/* Doom metal — death-doom */
+"Paradise Lost;Reino Unido;Halifax, Inglaterra;eu;1988;Death-Doom|Doom Metal|Metal Gótico|Gothic Metal",
+"My Dying Bride;Reino Unido;Bradford, Inglaterra;eu;1990;Death-Doom|Doom Metal|Metal Gótico|Gothic Metal",
+"Anathema;Reino Unido;Liverpool, Inglaterra;eu;1990;Death-Doom|Doom Metal|Metal Progressivo|Progressive Metal",
+"Katatonia;Suécia;Estocolmo;eu;1991;Death-Doom|Doom Metal|Metal Progressivo|Progressive Metal",
+"Swallow the Sun;Finlândia;Jyväskylä;eu;2000;Death-Doom|Doom Metal",
+/* Doom metal — funeral doom */
+"Skepticism;Finlândia;Riihimäki;eu;1991;Funeral Doom|Doom Metal",
+"Esoteric;Reino Unido;Birmingham, Inglaterra;eu;1992;Funeral Doom|Doom Metal",
+"Evoken;Estados Unidos;Lyndhurst, Nova Jersey;na;1994;Funeral Doom|Doom Metal|Death-Doom",
+"Ahab;Alemanha;Heidelberg;eu;2004;Funeral Doom|Doom Metal",
+/* Doom metal — stoner doom */
+"Electric Wizard;Reino Unido;Wimborne, Inglaterra;eu;1993;Stoner Doom|Doom Metal",
+"Sleep;Estados Unidos;San Jose, Califórnia;na;1990;Stoner Doom|Doom Metal",
+"Kyuss;Estados Unidos;Palm Desert, Califórnia;na;1987;Stoner Doom|Doom Metal|Stoner Metal",
+"Monolord;Suécia;Gotemburgo;eu;2013;Stoner Doom|Doom Metal",
+/* Doom metal — sludge */
+"Eyehategod;Estados Unidos;Nova Orleans, Louisiana;na;1988;Sludge Metal|Doom Metal",
+"Crowbar;Estados Unidos;Nova Orleans, Louisiana;na;1990;Sludge Metal|Doom Metal",
+"Acid Bath;Estados Unidos;Houma, Louisiana;na;1991;Sludge Metal|Doom Metal",
+"Mastodon;Estados Unidos;Atlanta, Geórgia;na;2000;Sludge Metal|Doom Metal|Metal Progressivo|Progressive Metal",
+/* Heavy metal tradicional e NWOBHM */
+"Iron Maiden;Reino Unido;Londres, Inglaterra;eu;1975;NWOBHM|Heavy Metal Tradicional",
+"Judas Priest;Reino Unido;Birmingham, Inglaterra;eu;1969;Heavy Metal Tradicional|NWOBHM",
+"Saxon;Reino Unido;Barnsley, Inglaterra;eu;1977;NWOBHM|Heavy Metal Tradicional",
+"Diamond Head;Reino Unido;Stourbridge, Inglaterra;eu;1976;NWOBHM|Heavy Metal Tradicional",
+"Raven;Reino Unido;Newcastle upon Tyne, Inglaterra;eu;1974;NWOBHM|Heavy Metal Tradicional|Speed Metal",
+"Accept;Alemanha;Solingen;eu;1976;Heavy Metal Tradicional",
+"Running Wild;Alemanha;Hamburgo;eu;1976;Heavy Metal Tradicional|Speed Metal|Power Metal",
+"Motörhead;Reino Unido;Londres, Inglaterra;eu;1975;Heavy Metal Tradicional|Speed Metal",
+"Dio;Estados Unidos;Los Angeles, Califórnia;na;1982;Heavy Metal Tradicional",
+"Manowar;Estados Unidos;Auburn, Nova York;na;1980;Heavy Metal Tradicional|Power Metal",
+"Stress;Brasil;Belém, Pará;sa;1974;Heavy Metal Tradicional",
+"Loudness;Japão;Osaka;as;1981;Heavy Metal Tradicional",
+/* Power metal */
+"Helloween;Alemanha;Hamburgo;eu;1984;Power Metal",
+"Gamma Ray;Alemanha;Hamburgo;eu;1989;Power Metal",
+"Blind Guardian;Alemanha;Krefeld;eu;1984;Power Metal",
+"Stratovarius;Finlândia;Helsinque;eu;1984;Power Metal",
+"Rhapsody of Fire;Itália;Trieste;eu;1993;Power Metal|Metal Sinfônico|Symphonic Metal",
+"HammerFall;Suécia;Gotemburgo;eu;1993;Power Metal",
+"Sabaton;Suécia;Falun;eu;1999;Power Metal",
+"Angra;Brasil;São Paulo, São Paulo;sa;1991;Power Metal|Metal Progressivo|Progressive Metal",
+"Shaman;Brasil;São Paulo, São Paulo;sa;2000;Power Metal",
+"Viper;Brasil;São Paulo, São Paulo;sa;1985;Power Metal|Heavy Metal Tradicional",
+"DragonForce;Reino Unido;Londres, Inglaterra;eu;1999;Power Metal",
+/* Speed metal */
+"Agent Steel;Estados Unidos;Los Angeles, Califórnia;na;1984;Speed Metal",
+"Savage Grace;Estados Unidos;Los Angeles, Califórnia;na;1981;Speed Metal|Power Metal",
+"Enforcer;Suécia;Arvika;eu;2004;Speed Metal|Heavy Metal Tradicional",
+"Ranger;Finlândia;Helsinque;eu;2009;Speed Metal",
+"Midnight;Estados Unidos;Cleveland, Ohio;na;2003;Speed Metal|Black Metal",
+"Bütcher;Bélgica;Antuérpia;eu;2002;Speed Metal|Black Metal",
+/* Groove metal */
+"Machine Head;Estados Unidos;Oakland, Califórnia;na;1991;Groove Metal",
+"Lamb of God;Estados Unidos;Richmond, Virgínia;na;1994;Groove Metal|Metalcore",
+"Soulfly;Estados Unidos;Phoenix, Arizona;na;1997;Groove Metal|Nu Metal",
+"Chimaira;Estados Unidos;Cleveland, Ohio;na;1998;Groove Metal|Metalcore",
+"DevilDriver;Estados Unidos;Santa Barbara, Califórnia;na;2002;Groove Metal|Melodic Death Metal",
+"Ektomorf;Hungria;Mezőkovácsháza;eu;1993;Groove Metal",
+/* Melodic death metal */
+"In Flames;Suécia;Gotemburgo;eu;1990;Melodic Death Metal|Death Metal Melódico",
+"Dark Tranquillity;Suécia;Gotemburgo;eu;1989;Melodic Death Metal|Death Metal Melódico",
+"Soilwork;Suécia;Helsingborg;eu;1995;Melodic Death Metal|Death Metal Melódico",
+"Kalmah;Finlândia;Oulu;eu;1998;Melodic Death Metal|Death Metal Melódico",
+"Omnium Gatherum;Finlândia;Kotka;eu;1996;Melodic Death Metal|Death Metal Melódico",
+"Be'lakor;Austrália;Melbourne;oc;2004;Melodic Death Metal|Death Metal Melódico",
+"The Black Dahlia Murder;Estados Unidos;Waterford, Michigan;na;2001;Melodic Death Metal|Death Metal Melódico",
+/* Grindcore e deathgrind */
+"Brutal Truth;Estados Unidos;Rochester, Nova York;na;1990;Grindcore",
+"Terrorizer;Estados Unidos;Los Angeles, Califórnia;na;1987;Grindcore|Deathgrind",
+"Nasum;Suécia;Örebro;eu;1992;Grindcore",
+"Pig Destroyer;Estados Unidos;Alexandria, Virgínia;na;1997;Grindcore",
+"Wormrot;Singapura;Singapura;as;2007;Grindcore",
+"Cattle Decapitation;Estados Unidos;San Diego, Califórnia;na;1996;Deathgrind|Grindcore",
+"Misery Index;Estados Unidos;Baltimore, Maryland;na;2001;Deathgrind|Grindcore",
+/* Metal progressivo */
+"Dream Theater;Estados Unidos;Boston, Massachusetts;na;1985;Metal Progressivo|Progressive Metal",
+"Fates Warning;Estados Unidos;Hartford, Connecticut;na;1982;Metal Progressivo|Progressive Metal",
+"Queensrÿche;Estados Unidos;Bellevue, Washington;na;1982;Metal Progressivo|Progressive Metal",
+"Opeth;Suécia;Estocolmo;eu;1990;Metal Progressivo|Progressive Metal|Death Metal",
+"Tool;Estados Unidos;Los Angeles, Califórnia;na;1990;Metal Progressivo|Progressive Metal",
+"Between the Buried and Me;Estados Unidos;Raleigh, Carolina do Norte;na;2000;Metal Progressivo|Progressive Metal|Metalcore",
+"Haken;Reino Unido;Londres, Inglaterra;eu;2007;Metal Progressivo|Progressive Metal",
+"Leprous;Noruega;Notodden;eu;2001;Metal Progressivo|Progressive Metal",
+/* Folk, pagan e viking metal */
+"Bathory;Suécia;Estocolmo;eu;1983;Viking Metal|Black Metal|Folk Metal",
+"Enslaved;Noruega;Haugesund;eu;1991;Viking Metal|Black Metal|Folk Metal|Metal Progressivo|Progressive Metal",
+"Finntroll;Finlândia;Helsinque;eu;1997;Folk Metal|Black Metal",
+"Korpiklaani;Finlândia;Lahti;eu;1993;Folk Metal",
+"Eluveitie;Suíça;Winterthur;eu;2002;Folk Metal|Melodic Death Metal",
+"Týr;Ilhas Faroé;Tórshavn;eu;1998;Folk Metal|Viking Metal",
+"Arkona;Rússia;Moscou;eu;2002;Folk Metal|Pagan Metal",
+"Moonsorrow;Finlândia;Helsinque;eu;1995;Pagan Metal|Folk Metal|Black Metal",
+"Primordial;Irlanda;Skerries;eu;1987;Pagan Metal|Black Metal|Folk Metal",
+"Tuatha de Danann;Brasil;Varginha, Minas Gerais;sa;1995;Folk Metal",
+/* Metal sinfônico */
+"Nightwish;Finlândia;Kitee;eu;1996;Metal Sinfônico|Symphonic Metal|Power Metal",
+"Epica;Países Baixos;Reuver;eu;2002;Metal Sinfônico|Symphonic Metal",
+"Within Temptation;Países Baixos;Waddinxveen;eu;1996;Metal Sinfônico|Symphonic Metal|Metal Gótico|Gothic Metal",
+"Kamelot;Estados Unidos;Tampa, Flórida;na;1987;Metal Sinfônico|Symphonic Metal|Power Metal",
+"Therion;Suécia;Upplands Väsby;eu;1987;Metal Sinfônico|Symphonic Metal",
+"Xandria;Alemanha;Bielefeld;eu;1997;Metal Sinfônico|Symphonic Metal",
+"Delain;Países Baixos;Zwolle;eu;2002;Metal Sinfônico|Symphonic Metal",
+/* Metal gótico */
+"Type O Negative;Estados Unidos;Brooklyn, Nova York;na;1989;Metal Gótico|Gothic Metal|Doom Metal",
+"Lacuna Coil;Itália;Milão;eu;1994;Metal Gótico|Gothic Metal",
+"Moonspell;Portugal;Amadora;eu;1989;Metal Gótico|Gothic Metal",
+"Tiamat;Suécia;Täby;eu;1987;Metal Gótico|Gothic Metal|Death-Doom",
+"The Gathering;Países Baixos;Oss;eu;1989;Metal Gótico|Gothic Metal|Metal Progressivo|Progressive Metal",
+"Tristania;Noruega;Stavanger;eu;1996;Metal Gótico|Gothic Metal|Metal Sinfônico|Symphonic Metal",
+"HIM;Finlândia;Helsinque;eu;1991;Metal Gótico|Gothic Metal",
+/* Nu metal */
+"Korn;Estados Unidos;Bakersfield, Califórnia;na;1993;Nu Metal",
+"Deftones;Estados Unidos;Sacramento, Califórnia;na;1988;Nu Metal",
+"Slipknot;Estados Unidos;Des Moines, Iowa;na;1995;Nu Metal|Groove Metal",
+"Limp Bizkit;Estados Unidos;Jacksonville, Flórida;na;1994;Nu Metal",
+"Linkin Park;Estados Unidos;Agoura Hills, Califórnia;na;1996;Nu Metal",
+"System of a Down;Estados Unidos;Glendale, Califórnia;na;1994;Nu Metal",
+"Disturbed;Estados Unidos;Chicago, Illinois;na;1994;Nu Metal",
+"Mudvayne;Estados Unidos;Peoria, Illinois;na;1996;Nu Metal",
+/* Metalcore */
+"Killswitch Engage;Estados Unidos;Westfield, Massachusetts;na;1999;Metalcore",
+"As I Lay Dying;Estados Unidos;San Diego, Califórnia;na;2000;Metalcore",
+"Trivium;Estados Unidos;Orlando, Flórida;na;1999;Metalcore",
+"Bullet for My Valentine;Reino Unido;Bridgend, País de Gales;eu;1998;Metalcore",
+"Parkway Drive;Austrália;Byron Bay;oc;2003;Metalcore",
+"August Burns Red;Estados Unidos;Lancaster, Pensilvânia;na;2003;Metalcore",
+"Architects;Reino Unido;Brighton, Inglaterra;eu;2004;Metalcore",
+"Bring Me the Horizon;Reino Unido;Sheffield, Inglaterra;eu;2004;Metalcore"
   ];
   var BANDS = RAW.map(function (line) {
     var p = line.split(";");
@@ -416,7 +583,9 @@
     "Argentina": ["Luchando por el Metal — V8 (1983)", "Ácido Argentino — Hermética (1991)"],
     "Chile": ["Victimized — Criminal (1994)"],
     "Austrália": ["Mayhemic Destruction — Mortal Sin (1987)", "Face of Despair — Mortal Sin (1989)"],
-    "Suécia": ["Left Hand Path — Entombed (1990)", "Like an Ever Flowing Stream — Dismember (1991)", "Slaughter of the Soul — At the Gates (1995)"]
+    "Suécia": ["Left Hand Path — Entombed (1990)", "Like an Ever Flowing Stream — Dismember (1991)", "Slaughter of the Soul — At the Gates (1995)"],
+    "Irlanda": ["To the Nameless Dead — Primordial (2007)"],
+    "Ilhas Faroé": ["Eric the Red — Týr (2003)"]
   };
   /* Vídeos "full album" de todo álbum citado no portal, encontrados
      no YouTube pela busca "[nome da banda] - [álbum] - Full album" e
@@ -503,7 +672,8 @@
     "Testament — The New Order": "97Mm2a_tcik",
     "V8 — Luchando por el Metal": "_vXQCNFqwu8",
     "Voivod — Killing Technology": "Jl_231xbN9E",
-    "Xentrix — Shattered Existence": "J1s9fe9Ckjg"
+    "Xentrix — Shattered Existence": "J1s9fe9Ckjg",
+    "Primordial — To the Nameless Dead": "dKadNYb3DOQ"
   };
   var COUNTRY_LINKS = {
     "Estados Unidos": '<a href="https://metalsite.github.io/slayer/" target="_blank" rel="noopener">Fã site do Slayer</a> · <a href="#banda-metallica">Metallica no portal</a>',
@@ -1234,6 +1404,847 @@
       ["Artificial Divinity", "https://www.youtube.com/watch?v=X2NQ0kOmp64", "Unique Leader Records"],
       ["The Randlord", "https://www.youtube.com/watch?v=AdCzPWP6-Us", "Unique Leader Records"]
     ]
+,
+    /* Black metal — videoclipes oficiais */
+    "Mayhem": [
+      ["Falsified And Hated", "https://www.youtube.com/watch?v=e7jResTj9qc", "Century Media Records"],
+      ["Black Glass Communion", "https://www.youtube.com/watch?v=4uS497qlbdE", "Century Media Records"],
+      ["Anti", "https://www.youtube.com/watch?v=MyPTDo1Mi_U", "Season of Mist"]
+    ],
+    "Darkthrone": [
+      ["Black Dawn Affiliation", "https://www.youtube.com/watch?v=YqUTjPhCIS0", "PeacevilleRecords"],
+      ["Too Old Too Cold", "https://www.youtube.com/watch?v=Kze6ULtcIlE", "PeacevilleRecords"],
+      ["Lesser Men", "https://www.youtube.com/watch?v=zWZfOeMmrM0", "PeacevilleRecords"]
+    ],
+    "Immortal": [
+      ["Blashyrkh (Mighty Ravendark)", "https://www.youtube.com/watch?v=NP0H491rRFU", "Immortal and Nuclear Blast Records"],
+      ["All Shall Fall", "https://www.youtube.com/watch?v=5f6qaqmCz58", "Nuclear Blast Records and Immortal"],
+      ["Grim and Frostbitten Kingdoms", "https://www.youtube.com/watch?v=x_Q7TlcXLJ0", "Immortal and Nuclear Blast Records"],
+      ["One By One", "https://www.youtube.com/watch?v=gUaFD4JFU8c", "Nuclear Blast Records and Immortal"],
+      ["Unsilent Storms In The North Abyss", "https://www.youtube.com/watch?v=Zqzex7OAUoQ", "Immortal and Nuclear Blast Records"]
+    ],
+    "Emperor": [
+      ["The Loss and Curse of Reverence", "https://www.youtube.com/watch?v=4FYwz2-_G_4", "Candlelight"],
+      ["Empty", "https://www.youtube.com/watch?v=ZCHVqTodL_o", "Candlelight"],
+      ["I Am The Black Wizards", "https://www.youtube.com/watch?v=jeMRYH4AvzU", "Emperor"]
+    ],
+    "Satyricon": [
+      ["The Pentagram Burns", "https://www.youtube.com/watch?v=gxqC-uKp9Og", "Satyricon"],
+      ["K.I.N.G.", "https://www.youtube.com/watch?v=xKuLSL1bZw4", "Satyricon"],
+      ["Black Crow On A Tombstone", "https://www.youtube.com/watch?v=5GW1W72xHMs", "Satyricon"],
+      ["To your brethren in the dark", "https://www.youtube.com/watch?v=IGCp3xcrybI", "Satyricon"],
+      ["The Wolfpack", "https://www.youtube.com/watch?v=VRDh-ogdDOU", "Satyricon"]
+    ],
+    "Dimmu Borgir": [
+      ["The Sacrilegious Scorn", "https://www.youtube.com/watch?v=F9cqKafnUrk", "Nuclear Blast Records and Dimmu Borgir"],
+      ["Progenies of The Great Apocalypse", "https://www.youtube.com/watch?v=NiNTrKsQ8TU", "Dimmu Borgir"],
+      ["Gateways", "https://www.youtube.com/watch?v=_jw7yk8hm_0", "Nuclear Blast Records and Dimmu Borgir"],
+      ["Ulvgjeld & Blodsodel", "https://www.youtube.com/watch?v=1oOgpticdu0", "Nuclear Blast Records and Dimmu Borgir"],
+      ["The Serpentine Offering", "https://www.youtube.com/watch?v=eAmMcBQavKE", "Nuclear Blast Records and Dimmu Borgir"]
+    ],
+    "Marduk": [
+      ["Frontschwein", "https://www.youtube.com/watch?v=0yPOqlrCl1I", "Century Media Records"],
+      ["Blood Of The Funeral", "https://www.youtube.com/watch?v=p63LTBX5vIs", "Century Media Records"],
+      ["Shovel Beats Sceptre", "https://www.youtube.com/watch?v=oxBGX8uatrg", "Century Media Records"],
+      ["Souls For Belial", "https://www.youtube.com/watch?v=EUWOqr_AJvI", "Century Media Records"],
+      ["Viktoria", "https://www.youtube.com/watch?v=3V1I9XyB4-E", "Century Media Records"]
+    ],
+    "Watain": [
+      ["The Howling", "https://www.youtube.com/watch?v=K_oPqu6xQDM", "Nuclear Blast Records and OfficialWatain"],
+      ["We Remain", "https://www.youtube.com/watch?v=u-bNl58mAY8", "Nuclear Blast Records and OfficialWatain"],
+      ["Nuclear Alchemy", "https://www.youtube.com/watch?v=qGPYb2y_PDA", "Century Media Records"],
+      ["Outlaw", "https://www.youtube.com/watch?v=DJvTodICIVU", "Century Media Records"]
+    ],
+    "Dissection": [
+      ["Starless Aeon", "https://www.youtube.com/watch?v=abIBQjFoKzc", "Dissection"],
+      ["Where Dead Angels Lie", "https://www.youtube.com/watch?v=Q-qAwokf9-Y", "Dissection"],
+      ["The Somberlain", "https://www.youtube.com/watch?v=FODZv5OAFcg", "Dissection"],
+      ["Xeper-I-Set", "https://www.youtube.com/watch?v=NNuurkJbPBc", "Dissection"],
+      ["Maha Kali", "https://www.youtube.com/watch?v=GXmYEyZyk2g", "Dissection"]
+    ],
+    "Rotting Christ": [
+      ["In the name of God", "https://www.youtube.com/watch?v=R2Bt38pbvlo", "Rotting Christ TV"],
+      ["Aealo (Re-recorded)", "https://www.youtube.com/watch?v=ue5k8sTqOHk", "Rotting Christ TV"],
+      ["Like Father , Like Son", "https://www.youtube.com/watch?v=Y9mBomOM-rQ", "Rotting Christ TV"],
+      ["Threnody", "https://www.youtube.com/watch?v=P6Uoa94Jx0Q", "Rotting Christ TV"],
+      ["The Apostate", "https://www.youtube.com/watch?v=BWZNvjM3EFw", "Rotting Christ TV"]
+    ],
+    "Amen Corner": [
+      ["Leviathan Destroyer", "https://www.youtube.com/watch?v=yJwvKLHHurM", "AMENCORNERHORDE"]
+    ],
+    "Wolves in the Throne Room": [
+      ["Mountain Magick", "https://www.youtube.com/watch?v=p9N-9DAlbYM", "Wolves in the Throne Room and 2 more"],
+      ["Ghosts Among The Obelisks", "https://www.youtube.com/watch?v=JrGGjtRiaWc", "Wolves in the Throne Room and 2 more"],
+      ["Born From The Serpent's Eye", "https://www.youtube.com/watch?v=OnLTFeiXiiA", "Wolves in the Throne Room"],
+      ["Primal Chasm (Gift of Fire)", "https://www.youtube.com/watch?v=m-sf8tGXWss", "Wolves in the Throne Room and 2 more"],
+      ["Estuary", "https://www.youtube.com/watch?v=wU7D1awFMus", "Wolves in the Throne Room and 2 more"]
+    ],
+    /* Doom metal — tradicional — videoclipes oficiais */
+    "Black Sabbath": [
+      ["Paranoid", "https://www.youtube.com/watch?v=0qanF-91aJo", "Black Sabbath"],
+      ["Sabbath Bloody Sabbath", "https://www.youtube.com/watch?v=mfTpjrzas5E", "Black Sabbath"],
+      ["End of the Beginning", "https://www.youtube.com/watch?v=o0W91FrTlYk", "Black Sabbath"],
+      ["Die Young", "https://www.youtube.com/watch?v=R8VFpGhP0JU", "RHINO"],
+      ["TV Crimes", "https://www.youtube.com/watch?v=KdWnr_zxvnM", "RHINO"]
+    ],
+    "Candlemass": [
+      ["Black Dwarf", "https://www.youtube.com/watch?v=8th_3AoTm_E", "Nuclear Blast Records"],
+      ["ASTOROLUS – THE GREAT OCTOPUS", "https://www.youtube.com/watch?v=RtoBJDrkZhA", "CANDLEMASS OFFICIAL"],
+      ["Sweet Evil Sun", "https://www.youtube.com/watch?v=zYk1adsNZcw", "Napalm Records"],
+      ["Scandinavian Gods", "https://www.youtube.com/watch?v=rIdEdZ9i-x8", "Napalm Records"],
+      ["Sabbath Bloody Sabbath", "https://www.youtube.com/watch?v=5cMPITYwvTs", "Napalm Records"]
+    ],
+    "Saint Vitus": [
+      ["White Stallions", "https://www.youtube.com/watch?v=6MzRpyrryWk", "Season of Mist"],
+      ["War Is Our Destiny", "https://www.youtube.com/watch?v=w-3m1HEiipE", "Season of Mist"],
+      ["One Mind", "https://www.youtube.com/watch?v=xXYmobn6cTA", "Season of Mist"]
+    ],
+    "Pentagram": [
+      ["Forever My Queen", "https://www.youtube.com/watch?v=dl1-Pi9DfuU", "RelapseRecords"]
+    ],
+    /* Doom metal — death-doom — videoclipes oficiais */
+    "Paradise Lost": [
+      ["Tyrants Serenade", "https://www.youtube.com/watch?v=C1_kMRiyt5w", "Nuclear Blast Records and Paradise Lost"],
+      ["Forever Failure", "https://www.youtube.com/watch?v=ipLpGsY5wJs", "Paradise Lost"],
+      ["Darker Thoughts", "https://www.youtube.com/watch?v=URJH3ZJzxB0", "Nuclear Blast Records and Paradise Lost"],
+      ["Salvation", "https://www.youtube.com/watch?v=5_i00pSXhp8", "Nuclear Blast Records and Paradise Lost"],
+      ["The Last Time", "https://www.youtube.com/watch?v=gSeRX-TbeUA", "Paradise Lost"]
+    ],
+    "My Dying Bride": [
+      ["Your Broken Shore", "https://www.youtube.com/watch?v=F1DI7447ia0", "Nuclear Blast Records"],
+      ["The 2nd of Three Bells", "https://www.youtube.com/watch?v=vx90QJQ9Jow", "Nuclear Blast Records"],
+      ["Thornwyck Hymn", "https://www.youtube.com/watch?v=q9f4eZbSysQ", "Nuclear Blast Records"],
+      ["To Outlive The Gods", "https://www.youtube.com/watch?v=IJpR_Y7nXA4", "Nuclear Blast Records"],
+      ["A Kiss To Remember", "https://www.youtube.com/watch?v=phfpBeW4Smo", "My Dying Bride"]
+    ],
+    "Anathema": [
+      ["Can't Let Go", "https://www.youtube.com/watch?v=1GPxPPOUVBc", "Kscope"],
+      ["A Dying Wish", "https://www.youtube.com/watch?v=KnU8MILfRqA", "AnathemaMusic"],
+      ["Under A Veil (Of Black Lace)", "https://www.youtube.com/watch?v=hSKBOQnAO6E", "AnathemaMusic"],
+      ["Everwake", "https://www.youtube.com/watch?v=mpJ20iIwi1k", "AnathemaMusic"]
+    ],
+    "Katatonia": [
+      ["Lilac", "https://www.youtube.com/watch?v=MisZzZzELSw", "Napalm Records and Katatonia"],
+      ["Wind of no Change", "https://www.youtube.com/watch?v=Z87lfS3KaqA", "Napalm Records and Katatonia"],
+      ["Opaline", "https://www.youtube.com/watch?v=yYzVCJRJhow", "Napalm Records"],
+      ["Birds", "https://www.youtube.com/watch?v=_ILWPwc4KaY", "Napalm Records"],
+      ["Austerity", "https://www.youtube.com/watch?v=hTj41rDTgBw", "Napalm Records"]
+    ],
+    "Swallow the Sun": [
+      ["Cathedral Walls", "https://www.youtube.com/watch?v=g6W5ScOEv2c", "Spinefarm"],
+      ["Firelights", "https://www.youtube.com/watch?v=Wul2yeGo3Wk", "Century Media Records"],
+      ["Innocence Was Long Forgotten", "https://www.youtube.com/watch?v=oBkkyDzajDc", "Century Media Records"],
+      ["Woven Into Sorrow", "https://www.youtube.com/watch?v=XKq4iECc8EA", "Century Media Records"],
+      ["This House Has No Home", "https://www.youtube.com/watch?v=GB_lBS_FQKo", "Century Media Records"]
+    ],
+    /* Doom metal — funeral doom — videoclipes oficiais */
+    "Skepticism": [
+      ["Calla", "https://www.youtube.com/watch?v=Jpj6gR1AE24", "The Svart Records Channel"],
+      ["The Departure", "https://www.youtube.com/watch?v=XpfILcUdnsw", "The Svart Records Channel"],
+      ["Swan and The Raven", "https://www.youtube.com/watch?v=05rjYI8hom8", "The Svart Records Channel"]
+    ],
+    "Evoken": [
+      ["None", "https://www.youtube.com/watch?v=VOKNgZC9wFU", "Profound Lore Records"]
+    ],
+    "Ahab": [
+      ["Colossus Of The Liquid Graves", "https://www.youtube.com/watch?v=_y16EPGFK2E", "Napalm Records"],
+      ["Mobilis In Mobili", "https://www.youtube.com/watch?v=-I7RSxrWuLY", "Napalm Records"],
+      ["Like Red Foam (The Great Storm)", "https://www.youtube.com/watch?v=dhUwUBJz9ik", "Napalm Records"],
+      ["Old Thunder", "https://www.youtube.com/watch?v=i6tXOl0YgDM", "AHAB DOOM"],
+      ["The Isle", "https://www.youtube.com/watch?v=eK3ZlrH2ryY", "Napalm Records"]
+    ],
+    /* Doom metal — stoner doom — videoclipes oficiais */
+    "Electric Wizard": [
+      ["Sadiowitch", "https://www.youtube.com/watch?v=JS0phS6s-K0", "Electric Wizard"],
+      ["L.S.D. (Lucifers Satanic Daughter) OFFICIAL PROMO 2021", "https://www.youtube.com/watch?v=L4uKxPyw9bs", "Electric Wizard"],
+      ["I am nothing", "https://www.youtube.com/watch?v=ubBPXQ5U2_0", "Electric Wizard"],
+      ["Black Mass", "https://www.youtube.com/watch?v=eE1vY0SiWrY", "Metal Blade Records"],
+      ["See You In Hell", "https://www.youtube.com/watch?v=XX1530GNc6U", "Electric Wizard"]
+    ],
+    "Sleep": [
+      ["Dragonaut", "https://www.youtube.com/watch?v=qMIS2BaDilY", "Earache Records"]
+    ],
+    "Kyuss": [
+      ["Demon Cleaner", "https://www.youtube.com/watch?v=B7Ske2eKX2g", "Atlantic Records"],
+      ["Thong Song", "https://www.youtube.com/watch?v=CtFuXV5FEvI", "Atlantic Records"]
+    ],
+    "Monolord": [
+      ["The Last Leaf", "https://www.youtube.com/watch?v=FcRT_bFaz_0", "RelapseRecords and Monolord"],
+      ["Empress Rising", "https://www.youtube.com/watch?v=rCc901E02eY", "RidingEasy Records and Monolord"],
+      ["You Bastard", "https://www.youtube.com/watch?v=N-dfIpmX-xo", "RelapseRecords and Monolord"],
+      ["The Weary", "https://www.youtube.com/watch?v=Xh34DZEaonQ", "RelapseRecords and Monolord"],
+      ["Iodine", "https://www.youtube.com/watch?v=ETIrrMVF5uw", "RelapseRecords"]
+    ],
+    /* Doom metal — sludge — videoclipes oficiais */
+    "Eyehategod": [
+      ["Medicine Noose", "https://www.youtube.com/watch?v=VepTkVmh-WA", "Century Media Records"],
+      ["Every Thing, Every Day", "https://www.youtube.com/watch?v=APu100Oboe4", "Century Media Records"],
+      ["High Risk Trigger", "https://www.youtube.com/watch?v=YTwZdaNEWIw", "Century Media Records"],
+      ["New Orleans Is the New Vietnam", "https://www.youtube.com/watch?v=lpVE2Jk8doE", "EYEHATEGOD"],
+      ["My Name Is God (I Hate You)", "https://www.youtube.com/watch?v=p0k1WLzruHI", "EYEHATEGOD"]
+    ],
+    "Crowbar": [
+      ["Bleeding From Every Hole", "https://www.youtube.com/watch?v=mLAdKSKa4tk", "Crowbar"],
+      ["Chemical Godz", "https://www.youtube.com/watch?v=EneeLfh7A0Y", "Crowbar"],
+      ["Walk With Knowledge Wisely", "https://www.youtube.com/watch?v=bbibXGd4mxY", "Century Media Records"],
+      ["The Cemetery Angels", "https://www.youtube.com/watch?v=zy5UnS6QSo0", "Century Media Records"],
+      ["Falling While Rising", "https://www.youtube.com/watch?v=SP83bdxymmM", "Crowbar"]
+    ],
+    "Acid Bath": [
+      ["Toubabo Koomi", "https://www.youtube.com/watch?v=LC5PU9YNlGM", "ROTTEN RECORDS"],
+      ["Paegan Love Song", "https://www.youtube.com/watch?v=fbZhqm79xeA", "Acid Bath Official"],
+      ["Tranquilized", "https://www.youtube.com/watch?v=BidZc9EV-bg", "Acid Bath Official"],
+      ["Dr. Seuss is Dead", "https://www.youtube.com/watch?v=V71tlOIrcic", "Acid Bath Official"]
+    ],
+    "Mastodon": [
+      ["The Motherload", "https://www.youtube.com/watch?v=jWFWazj7Ud8", "Mastodon"],
+      ["More Than I Could Chew", "https://www.youtube.com/watch?v=qJ1dc9BZaW8", "Mastodon"],
+      ["Asleep In The Deep", "https://www.youtube.com/watch?v=zBXWBj7hIzg", "Mastodon"],
+      ["Curl Of The Burl", "https://www.youtube.com/watch?v=lAihDAJX8Ow", "Mastodon"],
+      ["Steambreather", "https://www.youtube.com/watch?v=HEubrZV04b0", "Mastodon"]
+    ],
+    /* Heavy metal tradicional e NWOBHM — videoclipes oficiais */
+    "Iron Maiden": [
+      ["The Trooper", "https://www.youtube.com/watch?v=X4bgXH3sJ2Q", "Iron Maiden"],
+      ["Aces High", "https://www.youtube.com/watch?v=Xg9aQvjMS60", "Iron Maiden"],
+      ["Run To The Hills", "https://www.youtube.com/watch?v=86URGgqONvA", "Iron Maiden"],
+      ["Can I Play With Madness", "https://www.youtube.com/watch?v=Kvqr366Op3k", "Iron Maiden"],
+      ["The Writing On The Wall", "https://www.youtube.com/watch?v=FhBnW7bZHEE", "Iron Maiden"]
+    ],
+    "Judas Priest": [
+      ["Breaking The Law", "https://www.youtube.com/watch?v=L397TWLwrUU", "Judas Priest"],
+      ["You've Got Another Thing Comin", "https://www.youtube.com/watch?v=coA75uoMF40", "Judas Priest"],
+      ["Electric Eye", "https://www.youtube.com/watch?v=yMVV_HsHcX0", "Judas Priest"],
+      ["Turbo Lover", "https://www.youtube.com/watch?v=JhY9GOhFwN4", "Judas Priest"],
+      ["Crown of Horns", "https://www.youtube.com/watch?v=dMlvMsGRouM", "Judas Priest"]
+    ],
+    "Saxon": [
+      ["Medusa", "https://www.youtube.com/watch?v=alyzaHBHdpU", "PlanetSaxon"],
+      ["Hell, Fire And Damnation", "https://www.youtube.com/watch?v=UvJ1T_tGSBc", "PlanetSaxon"],
+      ["Gods of Thunder", "https://www.youtube.com/watch?v=Asxj77ZerRg", "PlanetSaxon"],
+      ["1066", "https://www.youtube.com/watch?v=-QOREbJ4D70", "PlanetSaxon"],
+      ["There's Something In Roswell", "https://www.youtube.com/watch?v=7-xgVaQX4Hk", "PlanetSaxon"]
+    ],
+    "Diamond Head": [
+      ["In The Heat Of The Night", "https://www.youtube.com/watch?v=nIm-KohpJOI", "Diamond Head Official"],
+      ["Am I Evil?", "https://www.youtube.com/watch?v=GnupfNwf62M", "Diamond Head Official"],
+      ["Belly of the Beast", "https://www.youtube.com/watch?v=BbnmxqdtTV4", "Diamond Head Official"],
+      ["The Sleeper", "https://www.youtube.com/watch?v=sf_d7Vv-VWI", "Diamond Head Official"],
+      ["No Remorse", "https://www.youtube.com/watch?v=NNUxAWjRkNo", "Diamond Head Official"]
+    ],
+    "Raven": [
+      ["On and On", "https://www.youtube.com/watch?v=ymCiv5OdCVI", "Raven"],
+      ["All Hell's Breaking Loose", "https://www.youtube.com/watch?v=b_eVM_R5W9o", "Raven"],
+      ["Surf The Tsunami", "https://www.youtube.com/watch?v=IjHXssp4X9o", "Raven"],
+      ["Go For The Gold", "https://www.youtube.com/watch?v=vqoVHxDncxw", "Raven"],
+      ["Top Of The Mountain", "https://www.youtube.com/watch?v=BfvOlK9OSa0", "Raven"]
+    ],
+    "Accept": [
+      ["Teutonic Terror", "https://www.youtube.com/watch?v=req-oDf2ZRc", "Nuclear Blast Records"],
+      ["The Undertaker", "https://www.youtube.com/watch?v=DQy6npwdwsY", "Nuclear Blast Records"],
+      ["Pandemic", "https://www.youtube.com/watch?v=ZJxS1Bpnkl4", "Nuclear Blast Records"],
+      ["Stampede", "https://www.youtube.com/watch?v=qbUXHTWZ9vk", "Nuclear Blast Records"],
+      ["The Reckoning", "https://www.youtube.com/watch?v=yV8USmxRzw0", "Napalm Records"]
+    ],
+    "Running Wild": [
+      ["Raw Ride", "https://www.youtube.com/watch?v=-D8TKMpYLrI", "Noise Records"],
+      ["Final Gates", "https://www.youtube.com/watch?v=WWy4nZQM9KA", "Noise Records"],
+      ["Riding The Storm", "https://www.youtube.com/watch?v=Hg_uIQa_5es", "Noise Records"]
+    ],
+    "Motörhead": [
+      ["Ace Of Spades", "https://www.youtube.com/watch?v=3mbvWn1EY6g", "Motörhead Official"],
+      ["Killed By Death", "https://www.youtube.com/watch?v=LZ5fIKmn1ok", "Motörhead Official"],
+      ["Rock Out", "https://www.youtube.com/watch?v=tHV7AwkzYWg", "Motörhead Official"],
+      ["Whorehouse Blues", "https://www.youtube.com/watch?v=6fQc57t7VSA", "Motörhead Official"],
+      ["Overkill", "https://www.youtube.com/watch?v=MlzTET_8SQg", "Motörhead Official"]
+    ],
+    "Dio": [
+      ["Rainbow In The Dark", "https://www.youtube.com/watch?v=PrBUjXaRSUQ", "RHINO"],
+      ["Holy Diver", "https://www.youtube.com/watch?v=2lvs2FzF64o", "RHINO"],
+      ["The Last In Line", "https://www.youtube.com/watch?v=360xvnsduDg", "RHINO"],
+      ["Rock 'n' Roll Children", "https://www.youtube.com/watch?v=D0JWch9baEQ", "RHINO"],
+      ["All The Fools Sailed Away", "https://www.youtube.com/watch?v=pq330xEyTuY", "RHINO"]
+    ],
+    "Manowar": [
+      ["Gloves Of Metal (Special Edition)", "https://www.youtube.com/watch?v=jyjNkG3yKak", "MANOWAR"],
+      ["The Heart of Steel MMXIV", "https://www.youtube.com/watch?v=zlCqgQMjuNw", "MANOWAR"],
+      ["Army Of The  Immortals", "https://www.youtube.com/watch?v=t8ULKl7-lo4", "MANOWAR"],
+      ["Warriors of the World United", "https://www.youtube.com/watch?v=hhHcNGZ5OBI", "MANOWAR"],
+      ["The Gods Made Heavy Metal", "https://www.youtube.com/watch?v=g4rlGog0XRc", "MANOWAR"]
+    ],
+    "Loudness": [
+      ["Soul on Fire", "https://www.youtube.com/watch?v=OFayf6YiNak", "earMUSIC"],
+      ["OEOEO", "https://www.youtube.com/watch?v=AeTB6WoVtao", "earMUSIC"],
+      ["Tengoku No Tobira (Heaven's Door)", "https://www.youtube.com/watch?v=ETpm_9_mcLc", "earMUSIC"],
+      ["The power of truth", "https://www.youtube.com/watch?v=3y_A94v9vFE", "LOUDNESSofficial"],
+      ["Like Hell", "https://www.youtube.com/watch?v=_ZetnzeGVUQ", "LOUDNESSofficial"]
+    ],
+    /* Power metal — videoclipes oficiais */
+    "Helloween": [
+      ["I Want Out", "https://www.youtube.com/watch?v=FjV8SHjHvHk", "Helloween"],
+      ["Are You Metal?", "https://www.youtube.com/watch?v=XfSUCJACyKs", "Helloween"],
+      ["Best Time", "https://www.youtube.com/watch?v=UoHtkR7SEB0", "Helloween"],
+      ["If I Could Fly", "https://www.youtube.com/watch?v=23Cca-7UX-E", "Helloween"],
+      ["Paint A New World", "https://www.youtube.com/watch?v=kDXfR-0MwJM", "Helloween"]
+    ],
+    "Gamma Ray": [
+      ["Rise", "https://www.youtube.com/watch?v=Ajxi-ARL2bY", "earMUSIC"],
+      ["Empathy", "https://www.youtube.com/watch?v=Z2Bv4UkCyEA", "earMUSIC"],
+      ["To The Metal", "https://www.youtube.com/watch?v=H8oBoRYmydc", "earMUSIC"]
+    ],
+    "Blind Guardian": [
+      ["The Bard's Song", "https://www.youtube.com/watch?v=n63UbX5kzAc", "Blind Guardian"],
+      ["A Voice In The Dark", "https://www.youtube.com/watch?v=eIZNb96EQJ8", "Blind Guardian"],
+      ["Another Stranger Me", "https://www.youtube.com/watch?v=WNJ6kzE5nA8", "Blind Guardian"],
+      ["Secrets Of The American Gods", "https://www.youtube.com/watch?v=ReaFJ_MD2cs", "Nuclear Blast Records"],
+      ["Deliver Us From Evil", "https://www.youtube.com/watch?v=d1mkqz422lg", "Nuclear Blast Records"]
+    ],
+    "Stratovarius": [
+      ["Eagleheart", "https://www.youtube.com/watch?v=UGJV6cJkFcc", "Stratovarius Official"],
+      ["Hunting High and Low", "https://www.youtube.com/watch?v=kG4uQ6Tk7fY", "Stratovarius Official"],
+      ["A Million Light Years Away", "https://www.youtube.com/watch?v=Anwio7FVUyI", "Stratovarius Official"],
+      ["If The Story Is Over", "https://www.youtube.com/watch?v=U2Lc6Ph-m5M", "earMUSIC"],
+      ["Unbreakable", "https://www.youtube.com/watch?v=cfYkn1LAPKY", "earMUSIC"]
+    ],
+    "Rhapsody of Fire": [
+      ["Sea Of Fate", "https://www.youtube.com/watch?v=TunaJNTkc04", "Nuclear Blast Records"],
+      ["Chains Of Destiny", "https://www.youtube.com/watch?v=DxM6gD-NUBY", "AFM Records"],
+      ["Rain Of Fury", "https://www.youtube.com/watch?v=_tF692t0I9c", "AFM Records"],
+      ["Challenge the Wind", "https://www.youtube.com/watch?v=yHT1bB87U6A", "AFM Records"],
+      ["Un'Ode Per L'Eroe", "https://www.youtube.com/watch?v=5DbqswpFk0E", "AFM Records"]
+    ],
+    "HammerFall": [
+      ["Glory To The Brave", "https://www.youtube.com/watch?v=YLQtS84ccyk", "Nuclear Blast Records"],
+      ["Hector's Hymn", "https://www.youtube.com/watch?v=PtGFIrvtiAs", "Nuclear Blast Records"],
+      ["Bloodbound", "https://www.youtube.com/watch?v=BSDsYmZREwo", "Nuclear Blast Records"],
+      ["Avenge The Fallen", "https://www.youtube.com/watch?v=Niebgo_BD2Q", "Nuclear Blast Records"],
+      ["Any Means Necessary", "https://www.youtube.com/watch?v=vkmlujV-TvU", "Nuclear Blast Records"]
+    ],
+    "Sabaton": [
+      ["Templars", "https://www.youtube.com/watch?v=B10ECkQXQtU", "Sabaton and Better Noise Music"],
+      ["Soldier Of Heaven", "https://www.youtube.com/watch?v=LYI3eegIJlI", "Sabaton and Nuclear Blast Records"],
+      ["A Tiger Among Dragons", "https://www.youtube.com/watch?v=auPilyhiDDc", "Sabaton and Better Noise Music"],
+      ["The Last Stand", "https://www.youtube.com/watch?v=i9BupglHdtM", "Sabaton and Nuclear Blast Records"],
+      ["I, Emperor", "https://www.youtube.com/watch?v=FhitH0BnDX4", "Sabaton and Better Noise Music"]
+    ],
+    "Angra": [
+      ["Silent Call", "https://www.youtube.com/watch?v=bpvkkQXyt-c", "Angra"],
+      ["Final Light", "https://www.youtube.com/watch?v=yp1vXOiKVgk", "Angra"],
+      ["Black Hearted Soul", "https://www.youtube.com/watch?v=4VIteJzGCr8", "Angra"],
+      ["Ride Into The Storm", "https://www.youtube.com/watch?v=64YSuGo_QKQ", "Reigning Phoenix Music"],
+      ["Tide Of Changes", "https://www.youtube.com/watch?v=x_kH0Php1sA", "Reigning Phoenix Music"]
+    ],
+    "Shaman": [
+      ["Here I Am", "https://www.youtube.com/watch?v=6Ge21BOyips", "Shaman Band Official"],
+      ["Ritual", "https://www.youtube.com/watch?v=L1EznLy-5ak", "Shaman Band Official"],
+      ["Time Will Come", "https://www.youtube.com/watch?v=tK4AT5uI_gg", "Shaman Band Official"],
+      ["More", "https://www.youtube.com/watch?v=nKCn5RHpPRE", "Shaman Band Official"],
+      ["Ancient Winds", "https://www.youtube.com/watch?v=KbXuNXcyJ3M", "Shaman Band Official"]
+    ],
+    "DragonForce": [
+      ["Through the Fire and Flames", "https://www.youtube.com/watch?v=0jgrCKhxE1s", "DragonForce and Herman Li"],
+      ["Hunger of the Beast", "https://www.youtube.com/watch?v=VDh_SzEZR_0", "DragonForce and 3 more"],
+      ["Razorblade Meltdown", "https://www.youtube.com/watch?v=Ht737SA3X1M", "DragonForce"],
+      ["Neverending Nightmare", "https://www.youtube.com/watch?v=nNuzCI4RpAI", "DragonForce and 3 more"],
+      ["Burning Heart (ft. Alissa White-Gluz)", "https://www.youtube.com/watch?v=y0Th1P3ef5o", "DragonForce and 3 more"]
+    ],
+    /* Speed metal — videoclipes oficiais */
+    "Agent Steel": [
+      ["Way of the Mechanism", "https://www.youtube.com/watch?v=EEIxx1jlyeo", "Agent Steel Official"]
+    ],
+    "Savage Grace": [
+      ["Star Crossed Lovers", "https://www.youtube.com/watch?v=8GOl45qRypA", "Massacre Records"],
+      ["Automoton", "https://www.youtube.com/watch?v=v10rDor5T8A", "Massacre Records"],
+      ["Stealin' My Heart Away", "https://www.youtube.com/watch?v=m5P6M07ek24", "Massacre Records"],
+      ["Rendezvous", "https://www.youtube.com/watch?v=9TZnBSAtlEE", "SavageGraceVEVO"]
+    ],
+    "Enforcer": [
+      ["Mesmerized By Fire", "https://www.youtube.com/watch?v=o8qr6stR7dI", "Enforcer"],
+      ["Nostalgia", "https://www.youtube.com/watch?v=XhfrJAPbOCY", "Nuclear Blast Records"],
+      ["Running In Menace", "https://www.youtube.com/watch?v=uMJfJqP3HSA", "Nuclear Blast Records"],
+      ["Die For The Devil", "https://www.youtube.com/watch?v=LSvSxlOv6F4", "Nuclear Blast Records"],
+      ["Coming Alive", "https://www.youtube.com/watch?v=Kjm4OyFrGY0", "Nuclear Blast Records"]
+    ],
+    "Ranger": [
+      ["Storm Of Power", "https://www.youtube.com/watch?v=cHN9fBRGhs0", "RangerVEVO"]
+    ],
+    "Midnight": [
+      ["Fucking Speed and Darkness", "https://www.youtube.com/watch?v=Gfy1guqjuzU", "Metal Blade Records"],
+      ["Szex Witchery", "https://www.youtube.com/watch?v=v5BLur53iDg", "Metal Blade Records"],
+      ["Cleveland Metal", "https://www.youtube.com/watch?v=kacGFOY92rY", "Metal Blade Records"],
+      ["F.O.A.L.", "https://www.youtube.com/watch?v=LeCAZz3Rhss", "Metal Blade Records"]
+    ],
+    "Bütcher": [
+      ["Keep The Steele (Flamin' Hot)", "https://www.youtube.com/watch?v=60s93M3K2Fo", "Bütcher Speed Metal"],
+      ["45 RPM Metal", "https://www.youtube.com/watch?v=hiWIyMG_AdY", "Bütcher Speed Metal"],
+      ["Elektrik Exekutioner", "https://www.youtube.com/watch?v=ojXP1QyPnec", "Bütcher Speed Metal"],
+      ["Thermonuklear Road Warrior", "https://www.youtube.com/watch?v=TLCaSnMfj_4", "Bütcher Speed Metal"],
+      ["666 Goats Carry My Chariot", "https://www.youtube.com/watch?v=HBJrAfSVmB4", "Bütcher Speed Metal"]
+    ],
+    /* Groove metal — videoclipes oficiais */
+    "Machine Head": [
+      ["ØUTSIDER", "https://www.youtube.com/watch?v=-V225Y64scQ", "Machine Head"],
+      ["Now We Die", "https://www.youtube.com/watch?v=zSiKETBjARk", "Machine Head"],
+      ["Do or Die", "https://www.youtube.com/watch?v=dol9afjkDV0", "Machine Head"],
+      ["CHØKE ØN THE ASHES ØF YØUR HATE", "https://www.youtube.com/watch?v=rxyxGqLm8fU", "Machine Head"],
+      ["BØNESCRAPER", "https://www.youtube.com/watch?v=2yayUQhH-N0", "Machine Head"]
+    ],
+    "Lamb of God": [
+      ["Into Oblivion", "https://www.youtube.com/watch?v=QIKEy_xgBjk", "Lamb of God"],
+      ["St. Catherine's Wheel", "https://www.youtube.com/watch?v=8Alu6zyuTp4", "Lamb of God"],
+      ["Redneck", "https://www.youtube.com/watch?v=oqdZpxkzNvc", "Lamb of God"],
+      ["Laid to Rest", "https://www.youtube.com/watch?v=HL9kaJZw8iw", "Lamb of God"],
+      ["Ruin", "https://www.youtube.com/watch?v=iFm9v0wvEnw", "Lamb of God"]
+    ],
+    "Soulfly": [
+      ["Prophecy", "https://www.youtube.com/watch?v=hDhs1qaJKlA", "SOULFLY"],
+      ["No Pain = No Power", "https://www.youtube.com/watch?v=LxmW2wbG0Es", "SOULFLY and Nuclear Blast Records"],
+      ["Favela / Dystopia", "https://www.youtube.com/watch?v=O2Z80Zh1K2g", "SOULFLY and Nuclear Blast Records"],
+      ["Archangel", "https://www.youtube.com/watch?v=0WMMdgttj_0", "Nuclear Blast Records"],
+      ["Unleash", "https://www.youtube.com/watch?v=jcC1WHSChWo", "Roadrunner Records"]
+    ],
+    "Chimaira": [
+      ["Resurrection", "https://www.youtube.com/watch?v=mzv7O9siFXY", "Nuclear Blast Records"],
+      ["Destroy And Dominate", "https://www.youtube.com/watch?v=QcAsXVSDWC4", "Nuclear Blast Records"],
+      ["Nothing Remains", "https://www.youtube.com/watch?v=gIScWpfZ2Z4", "Roadrunner Records"],
+      ["Power Trip", "https://www.youtube.com/watch?v=s-AMAIUBBhU", "Roadrunner Records"],
+      ["Down Again", "https://www.youtube.com/watch?v=HUwE_w7-cx0", "Roadrunner Records"]
+    ],
+    "DevilDriver": [
+      ["Strike and Kill", "https://www.youtube.com/watch?v=FEx__rRXxII", "Napalm Records and DevilDriver"],
+      ["Hold Back The Day", "https://www.youtube.com/watch?v=aXPi5U6BLeo", "Roadrunner Records"],
+      ["I Could Care Less", "https://www.youtube.com/watch?v=B9_nsXgtD6k", "Roadrunner Records"],
+      ["Clouds Over California", "https://www.youtube.com/watch?v=i8XOCwVXlS4", "Roadrunner Records"],
+      ["Dig Your Own Grave", "https://www.youtube.com/watch?v=MmxM1USsT2s", "Napalm Records"]
+    ],
+    "Ektomorf": [
+      ["HERETIC", "https://www.youtube.com/watch?v=TqzP08N-myg", "ektomorfHU"],
+      ["Suicide Note", "https://www.youtube.com/watch?v=w4mgM29OPM0", "ektomorfHU"],
+      ["Numb And Sick", "https://www.youtube.com/watch?v=qRGC-0P5fqE", "AFM Records"],
+      ["You Can't Control Me", "https://www.youtube.com/watch?v=eWw2E77aG64", "AFM Records"],
+      ["I'm Your Last Hope", "https://www.youtube.com/watch?v=78x6NyTcwXw", "AFM Records"]
+    ],
+    /* Melodic death metal — videoclipes oficiais */
+    "In Flames": [
+      ["Take This Life", "https://www.youtube.com/watch?v=GRiC35zeziU", "In Flames and Nuclear Blast Records"],
+      ["Meet Your Maker", "https://www.youtube.com/watch?v=e_MSqS1-Ubs", "Nuclear Blast Records and In Flames"],
+      ["Alias", "https://www.youtube.com/watch?v=fV6q5BrS0Bw", "In Flames and Nuclear Blast Records"],
+      ["The Quiet Place", "https://www.youtube.com/watch?v=2d1pRlRxkJw", "In Flames and Nuclear Blast Records"],
+      ["Cloud Connected", "https://www.youtube.com/watch?v=B7iIS91fMAc", "In Flames and Nuclear Blast Records"]
+    ],
+    "Dark Tranquillity": [
+      ["Not Nothing", "https://www.youtube.com/watch?v=pBsVsLRSgfE", "Century Media Records"],
+      ["Focus shift", "https://www.youtube.com/watch?v=yCeRS3nhSKE", "Dark Tranquillity"],
+      ["Wayward Eyes", "https://www.youtube.com/watch?v=u9NAqPr40VU", "Century Media Records"],
+      ["Forward Momentum", "https://www.youtube.com/watch?v=suhuQlYZwtE", "Century Media Records"],
+      ["Therein", "https://www.youtube.com/watch?v=pqRceAh2Jck", "Century Media Records"]
+    ],
+    "Soilwork": [
+      ["Let This River Flow", "https://www.youtube.com/watch?v=GNm0j1ETqG0", "Soilwork"],
+      ["Witan", "https://www.youtube.com/watch?v=IBlmuFqpk0A", "Soilwork"],
+      ["Stabbing The Drama", "https://www.youtube.com/watch?v=_4HveGUEfZI", "Soilwork"],
+      ["Rejection Role", "https://www.youtube.com/watch?v=VKZBFts4lPo", "Nuclear Blast Records"],
+      ["Övergivenheten", "https://www.youtube.com/watch?v=8lnviIWjliE", "Nuclear Blast Records"]
+    ],
+    "Kalmah": [
+      ["Seventh Swamphony", "https://www.youtube.com/watch?v=RcxlexAJycY", "Spinefarm"],
+      ["12 Gauge", "https://www.youtube.com/watch?v=9L4rHQu3npQ", "Spinefarm"],
+      ["Take Me Away", "https://www.youtube.com/watch?v=Qrw0UUqr4vk", "Spinefarm"],
+      ["Blood Ran Cold", "https://www.youtube.com/watch?v=LyOm55DW3HY", "Spinefarm"]
+    ],
+    "Omnium Gatherum": [
+      ["My Pain", "https://www.youtube.com/watch?v=i5wDoaM_HDQ", "Century Media Records"],
+      ["The Darkest City", "https://www.youtube.com/watch?v=BK8eDu-tuSA", "Century Media Records"],
+      ["Frontiers", "https://www.youtube.com/watch?v=ubmuUiozKyo", "Century Media Records"],
+      ["Reckoning", "https://www.youtube.com/watch?v=gowDWEr5SDY", "Century Media Records"],
+      ["Fortitude", "https://www.youtube.com/watch?v=8B0BBq4skoY", "Century Media Records"]
+    ],
+    "Be'lakor": [
+      ["Valence", "https://www.youtube.com/watch?v=nR3a9Ul9alM", "Napalm Records"],
+      ["Hidden Window", "https://www.youtube.com/watch?v=pYZQVgL84rA", "Napalm Records"],
+      ["Foothold", "https://www.youtube.com/watch?v=08jzDDxTO_4", "Napalm Records"],
+      ["Absit Omen", "https://www.youtube.com/watch?v=oOHdA7KCDHo", "Be'lakor"],
+      ["The Dream and the Waking", "https://www.youtube.com/watch?v=VsgEOXlaaI8", "Be'lakor"]
+    ],
+    "The Black Dahlia Murder": [
+      ["Moonlight Equilibrium", "https://www.youtube.com/watch?v=aRUJU1G1VJY", "The Black Dahlia Murder"],
+      ["Miasma", "https://www.youtube.com/watch?v=niQXK2krrZQ", "The Black Dahlia Murder"],
+      ["Funeral Thirst", "https://www.youtube.com/watch?v=6HbZDHfMyXM", "Metal Blade Records"],
+      ["What A Horrible Night To Have A Curse", "https://www.youtube.com/watch?v=mEACzoMJuMA", "Metal Blade Records"],
+      ["Goat of Departure", "https://www.youtube.com/watch?v=q4kCyXLwhN0", "Metal Blade Records"]
+    ],
+    /* Grindcore e deathgrind — videoclipes oficiais */
+    "Brutal Truth": [
+      ["Sugar Daddy", "https://www.youtube.com/watch?v=c8Ih-dX-LDE", "RelapseRecords"],
+      ["Get A Therapist...Spare The World", "https://www.youtube.com/watch?v=Ifru1ekJgVE", "RelapseRecords"],
+      ["Dead Smart", "https://www.youtube.com/watch?v=lT3lZNZMUFU", "RelapseRecords"],
+      ["Malice / Fuck Cancer", "https://www.youtube.com/watch?v=_5LLqdT4wmg", "RelapseRecords"]
+    ],
+    "Terrorizer": [
+      ["Hordes of Zombies", "https://www.youtube.com/watch?v=kTPO5A4KFlc", "Season of Mist"]
+    ],
+    "Nasum": [
+      ["Wrath", "https://www.youtube.com/watch?v=GVR9LanXmJ4", "RelapseRecords"],
+      ["Shadows", "https://www.youtube.com/watch?v=kCFAazNBMPs", "NasumOfficial"]
+    ],
+    "Pig Destroyer": [
+      ["Piss Angel", "https://www.youtube.com/watch?v=BEDGec_sQow", "RelapseRecords and Pig Destroyer"],
+      ["The Torture Fields", "https://www.youtube.com/watch?v=ZDn084oMsL4", "RelapseRecords and Pig Destroyer"],
+      ["Loathsome", "https://www.youtube.com/watch?v=R_SqtCNhv44", "RelapseRecords and Pig Destroyer"],
+      ["Mt. Skull", "https://www.youtube.com/watch?v=7IMhNSro3GE", "RelapseRecords and Pig Destroyer"],
+      ["Gravedancer", "https://www.youtube.com/watch?v=GvjGipvKaF0", "RelapseRecords and Pig Destroyer"]
+    ],
+    "Wormrot": [
+      ["Grieve / Weeping Willow / Voiceless Choir", "https://www.youtube.com/watch?v=VVk_C_wp1j0", "Earache Records"],
+      ["Behind Closed Doors", "https://www.youtube.com/watch?v=yJGYqFAzsHc", "Earache Records"],
+      ["Voiceless Choir", "https://www.youtube.com/watch?v=JkShFMwqIAQ", "Earache Records"],
+      ["Buried the Sun/Face Of Disgrace", "https://www.youtube.com/watch?v=6SflG4us5qw", "Earache Records"]
+    ],
+    "Cattle Decapitation": [
+      ["Your Disposal", "https://www.youtube.com/watch?v=szOlMfoN-jU", "Cattle Decapitation"],
+      ["Dead End Residents", "https://www.youtube.com/watch?v=2J4JiS9-br8", "Metal Blade Records and Cattle Decapitation"],
+      ["Kingdom of Tyrants: The Extended Minifilm Version", "https://www.youtube.com/watch?v=Il5TVnQw30g", "Cattle Decapitation"],
+      ["Scourge of the Offspring", "https://www.youtube.com/watch?v=ksCKFkioYL8", "Metal Blade Records"],
+      ["A Photic Doom", "https://www.youtube.com/watch?v=HfeZniCvaXs", "Metal Blade Records"]
+    ],
+    "Misery Index": [
+      ["Decline and Fall", "https://www.youtube.com/watch?v=jrX-JQx1k7I", "Misery Index Official"],
+      ["New Salem", "https://www.youtube.com/watch?v=5H86kI_v5Jk", "Season of Mist"],
+      ["Traitors", "https://www.youtube.com/watch?v=hB8JQ1kHHbo", "RelapseRecords"],
+      ["Conquistadores", "https://www.youtube.com/watch?v=2aBXIPZUlx4", "RelapseRecords"],
+      ["Naysayer", "https://www.youtube.com/watch?v=ZQY62Xq7EF4", "Season of Mist"]
+    ],
+    /* Metal progressivo — videoclipes oficiais */
+    "Dream Theater": [
+      ["Another Day", "https://www.youtube.com/watch?v=LYtiDCXLAcQ", "Dream Theater"],
+      ["Pull Me Under", "https://www.youtube.com/watch?v=mipc-JxrhRk", "Dream Theater"],
+      ["Night Terror", "https://www.youtube.com/watch?v=2IPT60hvGw4", "Dream Theater"],
+      ["The Gift Of Music", "https://www.youtube.com/watch?v=fae4FQ4McSY", "Dream Theater"],
+      ["Bend The Clock", "https://www.youtube.com/watch?v=JuZ2zp-6lLY", "Dream Theater"]
+    ],
+    "Fates Warning": [
+      ["Seven Stars", "https://www.youtube.com/watch?v=Q87WWwDuB6I", "Fates Warning"],
+      ["Point Of View", "https://www.youtube.com/watch?v=eRe7MTZ_Ucg", "Metal Blade Records"],
+      ["Through Different Eyes", "https://www.youtube.com/watch?v=XDf04d-vTfQ", "Metal Blade Records"],
+      ["Monument", "https://www.youtube.com/watch?v=gbRQyJ2uuNw", "Metal Blade Records"],
+      ["Silent Cries", "https://www.youtube.com/watch?v=7NueziW79pU", "Metal Blade Records"]
+    ],
+    "Queensrÿche": [
+      ["Silent Lucidity", "https://www.youtube.com/watch?v=jhat-xUQ6dw", "Queensrÿche"],
+      ["Jet City Woman", "https://www.youtube.com/watch?v=EHapAsmvGEU", "Queensrÿche"],
+      ["Anybody Listening?", "https://www.youtube.com/watch?v=T_3P8yffABE", "Queensrÿche"],
+      ["Empire", "https://www.youtube.com/watch?v=NSTct2FFamw", "Queensrÿche"],
+      ["Another Rainy Night", "https://www.youtube.com/watch?v=V5fuP3teihg", "Queensrÿche"]
+    ],
+    "Opeth": [
+      ["§7", "https://www.youtube.com/watch?v=lebYPPES5ss", "Reigning Phoenix Music and Opeth"],
+      ["Paragraph One", "https://www.youtube.com/watch?v=jUHrVfeIw44", "Opeth"],
+      ["Universal Truth", "https://www.youtube.com/watch?v=ypdlAMXIvCM", "Opeth"],
+      ["Era", "https://www.youtube.com/watch?v=98wXIjkO4i0", "Opeth"],
+      ["Porcelain Heart", "https://www.youtube.com/watch?v=D0cDmm7Cz_k", "Roadrunner Records"]
+    ],
+    "Tool": [
+      ["Schism", "https://www.youtube.com/watch?v=MM62wjLrgmA", "TOOL"],
+      ["Vicarious", "https://www.youtube.com/watch?v=h_TUP2vuaDs", "TOOL"],
+      ["Sober", "https://www.youtube.com/watch?v=nspxAG12Cpc", "TOOL"],
+      ["Parabola", "https://www.youtube.com/watch?v=-_nQhGR0K8M", "TOOL"],
+      ["Ænema", "https://www.youtube.com/watch?v=CehYA3omb5o", "TOOL"]
+    ],
+    "Between the Buried and Me": [
+      ["Astral Body", "https://www.youtube.com/watch?v=iRbnY8EK4Ew", "Metal Blade Records"],
+      ["The Coma Machine", "https://www.youtube.com/watch?v=R40wAZxMsTg", "Metal Blade Records"],
+      ["Lay Your Ghosts to Rest", "https://www.youtube.com/watch?v=t5a4fZTNal8", "Metal Blade Records"],
+      ["Memory Palace", "https://www.youtube.com/watch?v=CEpu2keRMwI", "Metal Blade Records"]
+    ],
+    "Haken": [
+      ["delirium", "https://www.youtube.com/watch?v=mBv0TLSahW4", "Haken"],
+      ["The Alphabet of Me", "https://www.youtube.com/watch?v=LQJ-e75ZSj8", "Haken"],
+      ["Taurus", "https://www.youtube.com/watch?v=4FQBK4CFWbI", "Haken"],
+      ["Lovebite", "https://www.youtube.com/watch?v=MjqRKeTOTk8", "Haken"],
+      ["Lapse", "https://www.youtube.com/watch?v=EdabtT7mUGI", "Haken"]
+    ],
+    "Leprous": [
+      ["Like A Sunken Ship", "https://www.youtube.com/watch?v=fAFPje41KtY", "InsideOutMusicTV"],
+      ["The Price", "https://www.youtube.com/watch?v=0G9Qd_84YZs", "InsideOutMusicTV"],
+      ["Alleviate", "https://www.youtube.com/watch?v=12eFq16CXSU", "InsideOutMusicTV"],
+      ["Below", "https://www.youtube.com/watch?v=4nPwBSaJmgI", "InsideOutMusicTV"],
+      ["Atonement", "https://www.youtube.com/watch?v=k-po0_DnsJk", "InsideOutMusicTV"]
+    ],
+    /* Folk, pagan e viking metal — videoclipes oficiais */
+    "Bathory": [
+      ["One Rode To Asa Bay", "https://www.youtube.com/watch?v=cE-UIbpag3I", "Bathory"],
+      ["Born for Burning", "https://www.youtube.com/watch?v=KZ2RxFAyaBY", "Bathory"],
+      ["Ring of Gold", "https://www.youtube.com/watch?v=n-NzW0dbSXo", "Bathory"],
+      ["Necromansy", "https://www.youtube.com/watch?v=YmwgeY7ydDs", "Bathory"],
+      ["Woman of Dark Desires", "https://www.youtube.com/watch?v=uryRdqFdvhw", "Bathory"]
+    ],
+    "Enslaved": [
+      ["Solar Will", "https://www.youtube.com/watch?v=K8yPilIDAH0", "Nuclear Blast Records and Enslaved"],
+      ["The Watcher", "https://www.youtube.com/watch?v=CGOHk2J4jV4", "Enslaved"],
+      ["Forest Dweller", "https://www.youtube.com/watch?v=VwfHfQX6WSw", "Nuclear Blast Records"],
+      ["Kingdom", "https://www.youtube.com/watch?v=IesJyfZ-P8A", "Nuclear Blast Records"],
+      ["What Else Is There?", "https://www.youtube.com/watch?v=7_3WnNAJDRM", "Nuclear Blast Records"]
+    ],
+    "Finntroll": [
+      ["Solsagan", "https://www.youtube.com/watch?v=mkVwA__Fk9g", "Century Media Records"],
+      ["Under Bergets Rot", "https://www.youtube.com/watch?v=tEzuxkkGyWQ", "Century Media Records"],
+      ["Forsen", "https://www.youtube.com/watch?v=ew6syPV1ZOY", "Century Media Records"],
+      ["Häxbrygd", "https://www.youtube.com/watch?v=GclKDei5hHU", "Century Media Records"],
+      ["Mask", "https://www.youtube.com/watch?v=zS1LyuY0qmI", "Century Media Records"]
+    ],
+    "Korpiklaani": [
+      ["Aita", "https://www.youtube.com/watch?v=YALBFRma2cw", "Korpiklaani"],
+      ["Vodka", "https://www.youtube.com/watch?v=g4LofIXbvrM", "Korpiklaani"],
+      ["Gotta Go Home", "https://www.youtube.com/watch?v=107BmEbJl2k", "Korpiklaani"],
+      ["Tequila", "https://www.youtube.com/watch?v=xoLmeOBn4ck", "Korpiklaani"],
+      ["Saunaan", "https://www.youtube.com/watch?v=9zZYH2tvHQg", "Korpiklaani"]
+    ],
+    "Eluveitie": [
+      ["The Call Of The Mountains", "https://www.youtube.com/watch?v=-w2m-TeLi6I", "Nuclear Blast Records and eluveitieofficial"],
+      ["Omnos", "https://www.youtube.com/watch?v=msRy4vcSX4k", "Nuclear Blast Records and eluveitieofficial"],
+      ["Inis Mona", "https://www.youtube.com/watch?v=iijKLHCQw5o", "Nuclear Blast Records and eluveitieofficial"],
+      ["A Rose For Epona", "https://www.youtube.com/watch?v=_1lXdLus2WI", "Nuclear Blast Records and eluveitieofficial"],
+      ["Thousandfold", "https://www.youtube.com/watch?v=kb8WGig0MLU", "Nuclear Blast Records and eluveitieofficial"]
+    ],
+    "Týr": [
+      ["The Guardian Lie", "https://www.youtube.com/watch?v=wopcrBgWcGk", "Týr and 5 more"],
+      ["Cycle of Misery", "https://www.youtube.com/watch?v=gsMQA5Xc1Gw", "Týr and 5 more"],
+      ["Slaughter Chords", "https://www.youtube.com/watch?v=Laqltz_OXr0", "Týr and 5 more"],
+      ["Dragons Never Die", "https://www.youtube.com/watch?v=mueo9kIlWS4", "Metal Blade Records and Týr"],
+      ["Axes", "https://www.youtube.com/watch?v=IuirrWbZDM8", "Metal Blade Records and Týr"]
+    ],
+    "Arkona": [
+      ["Kob", "https://www.youtube.com/watch?v=If6o5Z1Aj8U", "Napalm Records"],
+      ["Serbia", "https://www.youtube.com/watch?v=pU6RZx7JKiE", "Napalm Records"],
+      ["V pogonie za beloj ten'yu", "https://www.youtube.com/watch?v=bW0-UxyXpUo", "Napalm Records"],
+      ["Ugasaya", "https://www.youtube.com/watch?v=vSoEjPBCHKw", "Napalm Records"],
+      ["Prometeus", "https://www.youtube.com/watch?v=mWFLCU0irEE", "Debemur Morti Productions"]
+    ],
+    "Moonsorrow": [
+      ["Suden Tunti", "https://www.youtube.com/watch?v=btI0AiJAC70", "Century Media Records"]
+    ],
+    "Primordial": [
+      ["How It Ends", "https://www.youtube.com/watch?v=Qb-uKgHHMHk", "Metal Blade Records"],
+      ["To Hell or the Hangman", "https://www.youtube.com/watch?v=b7-FYDMtqo8", "Metal Blade Records"],
+      ["Wield Lightning to Split the Sun", "https://www.youtube.com/watch?v=brptIF2sq1c", "Metal Blade Records"],
+      ["Stolen Years", "https://www.youtube.com/watch?v=7qzzOYMng0k", "Metal Blade Records"],
+      ["Babel's Tower", "https://www.youtube.com/watch?v=FpuwbyM5BKc", "Metal Blade Records"]
+    ],
+    "Tuatha de Danann": [
+      ["Turn", "https://www.youtube.com/watch?v=lh1Uv0SLETY", "Tuatha de Danann"],
+      ["The Nameless", "https://www.youtube.com/watch?v=dV5kerClU0o", "Tuatha de Danann"],
+      ["The Dance Of Little Ones", "https://www.youtube.com/watch?v=S7K89A4G-Eg", "Tuatha de Danann"],
+      ["Thinking Allowed feat. May Undead and Guilherme de Siervi", "https://www.youtube.com/watch?v=HBimTPenYq8", "Tuatha de Danann"],
+      ["KING", "https://www.youtube.com/watch?v=HAEjt0w_cgE", "Tuatha de Danann"]
+    ],
+    /* Metal sinfônico — videoclipes oficiais */
+    "Nightwish": [
+      ["Perfume Of The Timeless", "https://www.youtube.com/watch?v=oHCaZmIzr0o", "Nightwish"],
+      ["Storytime", "https://www.youtube.com/watch?v=09MTDBb8qro", "Nightwish"],
+      ["The Day Of...", "https://www.youtube.com/watch?v=SLTindqhIpQ", "Nightwish"],
+      ["Sleeping Sun", "https://www.youtube.com/watch?v=_yMCSDbwaCo", "Nightwish"],
+      ["Amaranth", "https://www.youtube.com/watch?v=B-ALlPLAEbs", "Nightwish"]
+    ],
+    "Epica": [
+      ["Cross The Divide", "https://www.youtube.com/watch?v=fXeGXZqckF8", "EPICA and Nuclear Blast Records"],
+      ["Fight To Survive", "https://www.youtube.com/watch?v=hccXTr_AJSc", "EPICA and Nuclear Blast Records"],
+      ["Abyss of Time", "https://www.youtube.com/watch?v=sTbk3SfUq9Q", "EPICA"],
+      ["The Ghost In Me (Danse Macabre)", "https://www.youtube.com/watch?v=BWoTDpU5G9k", "EPICA"],
+      ["The Skeleton Key", "https://www.youtube.com/watch?v=kWZmpZTDtkU", "EPICA"]
+    ],
+    "Within Temptation": [
+      ["Through Fire & Ashes (feat. S10)", "https://www.youtube.com/watch?v=ALq6X-OucWI", "Within Temptation and S10"],
+      ["The Purge", "https://www.youtube.com/watch?v=yoBIQkL4r0s", "Within Temptation"],
+      ["Fire And Ice", "https://www.youtube.com/watch?v=ve2pS-jxXz0", "Within Temptation"],
+      ["Shot In The Dark", "https://www.youtube.com/watch?v=mLz61g0JLxQ", "Within Temptation"],
+      ["Don’t Pray For Me", "https://www.youtube.com/watch?v=J60IPPvLhWA", "Within Temptation"]
+    ],
+    "Kamelot": [
+      ["Ghost Opera", "https://www.youtube.com/watch?v=J-TUufvK0gU", "KAMELOT"],
+      ["Rule The World", "https://www.youtube.com/watch?v=qJeqUW-T5hE", "KAMELOT"],
+      ["Love You To Death", "https://www.youtube.com/watch?v=y9BwQGYDLXg", "KAMELOT"],
+      ["The Human Stain", "https://www.youtube.com/watch?v=4n3LobCY5HE", "KAMELOT"],
+      ["Sacrimony (Angel of Afterlife)", "https://www.youtube.com/watch?v=LvWT-7l6vJU", "KAMELOT"]
+    ],
+    "Therion": [
+      ["To Mega Therion", "https://www.youtube.com/watch?v=2ZQ0BsNi24A", "Therion"],
+      ["Summer Night City", "https://www.youtube.com/watch?v=yAQwSGGKNhg", "Therion"],
+      ["The Beauty In Black", "https://www.youtube.com/watch?v=48PjMywmTq0", "Therion"],
+      ["Initials BB", "https://www.youtube.com/watch?v=scdffAiRllY", "Therion"],
+      ["Son of The Staves of Time", "https://www.youtube.com/watch?v=YY-EOYJQMMY", "Nuclear Blast Records"]
+    ],
+    "Xandria": [
+      ["Eclipse", "https://www.youtube.com/watch?v=p-a_6KZPV1w", "Napalm Records and Xandria_Official"],
+      ["Northstar", "https://www.youtube.com/watch?v=1rL7_c_yn90", "Napalm Records and Xandria_Official"],
+      ["Colours", "https://www.youtube.com/watch?v=nZ0zHvYSEsQ", "Napalm Records and Xandria_Official"],
+      ["The Shannon's Home", "https://www.youtube.com/watch?v=MytSLqCkfcI", "Napalm Records and Xandria_Official"],
+      ["You Will Never Be Our God ft. Ralf Scheepers", "https://www.youtube.com/watch?v=tyNK37-a0ec", "Napalm Records"]
+    ],
+    "Delain": [
+      ["The Reaping", "https://www.youtube.com/watch?v=wC2d18Fxe4o", "Napalm Records and Delain Official"],
+      ["Burning Bridges", "https://www.youtube.com/watch?v=OpJ1ma3I0Ag", "Napalm Records and Delain Official"],
+      ["Beneath", "https://www.youtube.com/watch?v=5P5rgMFXvbM", "Napalm Records and Delain Official"],
+      ["The Quest And The Curse", "https://www.youtube.com/watch?v=QKmVMaF60zA", "Napalm Records and Delain Official"],
+      ["Masters Of Destiny", "https://www.youtube.com/watch?v=nT14mlv92t4", "Napalm Records and Delain Official"]
+    ],
+    /* Metal gótico — videoclipes oficiais */
+    "Type O Negative": [
+      ["September Sun", "https://www.youtube.com/watch?v=g_Qqhabjync", "Nuclear Blast Records"],
+      ["The Profit Of Doom", "https://www.youtube.com/watch?v=BwzhOrAnJ-E", "Nuclear Blast Records"],
+      ["Halloween In Heaven", "https://www.youtube.com/watch?v=xU7kDt3rVuo", "Nuclear Blast Records"],
+      ["Love You To Death", "https://www.youtube.com/watch?v=xD5No_JRrZw", "Roadrunner Records"],
+      ["Christian Woman", "https://www.youtube.com/watch?v=3sMALbhJU6M", "Roadrunner Records"]
+    ],
+    "Lacuna Coil": [
+      ["I WISH YOU WERE D3AD", "https://www.youtube.com/watch?v=H86cL4NBZRg", "lacunacoil"],
+      ["In The Mean Time (feat. Ash Costello)", "https://www.youtube.com/watch?v=63z4mNFXJGY", "lacunacoil"],
+      ["Gravity", "https://www.youtube.com/watch?v=O1npCRnErxw", "lacunacoil"],
+      ["Swamped XX", "https://www.youtube.com/watch?v=kqghHMHVUtE", "lacunacoil"],
+      ["Blood, Tears, Dust", "https://www.youtube.com/watch?v=s9sVUqOhcPU", "lacunacoil"]
+    ],
+    "Moonspell": [
+      ["NIGHT ETERNAL", "https://www.youtube.com/watch?v=tMhdmQAaIys", "Moonspell"],
+      ["Far From God", "https://www.youtube.com/watch?v=hLPVuLzlJPs", "Napalm Records and Moonspell"],
+      ["Cross Your Heart", "https://www.youtube.com/watch?v=YxNpXNKU0aE", "Napalm Records and Moonspell"],
+      ["Extinct", "https://www.youtube.com/watch?v=KXWMYmNcUqI", "Napalm Records"],
+      ["Everything Invaded", "https://www.youtube.com/watch?v=SP3M-Et52N0", "Century Media Records"]
+    ],
+    "Tiamat": [
+      ["Brighter Than The Sun", "https://www.youtube.com/watch?v=aqyjQ6-avK8", "Century Media Records"],
+      ["Whatever That Hurts", "https://www.youtube.com/watch?v=iB9YYC-8jwY", "Century Media Records"],
+      ["The Sleeping Beauty", "https://www.youtube.com/watch?v=KPS4HEc8KLQ", "Century Media Records"],
+      ["Vote For Love", "https://www.youtube.com/watch?v=MAvVTRsMAOg", "Century Media Records"],
+      ["Cain", "https://www.youtube.com/watch?v=YjIg5lrbEwU", "Century Media Records"]
+    ],
+    "The Gathering": [
+      ["all you are", "https://www.youtube.com/watch?v=Qw6gUhmt87w", "TheGatheringband"],
+      ["No bird call", "https://www.youtube.com/watch?v=alUdIFc8fb0", "TheGatheringband"],
+      ["Liberty Bell", "https://www.youtube.com/watch?v=AB-5AFagZNc", "Century Media Records"],
+      ["Leaves", "https://www.youtube.com/watch?v=t5PySbFS6Tg", "Century Media Records"],
+      ["In Motion", "https://www.youtube.com/watch?v=ZCSaR1nGYog", "Century Media Records"]
+    ],
+    "Tristania": [
+      ["Year of the Rat", "https://www.youtube.com/watch?v=-S_QhVHGKZQ", "Napalm Records"]
+    ],
+    "HIM": [
+      ["Right Here In My Arms", "https://www.youtube.com/watch?v=-SQGJ0rfIEk", "HIM"],
+      ["Join Me In Death", "https://www.youtube.com/watch?v=1V4AscLidWg", "HIM"],
+      ["Killing Loneliness", "https://www.youtube.com/watch?v=CQ9JdDAbKH0", "HIM"],
+      ["Buried Alive By Love", "https://www.youtube.com/watch?v=QO2DUDKmaEk", "HIM"]
+    ],
+    /* Nu metal — videoclipes oficiais */
+    "Korn": [
+      ["Worst Is On Its Way", "https://www.youtube.com/watch?v=wjttaL8y_DA", "KoRn"],
+      ["Freak On A Leash", "https://www.youtube.com/watch?v=jRGrNDV2mKc", "KoRn"],
+      ["Everything I've Known", "https://www.youtube.com/watch?v=Y70T6m6_c7o", "KoRn"],
+      ["Falling Away From Me", "https://www.youtube.com/watch?v=2s3iGpDqQpQ", "KoRn"],
+      ["Blind", "https://www.youtube.com/watch?v=SGK00Q7xx-s", "KoRn"]
+    ],
+    "Deftones": [
+      ["Hexagram", "https://www.youtube.com/watch?v=yP4dFHSd-iw", "Deftones"],
+      ["Change (In The House Of Flies)", "https://www.youtube.com/watch?v=WPpDyIJdasg", "Deftones"],
+      ["Sextape", "https://www.youtube.com/watch?v=f0pdwd0miqs", "Deftones"],
+      ["Minerva", "https://www.youtube.com/watch?v=mLa0-sQg1YM", "Deftones"],
+      ["Back To School (Mini Maggit)", "https://www.youtube.com/watch?v=1gxZIL4zpIQ", "Deftones"]
+    ],
+    "Slipknot": [
+      ["Surfacing", "https://www.youtube.com/watch?v=DMj8yYRYq_c", "Slipknot"],
+      ["The Nameless", "https://www.youtube.com/watch?v=HES_J1YKFQs", "Slipknot"],
+      ["Duality", "https://www.youtube.com/watch?v=6fVE8kSM43I", "Slipknot"],
+      ["Spit It Out", "https://www.youtube.com/watch?v=ZPUZwriSX4M", "Slipknot"],
+      ["Psychosocial", "https://www.youtube.com/watch?v=5abamRO41fE", "Slipknot"]
+    ],
+    "Limp Bizkit": [
+      ["Break Stuff", "https://www.youtube.com/watch?v=ZpUYjpKg9KY", "limpbizkit"],
+      ["Nookie", "https://www.youtube.com/watch?v=JTMVOzPPtiw", "limpbizkit"],
+      ["Boiler", "https://www.youtube.com/watch?v=qex0OjXolzc", "limpbizkit"],
+      ["Counterfeit", "https://www.youtube.com/watch?v=xDdGrlylcEU", "limpbizkit"],
+      ["Eat You Alive", "https://www.youtube.com/watch?v=Cb24kLd459Y", "limpbizkit"]
+    ],
+    "Linkin Park": [
+      ["In The End", "https://www.youtube.com/watch?v=eVTXPUF4Oz4", "Linkin Park"],
+      ["BURN IT DOWN", "https://www.youtube.com/watch?v=dxytyRy-O1k", "Linkin Park"],
+      ["Waiting For The End", "https://www.youtube.com/watch?v=5qF_qbaWt3Q", "Linkin Park"],
+      ["Numb", "https://www.youtube.com/watch?v=kXYiU_JCYtU", "Linkin Park"],
+      ["Faint", "https://www.youtube.com/watch?v=LYU-8IFcDPw", "Linkin Park"]
+    ],
+    "System of a Down": [
+      ["Toxicity", "https://www.youtube.com/watch?v=iywaBOMvYLI", "System Of A Down"],
+      ["Chop Suey!", "https://www.youtube.com/watch?v=CSvFpBOe8eY", "System Of A Down"],
+      ["Sugar", "https://www.youtube.com/watch?v=5vBGOrI6yBk", "System Of A Down"],
+      ["Aerials", "https://www.youtube.com/watch?v=L-iepu3EtyE", "System Of A Down"],
+      ["B.Y.O.B.", "https://www.youtube.com/watch?v=zUzd9KyIDrM", "System Of A Down"]
+    ],
+    "Disturbed": [
+      ["Voices", "https://www.youtube.com/watch?v=AwLxg-yvEmc", "Disturbed"],
+      ["The Animal", "https://www.youtube.com/watch?v=dwxUgefMStM", "Disturbed"],
+      ["Down With The Sickness", "https://www.youtube.com/watch?v=09LTT0xwdfw", "Disturbed"],
+      ["Land Of Confusion", "https://www.youtube.com/watch?v=YV4oYkIeGJc", "Disturbed"],
+      ["Prayer", "https://www.youtube.com/watch?v=DWSlOCEzRGo", "Disturbed"]
+    ],
+    "Mudvayne": [
+      ["Dig", "https://www.youtube.com/watch?v=YIqbdnaPcT8", "Mudvayne"],
+      ["Happy?", "https://www.youtube.com/watch?v=anbrb2u9GYI", "Mudvayne"],
+      ["Not Falling", "https://www.youtube.com/watch?v=uhqRMzoyV4g", "Mudvayne"],
+      ["Forget to Remember", "https://www.youtube.com/watch?v=3ea_7J1hffs", "Mudvayne"]
+    ],
+    /* Metalcore — videoclipes oficiais */
+    "Killswitch Engage": [
+      ["Hate By Design", "https://www.youtube.com/watch?v=nG7n93dShNQ", "Killswitch Engage"],
+      ["My Last Serenade", "https://www.youtube.com/watch?v=4w3fqr-K9Fk", "Killswitch Engage"],
+      ["The Arms Of Sorrow", "https://www.youtube.com/watch?v=hkJAaHyrWdQ", "Killswitch Engage"],
+      ["Rose of Sharyn", "https://www.youtube.com/watch?v=FiGNxER_FLU", "Killswitch Engage"],
+      ["Strength Of The Mind", "https://www.youtube.com/watch?v=iAipqW5YDH4", "Killswitch Engage"]
+    ],
+    "As I Lay Dying": [
+      ["My Own Grave", "https://www.youtube.com/watch?v=Q0wbyQRRQJA", "As I Lay Dying"],
+      ["A Greater Foundation", "https://www.youtube.com/watch?v=CHXmHssCHY8", "As I Lay Dying"],
+      ["Redefined", "https://www.youtube.com/watch?v=UnQUDQpnG3M", "As I Lay Dying"],
+      ["Through Struggle", "https://www.youtube.com/watch?v=8RXgpfZE17w", "As I Lay Dying"],
+      ["Polarized", "https://www.youtube.com/watch?v=aE_bJgctpu8", "As I Lay Dying"]
+    ],
+    "Trivium": [
+      ["The Terror", "https://www.youtube.com/watch?v=qbVF3QTzWqc", "Trivium"],
+      ["Crown In The Grave", "https://www.youtube.com/watch?v=q08vc253eKw", "Trivium"],
+      ["Watch The World Burn", "https://www.youtube.com/watch?v=HB_Ertr-PuQ", "Trivium"],
+      ["Strife", "https://www.youtube.com/watch?v=IIvSXocE6YY", "Trivium"],
+      ["Dead Inside Of Me", "https://www.youtube.com/watch?v=I5qZI_v8eGs", "Trivium"]
+    ],
+    "Bullet for My Valentine": [
+      ["Tears Don't Fall", "https://www.youtube.com/watch?v=9sTQ0QdkN3Q", "Bullet For My Valentine"],
+      ["All These Things I Hate (Revolve Around Me)", "https://www.youtube.com/watch?v=4q3KTBBsbpE", "Bullet For My Valentine"],
+      ["Waking The Demon", "https://www.youtube.com/watch?v=q2I0ulTZWXA", "Bullet For My Valentine"],
+      ["Hearts Burst Into Fire", "https://www.youtube.com/watch?v=0n3cUPTKnl0", "Bullet For My Valentine"],
+      ["Scream Aim Fire", "https://www.youtube.com/watch?v=gqI-6xag8Mg", "Bullet For My Valentine"]
+    ],
+    "Parkway Drive": [
+      ["Sleepwalker", "https://www.youtube.com/watch?v=AVDcwAE1dl0", "Parkway Drive"],
+      ["Vice Grip", "https://www.youtube.com/watch?v=5ItHNdrPEh0", "Epitaph Records and Parkway Drive"],
+      ["Wild Eyes", "https://www.youtube.com/watch?v=YuG4-lewUTs", "Epitaph Records and Parkway Drive"],
+      ["Bottom Feeder", "https://www.youtube.com/watch?v=QmtRMoMWUKE", "Epitaph Records and Parkway Drive"],
+      ["The Greatest Fear", "https://www.youtube.com/watch?v=CxvMf9PnImQ", "Parkway Drive and Epitaph Records"]
+    ],
+    "August Burns Red": [
+      ["Behemoth", "https://www.youtube.com/watch?v=1P4TAZFpROc", "augustburnsred and Fearless Records"],
+      ["Sonic Salvation ft. Jamie Hails", "https://www.youtube.com/watch?v=GqPdg5i_imo", "augustburnsred and 2 more"],
+      ["Beauty In Tragedy", "https://www.youtube.com/watch?v=u-noYJ459dE", "augustburnsred"],
+      ["Standing In The Storm", "https://www.youtube.com/watch?v=tns_LUxPRo0", "Fearless Records"],
+      ["Identity", "https://www.youtube.com/watch?v=ngNJGkcpdgk", "Fearless Records"]
+    ],
+    "Architects": [
+      ["Day In Day Out", "https://www.youtube.com/watch?v=8H2JaF4KGGo", "Century Media Records"],
+      ["Early Grave", "https://www.youtube.com/watch?v=LgZWEAhj3Uo", "Century Media Records"],
+      ["Buried At Sea", "https://www.youtube.com/watch?v=bFl8-ecBvcQ", "Century Media Records"],
+      ["Machine", "https://www.youtube.com/watch?v=z5e-Fud8Nxs", "Architects and Epitaph Records"],
+      ["Broken Mirror", "https://www.youtube.com/watch?v=tYAR-Jcj1uQ", "Architects and Epitaph Records"]
+    ],
+    "Bring Me the Horizon": [
+      ["Dehumanized", "https://www.youtube.com/watch?v=ilqeDbu4E8Y", "Bring Me The Horizon"],
+      ["LosT", "https://www.youtube.com/watch?v=xv-70a6yXfM", "Bring Me The Horizon"],
+      ["Shadow Moses", "https://www.youtube.com/watch?v=-k9qDxyxS3s", "Bring Me The Horizon"],
+      ["Follow You", "https://www.youtube.com/watch?v=-tVWt2RDsoM", "Bring Me The Horizon"],
+      ["Kool-Aid", "https://www.youtube.com/watch?v=Jq4NhAnnD0Q", "Bring Me The Horizon"]
+    ]
   };
   /* Bandas pesquisadas no YouTube sem 3 videoclipes em canais oficiais
      da banda ou da gravadora: a ficha explica isso e nenhum link não
@@ -1244,7 +2255,9 @@
     "Ratos de Porão": 1, "Wrust": 1, "Mortal Sin": 1, "Cromok": 1,
     "Impiety": 1, "Agro": 1,
     /* Death metal pesquisado sem 3 videoclipes oficiais */
-    "Atheist": 1, "Death": 1, "Possessed": 1, "Gorguts": 1, "Cenotaph": 1, "Headhunter D.C.": 1, "Mystifier": 1, "Mortem": 1, "Atomic Aggressor": 1, "Grave": 1, "Bolt Thrower": 1, "Necrophagist": 1, "Coffins": 1, "Disembowelment": 1
+    "Atheist": 1, "Death": 1, "Possessed": 1, "Gorguts": 1, "Cenotaph": 1, "Headhunter D.C.": 1, "Mystifier": 1, "Mortem": 1, "Atomic Aggressor": 1, "Grave": 1, "Bolt Thrower": 1, "Necrophagist": 1, "Coffins": 1, "Disembowelment": 1,
+    /* Novos gêneros pesquisados sem 3 videoclipes oficiais */
+    "Mgła": 1, "Amen Corner": 1, "Pentagram": 1, "Trouble": 1, "Esoteric": 1, "Evoken": 1, "Sleep": 1, "Kyuss": 1, "Stress": 1, "Viper": 1, "Agent Steel": 1, "Ranger": 1, "Terrorizer": 1, "Nasum": 1, "Moonsorrow": 1, "Tristania": 1
   };
 
   /* Fontes de áudio das tracklists: cada faixa com botão de play no

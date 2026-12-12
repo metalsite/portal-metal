@@ -407,10 +407,14 @@
             (clip[2] ? '<small class="clip-chan">canal oficial: ' + esc(clip[2]) + "</small>" : "") +
             "</button></li>";
         }).join("") + "</ul>";
-    } else if (CLIPS_NONE[b.name]) {
-      vhtml += '<p class="clip-title">Videoclipes oficiais</p>' +
+    }
+    if (CLIPS_NONE[b.name]) {
+      /* Banda pesquisada sem 3 videoclipes em canais oficiais: os
+         clipes oficiais encontrados (quando há) aparecem acima e a
+         ficha explica a falta, sem nenhum link não oficial. */
+      vhtml += (CLIPS[b.name] ? "" : '<p class="clip-title">Videoclipes oficiais</p>') +
         '<p class="bnote">Não foram encontrados 3 videoclipes desta banda em canais oficiais da banda ou da gravadora no YouTube — por isso nenhum link não oficial foi incluído nesta ficha.</p>';
-    } else {
+    } else if (!CLIPS[b.name]) {
       vhtml += '<p class="clip-title">Videoclipes oficiais</p>' +
         '<p class="bnote">Ainda não foram cadastrados videoclipes oficiais desta banda nesta ficha — nenhum link não oficial foi incluído.</p>';
     }
