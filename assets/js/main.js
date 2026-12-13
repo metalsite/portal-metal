@@ -17,9 +17,13 @@
       btn.setAttribute("aria-pressed", on ? "true" : "false");
     });
   }
+  var debounce = null;
   qEl.addEventListener("input", function () {
     markGenre(qEl.value.trim().toLowerCase());
-    window.PortalMetalContinentes.render(qEl.value);
+    clearTimeout(debounce);
+    debounce = setTimeout(function () {
+      window.PortalMetalContinentes.render(qEl.value);
+    }, 180);
   });
   genreBtns.forEach(function (btn) {
     btn.addEventListener("click", function () {

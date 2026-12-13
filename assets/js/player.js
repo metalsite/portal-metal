@@ -17,6 +17,24 @@
   var nextBtn = document.getElementById("p-next");
   var vol = document.getElementById("p-vol");
   var currentBtn = null;
+  var shuffleOn = false, repeatMode = 0; /* 0 desligado, 1 fila, 2 faixa */
+  /* Histórico persistido no navegador (sem cadastro); se o
+     armazenamento estiver bloqueado, vale só nesta visita. */
+  var HISTORY_KEY = "portal-metal:historico-player:v1";
+  var history = [];
+  try {
+    var savedHistory = JSON.parse(window.localStorage.getItem(HISTORY_KEY) || "[]");
+    if (Array.isArray(savedHistory)) {
+      history = savedHistory.filter(function (h) { return typeof h === "string" && h; }).slice(0, 12);
+    }
+  } catch (err) { history = []; }
+  function saveHistory() {
+    try { window.localStorage.setItem(HISTORY_KEY, JSON.stringify(history)); } catch (err) {}
+  }
+  var shuffleBtn = document.getElementById("p-shuffle");
+  var repeatBtn = document.getElementById("p-repeat");
+  var queueBtn = document.getElementById("p-queue-btn");
+  var queueBox = document.getElementById("p-queue");
   var FAIXAS = (window.PortalMetalDados && window.PortalMetalDados.FAIXAS) || [];
 
   /* Fonte do Archive.org da faixa do botão, pelo catálogo de bandas.js */
@@ -67,6 +85,10 @@
     box.classList.add("on");
     audio.play();
     mark(btn);
+    var label = btn.getAttribute("data-band") + " — " + btn.getAttribute("data-title");
+    if (history[0] !== label) { history.unshift(label); history = history.slice(0, 12); saveHistory(); }
+    renderQueue();
+    document.dispatchEvent(new CustomEvent("portalmetal:history", { detail: history.slice() }));
   }
   var plays = document.querySelectorAll(".t-play");
   for (var k = 0; k < plays.length; k++) {
@@ -87,9 +109,22 @@
     if (target < 0 || target >= btns.length) return null;
     return btns[target];
   }
+  function albumBtns() {
+    if (!currentBtn) return [];
+    var list = currentBtn.closest("ol.tracks");
+    return list ? Array.prototype.slice.call(list.querySelectorAll(".t-play")) : [];
+  }
   function step(dir) {
+    if (dir > 0 && shuffleOn) {
+      var all = albumBtns().filter(function (b) { return b !== currentBtn; });
+      if (all.length) { playBtn(all[Math.floor(Math.random() * all.length)]); return; }
+    }
     var btn = siblingBtn(dir);
     if (btn) { playBtn(btn); return; }
+    if (dir > 0 && repeatMode === 1) {
+      var first = albumBtns()[0];
+      if (first && first !== currentBtn) { playBtn(first); return; }
+    }
     if (dir < 0 && audio.src) {
       audio.currentTime = 0;
       if (audio.paused) audio.play();
@@ -125,6 +160,8 @@
   audio.addEventListener("play", function () { mark(currentBtn); });
   audio.addEventListener("pause", function () { mark(currentBtn); });
   audio.addEventListener("ended", function () {
+    if (repeatMode === 2 && audio.src) { audio.currentTime = 0; audio.play(); return; }
+    if (shuffleOn || repeatMode === 1) { step(1); if (!audio.paused) return; }
     var btn = siblingBtn(1);
     if (btn) { playBtn(btn); return; }
     clearMarks(); toggle.textContent = "▶";
@@ -133,9 +170,43 @@
     if (audio.duration) audio.currentTime = seek.value / 1000 * audio.duration;
   });
 
+  function renderQueue() {
+    if (!queueBox) return;
+    var btns = albumBtns();
+    if (!btns.length) { queueBox.innerHTML = '<p class="p-queue-empty">Nenhuma fila — toque numa faixa de um álbum em destaque.</p>'; return; }
+    queueBox.innerHTML = '<p class="p-queue-title">Fila — ' +
+      currentBtn.getAttribute("data-band") + " · " + currentBtn.getAttribute("data-album") + "</p>" +
+      btns.map(function (b, i) {
+        return '<button type="button" class="p-queue-item' + (b === currentBtn ? " on" : "") +
+          '" data-qi="' + i + '">' + (i + 1) + ". " + b.getAttribute("data-title") + "</button>";
+      }).join("");
+    queueBox.querySelectorAll(".p-queue-item").forEach(function (el) {
+      el.addEventListener("click", function () { playBtn(btns[Number(el.getAttribute("data-qi"))]); });
+    });
+  }
+  if (shuffleBtn) shuffleBtn.addEventListener("click", function () {
+    shuffleOn = !shuffleOn;
+    shuffleBtn.classList.toggle("on", shuffleOn);
+    shuffleBtn.setAttribute("aria-pressed", shuffleOn ? "true" : "false");
+  });
+  if (repeatBtn) repeatBtn.addEventListener("click", function () {
+    repeatMode = (repeatMode + 1) % 3;
+    repeatBtn.classList.toggle("on", repeatMode > 0);
+    repeatBtn.textContent = repeatMode === 2 ? "↻¹" : "↻";
+    repeatBtn.setAttribute("aria-pressed", repeatMode > 0 ? "true" : "false");
+    repeatBtn.setAttribute("aria-label", "Repetição: " + ["desligada", "fila do álbum", "faixa atual"][repeatMode]);
+  });
+  if (queueBtn) queueBtn.addEventListener("click", function () {
+    var open = queueBox.hidden;
+    queueBox.hidden = !open;
+    queueBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) renderQueue();
+  });
+
   /* Pausa pública: abrir um videoclipe incorporado na ficha da banda
      pausa o áudio do topo; fechar o vídeo não retoma o áudio. */
   window.PortalMetalPlayer = {
+    historico: function () { return history.slice(); },
     pause: function () {
       if (!audio.paused) audio.pause();
       mark(currentBtn);

@@ -21,7 +21,23 @@
   var VIDEO_SITES = D.VIDEO_SITES, CLIPS = D.CLIPS, CLIPS_NONE = D.CLIPS_NONE || {};
   /* Discografia completa por banda ("Nome|País" -> [ano, título,
      gravadora, videoId] por álbum de estúdio), de discografia.js. */
-  var DISCOGRAPHY = window.PortalMetalDiscografia || {};
+  /* Discografia carregada sob demanda: discografia.js (~1,2 MB) só
+     entra quando uma ficha ou a busca avançada precisa dela. */
+  var discoPromise = null;
+  function ensureDiscografia() {
+    if (window.PortalMetalDiscografia) return Promise.resolve(window.PortalMetalDiscografia);
+    if (!discoPromise) {
+      discoPromise = new Promise(function (resolve) {
+        var s = document.createElement("script");
+        s.src = "assets/js/discografia.js";
+        s.onload = function () { resolve(window.PortalMetalDiscografia || {}); };
+        s.onerror = function () { discoPromise = null; resolve({}); };
+        document.head.appendChild(s);
+      });
+    }
+    return discoPromise;
+  }
+  function DISCOGRAPHY() { return window.PortalMetalDiscografia || {}; }
 
   var CONTS = {
     na: "América do Norte", ca: "América Central e Caribe", sa: "América do Sul",
@@ -102,7 +118,9 @@
     return "<li><span>" + esc(a) + "</span> " + fullAlbumBtnHtml(m[2], m[1]) + "</li>";
   }
 
+  var lastQuery = "";
   function render(termo) {
+    lastQuery = termo || "";
     var q = norm((termo || "").trim());
     function bandMatches(b) {
       return !q || norm(b.name + " " + b.country + " " + b.region + " " + b.tags.join(" ")).indexOf(q) >= 0;
@@ -159,16 +177,7 @@
           (ALBUMS[c] ? '<br><b>Álbuns representativos do país:</b><ul class="calbums">' + ALBUMS[c].map(countryAlbumHtml).join("") + "</ul>" : "<br><b>Álbuns representativos:</b> não informados nesta base inicial.") +
           countryLinksHtml(c, BANDS.filter(function (b) { return b.country === c; })) +
           "</div>" +
-          '<div class="band-rows">';
-        bs.forEach(function (b) {
-          html += '<button class="band-row" type="button" data-band="' + esc(b.name) + '" data-country="' + esc(b.country) + '">' +
-            flagSpan(CODES[b.country], true) +
-            '<span class="bname">' + esc(b.name) + "</span>" +
-            '<span class="breg">' + esc(b.region || "Cidade não informada") + "</span>" +
-            '<span class="btags">' + b.tags.slice(0, 2).map(function (t) { return '<span class="tagchip">' + esc(t.replace(" Thrash Metal", "")) + "</span>"; }).join("") + "</span>" +
-            '<span class="byr">' + (b.year || "—") + "</span></button>";
-        });
-        html += "</div></article>";
+          '<div class="band-rows" data-loaded=""></div></article>';
       });
       html += "</div>";
     });
@@ -182,6 +191,49 @@
     bindSessions();
   }
 
+  /* Lista de bandas do país montada sob demanda e paginada (60 por
+     vez): a página não cria milhares de nós ao abrir. */
+  var ROW_PAGE = 60;
+  function bandRowHtml(b) {
+    return '<button class="band-row" type="button" data-band="' + esc(b.name) + '" data-country="' + esc(b.country) + '">' +
+      flagSpan(CODES[b.country], true) +
+      '<span class="bname">' + esc(b.name) + "</span>" +
+      '<span class="breg">' + esc(b.region || "Cidade não informada") + "</span>" +
+      '<span class="btags">' + b.tags.slice(0, 2).map(function (t) { return '<span class="tagchip">' + esc(t.replace(" Thrash Metal", "")) + "</span>"; }).join("") + "</span>" +
+      '<span class="byr">' + (b.year || "—") + "</span></button>";
+  }
+  function fillCountryRows(group) {
+    var box = group.querySelector(".band-rows");
+    if (!box || box.getAttribute("data-loaded") === lastQuery) return;
+    var country = group.getAttribute("data-country");
+    var q = norm(lastQuery.trim());
+    var bs = BANDS.filter(function (b) { return b.country === country; }).slice()
+      .sort(function (a, b) { return a.name.localeCompare(b.name, "pt-BR"); });
+    if (q) {
+      var match = bs.filter(function (b) {
+        return norm(b.name + " " + b.country + " " + b.region + " " + b.tags.join(" ")).indexOf(q) >= 0;
+      });
+      if (match.length) bs = match;
+    }
+    box.setAttribute("data-loaded", lastQuery);
+    var shown = 0;
+    function more() {
+      var slice = bs.slice(shown, shown + ROW_PAGE);
+      shown += slice.length;
+      var oldBtn = box.querySelector(".rows-more");
+      if (oldBtn) oldBtn.remove();
+      box.insertAdjacentHTML("beforeend", slice.map(bandRowHtml).join(""));
+      if (shown < bs.length) {
+        var btn = document.createElement("button");
+        btn.type = "button"; btn.className = "rows-more btn btn-ghost";
+        btn.textContent = "Mostrar mais bandas (" + shown + " de " + bs.length + ")";
+        btn.addEventListener("click", more);
+        box.appendChild(btn);
+      }
+    }
+    box.innerHTML = "";
+    more();
+  }
   function openCountry(country, cont) {
     var groups = sessionsEl.querySelectorAll('.country-group[data-cont="' + cont + '"]');
     for (var i = 0; i < groups.length; i++) {
@@ -195,7 +247,7 @@
       cards[j].setAttribute("aria-expanded", on ? "true" : "false");
     }
     var target = sessionsEl.querySelector('.country-group[data-country="' + country + '"][data-cont="' + cont + '"]');
-    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (target) { fillCountryRows(target); target.scrollIntoView({ behavior: "smooth", block: "start" }); }
   }
 
   function bindSessions() {
@@ -213,11 +265,13 @@
         openCountry(c, k);
       });
     }
-    var rows = sessionsEl.querySelectorAll(".band-row");
-    for (var r = 0; r < rows.length; r++) {
-      rows[r].addEventListener("click", function () { openBand(this.getAttribute("data-band"), this.getAttribute("data-country")); });
-    }
+
   }
+
+  sessionsEl.addEventListener("click", function (e) {
+    var row = e.target.closest(".band-row");
+    if (row) openBand(row.getAttribute("data-band"), row.getAttribute("data-country"));
+  });
 
   /* ----- Vídeos incorporados (ficha da banda e álbuns citados) -----
      Ao clicar em um videoclipe da ficha ou em um link "▶ full album"
@@ -333,6 +387,10 @@
   /* ----- Ficha da banda ----- */
   var modal = document.getElementById("band-modal");
   function openBand(name, country) {
+    if (!window.PortalMetalDiscografia) {
+      ensureDiscografia().then(function () { openBand(name, country); });
+      return;
+    }
     var b = null;
     for (var i = 0; i < BANDS.length; i++) {
       if (BANDS[i].name === name && BANDS[i].country === country) { b = BANDS[i]; break; }
@@ -369,7 +427,7 @@
        aba. Sem vídeo adequado ou com a incorporação bloqueada, o
        botão abre o painel com 'Vídeo indisponível para exibição no
        site'. */
-    var disco = DISCOGRAPHY[b.name + "|" + b.country] || DISCOGRAPHY[b.name] || [];
+    var disco = DISCOGRAPHY()[b.name + "|" + b.country] || DISCOGRAPHY()[b.name] || [];
     if (disco.length) {
       var withVideo = disco.filter(function (a) {
         return a[3] || FULL_ALBUM_VIDEOS[b.name + " — " + a[1]];
@@ -454,6 +512,8 @@
   window.PortalMetalContinentes = {
     render: render,
     abrirPais: openCountry,
-    abrirBanda: openBand
+    abrirBanda: openBand,
+    fecharBanda: closeBand,
+    garantirDiscografia: ensureDiscografia
   };
 })();
