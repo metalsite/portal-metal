@@ -38,6 +38,16 @@
   markGenre("");
   window.PortalMetalContinentes.render(qEl.value);
 
+  /* ---------- Legendary Thrash Scenes: banda fundamental clicável ----------
+     Toque no nome de uma banda fundamental de uma cena abre a ficha
+     dela no portal (a mesma ficha da lista de bandas do país). */
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest(".scene-band");
+    if (!btn) return;
+    window.PortalMetalContinentes.abrirBanda(
+      btn.getAttribute("data-band"), btn.getAttribute("data-country"));
+  });
+
   /* ---------- Contagem regressiva do show em SP ---------- */
 (function () {
   var target = new Date("2026-12-17T17:00:00-03:00").getTime();

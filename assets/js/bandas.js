@@ -276,7 +276,8 @@
 "Nocturnal Breed;Noruega;Oslo;eu;1993;Blackened Thrash Metal",
 "Aspid;Rússia;;eu;1988;Technical Thrash Metal",
 "Shah;Rússia;Moscou;eu;1985;Traditional Thrash Metal",
-"Master;Rússia;Moscou;eu;1987;Traditional Thrash Metal",
+"Master (Estados Unidos);Estados Unidos;Chicago, Illinois;na;1983;Traditional Thrash Metal",
+"Master (Rússia);Rússia;Moscou;eu;1987;Traditional Thrash Metal",
 "Hell:On;Ucrânia;Zaporizhzhia;eu;2005;Traditional Thrash Metal",
 "Reabilitator;Ucrânia;;eu;2010;Traditional Thrash Metal",
 "Heller;Sérvia;Belgrado;eu;1984;Traditional Thrash Metal",
@@ -983,7 +984,7 @@
     "Deafheaven;Estados Unidos;San Francisco;na;2010;Black Metal",
     "Judas Iscariot;Estados Unidos;DeKalb;na;1992;Black Metal",
     "Krallice;Estados Unidos;New York;na;2008;Black Metal",
-    "Leviathan;Estados Unidos;Stanton;na;1969;Black Metal",
+    "Leviathan;Estados Unidos;São Francisco, Califórnia;na;1998;Black Metal",
     "Liturgy;Estados Unidos;Brooklyn;na;2004;Black Metal",
     "Nachtmystium;Estados Unidos;Wheaton;na;2000;Black Metal",
     "Panopticon;Estados Unidos;Louisville;na;2007;Black Metal",
@@ -1666,7 +1667,7 @@
     /* Expansão Heavy Metal Tradicional (+1.553%): 233 bandas novas, organizadas por continente e país */
     "Helix;Canadá;Kitchener;na;1974;Heavy Metal Tradicional",
     "Killer Dwarfs;Canadá;Oshawa;na;1981;Heavy Metal Tradicional",
-    "Lee Aaron;Canadá;Belleville;na;1962;Heavy Metal Tradicional",
+    "Lee Aaron;Canadá;Belleville;na;1980;Heavy Metal Tradicional",
     "Moxy;Canadá;Toronto;na;1974;Heavy Metal Tradicional",
     "Riot City;Canadá;Calgary;na;2011;Heavy Metal Tradicional",
     "Spell;Canadá;Vancouver;na;2013;Heavy Metal Tradicional",
@@ -1833,7 +1834,7 @@
     "Nightwing;Reino Unido;United Kingdom;eu;1978;Heavy Metal Tradicional",
     "Primitai;Reino Unido;Sandhurst;eu;2003;Heavy Metal Tradicional",
     "Quartz;Reino Unido;Birmingham;eu;1974;Heavy Metal Tradicional",
-    "Rainbow;Reino Unido;California;eu;1974;Heavy Metal Tradicional",
+    "Rainbow;Reino Unido;Hertford, Inglaterra;eu;1974;Heavy Metal Tradicional",
     "Salem;Reino Unido;Kingston upon Hull;eu;1979;Heavy Metal Tradicional",
     "Shy;Reino Unido;Birmingham;eu;1983;Heavy Metal Tradicional",
     "Spider;Reino Unido;Liverpool;eu;1976;Heavy Metal Tradicional",
@@ -1868,7 +1869,7 @@
     "Steelwing;Suécia;Nyköping;eu;2009;Heavy Metal Tradicional",
     "Trial;Suécia;Trollhättan;eu;2007;Heavy Metal Tradicional",
     "Wolf;Suécia;Örebro;eu;1995;Heavy Metal Tradicional",
-    "Yngwie Malmsteen;Suécia;Estocolmo;eu;1963;Heavy Metal Tradicional",
+    "Yngwie Malmsteen;Suécia;Estocolmo;eu;1978;Heavy Metal Tradicional",
     "Gotthard;Suíça;Lugano;eu;1992;Heavy Metal Tradicional",
     "Krokus;Suíça;Canton of Solothurn;eu;1975;Heavy Metal Tradicional",
     "Paganini;Suíça;Zurique;eu;1983;Heavy Metal Tradicional",
@@ -2826,7 +2827,7 @@
     "Silver Mountain;Suécia;Malmö;eu;1978;Speed Metal",
     "Terror 2000;Suécia;Skåne County;eu;1999;Speed Metal",
     "Apocalypse;Suíça;Suíça;eu;1987;Speed Metal",
-    "Bombarder;Sérvia;Sarajevo;eu;1986;Speed Metal",
+    "Bombarder;Bósnia e Herzegovina;Sarajevo;eu;1986;Speed Metal",
     "Blowin Free;Áustria;Viena;eu;1981;Speed Metal",
     "Rampant Beast;Armênia;Yerevan;as;2019;Speed Metal",
     "403;Japão;Utsunomiya;as;1986;Speed Metal",
@@ -3481,7 +3482,8 @@
     "Besta;Portugal;Lisboa;eu;2012;Grindcore",
     "Holocausto Canibal;Portugal;Porto;eu;1997;Grindcore",
     "Simbiose;Portugal;Lisboa;eu;1991;Grindcore",
-    "Acrania;Reino Unido;Londres, Inglaterra;eu;2006;Deathgrind|Grindcore",
+    "Acrania (México);México;Cidade do México;ca;2005;Deathgrind|Grindcore",
+    "Acrania (Reino Unido);Reino Unido;Londres, Inglaterra;eu;2012;Deathcore|Metalcore",
     "Axegrinder;Reino Unido;Londres, Inglaterra;eu;1986;Grindcore",
     "Concrete Sox;Reino Unido;Nottingham, Inglaterra;eu;1984;Grindcore",
     "Defecation;Reino Unido;Birmingham, Inglaterra;eu;1987;Deathgrind|Grindcore",
@@ -3776,7 +3778,7 @@
     "Tartak;Ucrânia;Lutsk;eu;1996;Nu Metal",
     "TOL;Ucrânia;Kryvyi Rih;eu;2003;Nu Metal",
     "Kontrust;Áustria;Hainburg an der Donau;eu;2001;Nu Metal",
-    "BLyND;Chipre;Nicosia;as;2003;Nu Metal",
+    "BLyND;Chipre;Nicosia;eu;2003;Nu Metal",
     "Pia;Coreia do Sul;Busan;as;1998;Nu Metal",
     "Greyhoundz;Filipinas;Manila;as;1997;Nu Metal",
     "Slapshock;Filipinas;Manila;as;1997;Nu Metal",
@@ -4379,7 +4381,7 @@
     "Urschrei;Alemanha;Baviera;eu;2007;Pagan Metal",
     "Vike Tare;Alemanha;Wilhelmshaven;eu;2003;Pagan Metal",
     "Vinterforest;Alemanha;;eu;2008;Pagan Metal",
-    "Waldgeflüster;Alemanha;Baviera;eu;;Pagan Metal",
+    "Waldgeflüster;Alemanha;Baviera;eu;2005;Pagan Metal",
     "Wintarnaht;Alemanha;Stuttgart;eu;1997;Pagan Metal",
     "XIV Dark Centuries;Alemanha;Zella-Mehlis;eu;1994;Pagan Metal",
     "Apraxia;Bielorrússia;Vitebsk;eu;1995;Pagan Metal",
@@ -4539,7 +4541,8 @@
     "Gatekeeper;Canadá;;na;;Viking Metal",
     "Gris;Canadá;;na;;Viking Metal",
     "Infernal Majesty;Canadá;Vancouver;na;1986;Viking Metal",
-    "Nordheim;Canadá;;na;2009;Viking Metal",
+    "Nordheim (Canadá);Canadá;Lévis, Quebec;na;2006;Viking Metal",
+    "Nordheim (Brasil);Brasil;Rio de Janeiro, Rio de Janeiro;sa;1995;Power Metal",
     "Ordoxe;Canadá;;na;;Viking Metal",
     "Smoulder;Canadá;;na;;Viking Metal",
     "Sorcier des Glaces;Canadá;;na;;Viking Metal",
@@ -4602,7 +4605,7 @@
     "Vinterriket;Alemanha;;eu;;Viking Metal",
     "Dymna Lotva;Bielorrússia;;eu;;Viking Metal",
     "Pragnavit;Bielorrússia;;eu;;Viking Metal",
-    "Thundertale;Bielorrússia;;eu;;Viking Metal",
+    "Thundertale;Lituânia;Kaunas;eu;2004;Viking Metal",
     "Wartha;Bielorrússia;;eu;;Viking Metal",
     "Bendida;Bulgária;;eu;;Viking Metal",
     "Bolg;Bulgária;;eu;;Viking Metal",
@@ -4803,7 +4806,8 @@
     "Sepultura": ["#banda-sepultura", "Ouvir Beneath the Remains e Arise no portal"],
     "Slayer": ["https://metalsite.github.io/slayer/", "Abrir o fã site do Slayer"],
     "Kreator": ["https://metalsite.github.io/kreator/", "Abrir o fã site do Kreator"],
-    "Pantera": ["https://metalsite.github.io/pantera/", "Abrir o fã site do Pantera"]
+    "Pantera": ["https://metalsite.github.io/pantera/", "Abrir o fã site do Pantera"],
+    "Korzus": ["https://metalsite.github.io/korzus/", "Abrir o fã site do Korzus"]
   };
   var PORTAL_AUDIO = { "Metallica": 1, "Megadeth": 1, "Anthrax": 1, "Exodus": 1, "Sepultura": 1, "Slayer": 1, "Kreator": 1, "Pantera": 1 };
   /* Situação apenas onde confirmada; o restante fica "não informado" (§11) */
@@ -4929,7 +4933,7 @@
   var COUNTRY_LINKS = {
     "Estados Unidos": '<a href="https://metalsite.github.io/slayer/" target="_blank" rel="noopener">Fã site do Slayer</a> · <a href="#banda-metallica">Metallica no portal</a>',
     "Alemanha": '<a href="https://metalsite.github.io/kreator/" target="_blank" rel="noopener">Fã site do Kreator</a>',
-    "Brasil": '<a href="#banda-sepultura">Sepultura no portal — Beneath the Remains e Arise com player</a>'
+    "Brasil": '<a href="https://metalsite.github.io/korzus/" target="_blank" rel="noopener">Fã site do Korzus</a> · <a href="#banda-sepultura">Sepultura no portal — Beneath the Remains e Arise com player</a>'
   };
   /* Videoclipes oficiais do YouTube, somente de canais oficiais da
      banda ou da gravadora (terceiro item = canal que publicou o
@@ -4942,7 +4946,8 @@
   var VIDEO_SITES = {
     "Slayer": ["https://metalsite.github.io/slayer/", "Videoclipes oficiais no fã site do Slayer"],
     "Kreator": ["https://metalsite.github.io/kreator/", "Videoclipes oficiais no fã site do Kreator"],
-    "Pantera": ["https://metalsite.github.io/pantera/", "Videoclipes oficiais no fã site do Pantera"]
+    "Pantera": ["https://metalsite.github.io/pantera/", "Videoclipes oficiais no fã site do Pantera"],
+    "Korzus": ["https://metalsite.github.io/korzus/", "Videoclipes oficiais no fã site do Korzus"]
   };
   var CLIPS = {
     "Pantera": [
@@ -8677,7 +8682,7 @@
     "Besta": [["Sector Parasita", "https://www.youtube.com/watch?v=9PugQEczN40", "Lifeforce Records"], ["Neoselvagens", "https://www.youtube.com/watch?v=1KRYO1QXpTM", "Lifeforce Records"], ["Ofício da Mentira", "https://www.youtube.com/watch?v=3bucogjsFx4", "Lifeforce Records"]],
     "Holocausto Canibal": [["Instintos Necrofilos", "https://www.youtube.com/watch?v=C8xhh_ajPGk", "Holocausto Canibal"], ["Execrandos Manifestos [Patamares de Crueldade]", "https://www.youtube.com/watch?v=QKazhdlszpY", "Holocausto Canibal"], ["Revolviam As Cloacas Fétidas [Patamares de Crueldade]", "https://www.youtube.com/watch?v=Eh3t_VpXvRI", "Holocausto Canibal"]],
     "Simbiose": [["ABISMO", "https://www.youtube.com/watch?v=VgQ_uMtu4OA", "Simbiose Official"], ["Não!", "https://www.youtube.com/watch?v=q4BKk_1O1WA", "Simbiose Official"], ["Visitors", "https://www.youtube.com/watch?v=Fe_ETAnhNiA", "Simbiose"]],
-    "Acrania": [["EXTERMINATE THE LIBERATED", "https://www.youtube.com/watch?v=-UVx20GGumY", "SLAM WORLDWIDE"], ["Treason, Politics & Death", "https://www.youtube.com/watch?v=iAAztNl-YHA", "Acrania"], ["I Was Never Dead", "https://www.youtube.com/watch?v=EoHw7j6JaDQ", "BlankTV"], ["Festering With Dishonesty", "https://www.youtube.com/watch?v=31uUpj8euyw", "Unique Leader Records"], ["Totalitarian Dystopia", "https://www.youtube.com/watch?v=bYhCimr7PYU", "Unique Leader Records"]],
+    "Acrania (Reino Unido)": [["EXTERMINATE THE LIBERATED", "https://www.youtube.com/watch?v=-UVx20GGumY", "SLAM WORLDWIDE"], ["Treason, Politics & Death", "https://www.youtube.com/watch?v=iAAztNl-YHA", "Acrania"], ["I Was Never Dead", "https://www.youtube.com/watch?v=EoHw7j6JaDQ", "BlankTV"], ["Festering With Dishonesty", "https://www.youtube.com/watch?v=31uUpj8euyw", "Unique Leader Records"], ["Totalitarian Dystopia", "https://www.youtube.com/watch?v=bYhCimr7PYU", "Unique Leader Records"]],
     "Axegrinder": [["Rain", "https://www.youtube.com/watch?v=Cl_owpBiT4Y", "Rise Above Records"]],
     "Deviated Instinct": [["Judas Cancer", "https://www.youtube.com/watch?v=hilnNn4Bf9w", "Deviated Instinct"]],
     "Extreme Noise Terror": [["Raping the Earth", "https://www.youtube.com/watch?v=HHgmVaDX3WY", "Earache Records"], ["No One Is Innocent", "https://www.youtube.com/watch?v=XKLgO-Jhvf8", "Extreme Noise Terror"]],
@@ -9261,7 +9266,7 @@
     "Absence of Eternity": [["Holding Absence - Whisper of a Dream", "https://www.youtube.com/watch?v=o7QbtEsO3zE", "SUMERIAN and Holding Absence"]],
     "Gatekeeper": [["SUMMONING THE LICH - THE GATEKEEPER", "https://www.youtube.com/watch?v=wyNmgXoYqGY", "Prosthetic Records"], ["\"Blade of Cimmeria\"", "https://www.youtube.com/watch?v=4pnSf9fgjnw", "Gatekeeper Metal"]],
     "Infernal Majesty": [["RAGNAROK - Infernal Majesty", "https://www.youtube.com/watch?v=tdfhO6TBdfA", "Agonia Records"], ["NO GOD", "https://www.youtube.com/watch?v=JMNf1tksw44", "Infernal Majesty Official Channel"], ["No God - (Official Music Video) - Short Edit", "https://www.youtube.com/watch?v=dzif1oOCxI4", "Infernal Majesty Official Channel"], ["Revocation - Diabolical Majesty", "https://www.youtube.com/watch?v=moN0-W8k_mg", "Metal Blade Records"], ["Nation Of Assassins - From the highly acclaimed album ''No God''", "https://www.youtube.com/watch?v=ZKHPLnx5cP8", "Infernal Majesty Official Channel"]],
-    "Nordheim": [["Get drunk or die tryin' Official Video", "https://www.youtube.com/watch?v=oPCOdbugHLA", "Nordheim"], ["OATH OF THE NINE STROM – Epic Viking Folk Duet | Nordic War Drums & Duet", "https://www.youtube.com/watch?v=i5ZUxJieh2g", "NORDHEIM "], ["Beneath the Northern Flame – Epic Viking Duet (Nordic Folk & War Drums)", "https://www.youtube.com/watch?v=w61WDtZRIlM", "NORDHEIM "], ["I Wish you were Beer (Single)", "https://www.youtube.com/watch?v=_deM6zrz6Ak", "Nordheim"], ["Blood on the Snow – Epic Viking War Song & Betrayal Saga", "https://www.youtube.com/watch?v=BIA-BFXbeqc", "NORDHEIM "]],
+    "Nordheim (Canadá)": [["Get drunk or die tryin' Official Video", "https://www.youtube.com/watch?v=oPCOdbugHLA", "Nordheim"], ["I Wish you were Beer (Single)", "https://www.youtube.com/watch?v=_deM6zrz6Ak", "Nordheim"]],
     "Ordoxe": [["Orion Nebula", "https://www.youtube.com/watch?v=09HyO4eQvzM", "ORDOXE OFFICIAL"], ["God Doesn't Care", "https://www.youtube.com/watch?v=ybbvWwGwgRE", "ORDOXE OFFICIAL"], ["À Travers Ses Yeux", "https://www.youtube.com/watch?v=ysSVGEW-BBM", "ORDOXE OFFICIAL"], ["Comes Forth The Night", "https://www.youtube.com/watch?v=aXffjwl1Kpk", "ORDOXE OFFICIAL"], ["Lost", "https://www.youtube.com/watch?v=9gbtYN5BSsM", "ORDOXE OFFICIAL"]],
     "Smoulder": [["EKTOMORF - To Smoulder (2012) // Official Music Video // AFM Records", "https://www.youtube.com/watch?v=5gERYSeo3_g", "AFM Records"], ["\"Water Wars\"", "https://www.youtube.com/watch?v=ZMJmxvxqfWs", "Cruz Del Sur Music"], ["Spellforger", "https://www.youtube.com/watch?v=U3H6_7lfrRM", "Cruz Del Sur Music"]],
     "Sorcier des Glaces": [["Onward Into The Crystal Snows", "https://www.youtube.com/watch?v=nYnMohBIuLs", "Sorcier Des Glaces Official"], ["La Noirceur Éternelle", "https://www.youtube.com/watch?v=PjdlBMJcBMg", "Sorcier Des Glaces Official"], ["Au Travers des Neiges Éternelles", "https://www.youtube.com/watch?v=qEyGFMQ747c", "Sorcier Des Glaces Official"], ["...Et les Anges périrent sous la Neige", "https://www.youtube.com/watch?v=BjSzf5nR3K8", "Sorcier Des Glaces Official"], ["Dans l'Immensité Blanche De La Plaine (2016)", "https://www.youtube.com/watch?v=izOIlNY9eLc", "Sorcier Des Glaces Official"]],
@@ -9416,6 +9421,7 @@
      da banda ou da gravadora: a ficha explica isso e nenhum link não
      oficial é incluído. */
   var CLIPS_NONE = {
+    "Nordheim (Canadá)": 1,
     "Exciter": 1, "Razor": 1, "Obliveon": 1, "Slaughter": 1,
     "Piledriver": 1, "Beyond Possession": 1, "Violator": 1,
     "Ratos de Porão": 1, "Wrust": 1, "Mortal Sin": 1, "Cromok": 1,
