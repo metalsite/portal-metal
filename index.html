@@ -4,7 +4,23 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
-    <link rel="icon" href="data:," />
+    <meta name="theme-color" content="#0a0a0b" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Portal Metal" />
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <script>
+      /* Modo leve salvo neste navegador entra antes do CSS para a
+         página já abrir leve, sem piscar o visual completo. */
+      try {
+        if (window.localStorage.getItem("portal-metal:modo-leve:v1") === "1") {
+          document.documentElement.classList.add("modo-leve");
+        }
+      } catch (err) { /* sem armazenamento, abre no modo completo */ }
+    </script>
     <title>Portal Metal — 4.647 bandas de metal de 100 países, discografias e full albums</title>
     <meta name="description" content="Enciclopédia brasileira de metal em português: 4.647 bandas de 100 países e 19 gêneros, 24.044 álbuns de estúdio nas fichas, 15.999 full albums e videoclipes oficiais incorporados, busca avançada, descoberta por continente e país e quatro fã-sites completos: Slayer, Kreator, Korzus e Pantera." />
     <link rel="canonical" href="https://metalsite.github.io/portal-metal/" />
@@ -44,8 +60,14 @@
           <a class="ext" href="https://metalsite.github.io/korzus/" target="_blank" rel="noopener">Korzus</a>
           <a class="ext" href="https://metalsite.github.io/pantera/" target="_blank" rel="noopener">Pantera</a>
         </nav>
+        <div class="topbar-tools">
+          <button class="tool-btn install-btn" id="install-app" type="button" hidden>Instalar app</button>
+          <button class="tool-btn lite-btn" id="lite-toggle" type="button" aria-pressed="false" title="Modo leve: sem foto/biografia automáticas, capas, animações e imagens decorativas — catálogo, busca e players iguais. A escolha fica salva neste navegador."><span class="lite-track" aria-hidden="true"><span class="lite-knob"></span></span>Modo leve <span class="lite-state">desligado</span></button>
+        </div>
       </div>
     </header>
+
+    <div class="pwa-banner" id="pwa-banner" role="status" aria-live="polite" hidden></div>
 
     <div class="player" id="player" aria-label="Player de áudio">
       <div class="player-in">
@@ -870,6 +892,7 @@
     <script src="assets/js/player.js"></script>
     <script src="assets/js/continentes.js"></script>
     <script src="assets/js/main.js"></script>
+    <script src="assets/js/pwa.js"></script>
     <script src="assets/js/evolucao.js"></script>
   </body>
 </html>
