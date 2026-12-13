@@ -749,3 +749,134 @@ footer{
 .foot-links a:hover{ border-color:var(--red); color:var(--red-ink); }
 footer p{ color:var(--faint); font-size:.86rem; max-width:75ch; }
 footer p + p{ margin-top:8px; }
+
+/* ---------- Evolução: descoberta, busca, enciclopédia, ficha ---------- */
+:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  *{ animation:none !important; transition:none !important; }
+}
+.disc-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.disc-card{ background:var(--bg-2); border:1px solid var(--line); border-radius:var(--radius); padding:20px; display:flex; flex-direction:column; gap:10px; }
+.disc-card h3{ font-family:"Barlow Condensed",sans-serif; text-transform:uppercase; letter-spacing:.1em; font-size:1.25rem; }
+.disc-sub{ margin-top:10px; }
+.disc-date{ color:var(--muted); text-transform:capitalize; }
+.disc-btns{ display:flex; gap:10px; flex-wrap:wrap; margin-top:auto; }
+.disc-label{ display:flex; flex-direction:column; gap:6px; font-size:.9rem; color:var(--muted); }
+.disc-row{ display:flex; gap:8px; }
+.disc-row select{ flex:1; min-width:0; }
+select, .adv-form input{ background:var(--bg-3); color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:10px; font:inherit; min-height:44px; }
+.disc-decades-title, .enc-title{ font-family:"Barlow Condensed",sans-serif; text-transform:uppercase; letter-spacing:.1em; font-size:1.4rem; margin:28px 0 14px; }
+.decade-row{ display:flex; gap:10px; flex-wrap:wrap; }
+.decade-chip{ background:var(--bg-2); border:1px solid var(--line); border-radius:10px; color:var(--ink); padding:10px 16px; cursor:pointer; display:flex; flex-direction:column; align-items:flex-start; min-height:44px; }
+.decade-chip:hover{ border-color:var(--red); }
+.decade-chip small{ color:var(--muted); }
+.fav-ul, .hist-ul{ list-style:none; margin:0; padding:0; display:grid; gap:6px; }
+.fav-ul li{ display:flex; gap:8px; align-items:center; }
+.fav-open{ flex:1; text-align:left; background:var(--bg-3); border:1px solid var(--line); border-radius:8px; color:var(--ink); padding:9px 12px; cursor:pointer; min-height:44px; }
+.fav-del{ background:none; border:1px solid var(--line); border-radius:8px; color:var(--muted); width:44px; min-height:44px; cursor:pointer; }
+.hist-ul li{ color:var(--muted); font-size:.92rem; }
+.adv-form{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; background:var(--bg-2); border:1px solid var(--line); border-radius:var(--radius); padding:18px; }
+.adv-form label{ display:flex; flex-direction:column; gap:6px; font-size:.88rem; color:var(--muted); }
+.adv-wide{ grid-column:span 2; }
+.adv-actions{ display:flex; gap:10px; align-items:end; flex-wrap:wrap; }
+.adv-results{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:16px; }
+.adv-card{ background:var(--bg-2); border:1px solid var(--line); border-radius:var(--radius); padding:16px; display:flex; flex-direction:column; gap:10px; }
+.adv-open{ background:none; border:0; color:var(--ink); text-align:left; cursor:pointer; display:flex; flex-direction:column; gap:6px; padding:0; font:inherit; }
+.adv-name{ font-family:"Barlow Condensed",sans-serif; font-size:1.35rem; font-weight:700; letter-spacing:.03em; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.adv-meta{ color:var(--muted); font-size:.9rem; }
+.adv-tags{ display:flex; gap:6px; flex-wrap:wrap; }
+.adv-fav{ align-self:flex-start; background:none; border:1px solid var(--line); border-radius:8px; color:var(--gold); padding:8px 12px; cursor:pointer; min-height:44px; }
+.adv-pager{ display:flex; gap:14px; align-items:center; justify-content:center; margin-top:18px; color:var(--muted); }
+.genre-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+.genre-card, .fest-card, .rank-card{ background:var(--bg-2); border:1px solid var(--line); border-radius:var(--radius); padding:18px; display:flex; flex-direction:column; gap:8px; }
+.genre-card h4, .fest-card h4, .rank-card h4{ font-family:"Barlow Condensed",sans-serif; text-transform:uppercase; letter-spacing:.08em; font-size:1.2rem; }
+.genre-card p, .fest-card p{ color:var(--muted); font-size:.95rem; }
+.genre-link{ color:var(--red-ink); margin-top:auto; }
+.label-grid{ display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+.label-chip{ background:var(--bg-2); border:1px solid var(--line); border-radius:10px; color:var(--ink); padding:10px 14px; cursor:pointer; display:flex; flex-direction:column; align-items:flex-start; min-height:44px; }
+.label-chip:hover{ border-color:var(--red); }
+.label-chip small{ color:var(--muted); }
+.fest-grid, .rank-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+.rank-card ol{ margin:0; padding-left:20px; display:grid; gap:6px; color:var(--muted); }
+.rank-card small{ color:var(--faint); }
+.rank-band{ background:none; border:0; color:var(--ink); cursor:pointer; font:inherit; padding:2px 0; text-align:left; }
+.rank-band:hover{ color:var(--red-ink); }
+.quality-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+.quality-card{ background:var(--bg-2); border:1px solid var(--line); border-radius:var(--radius); padding:18px; display:flex; flex-direction:column; gap:4px; }
+.quality-card b{ font-family:"Barlow Condensed",sans-serif; font-size:2rem; color:var(--red-ink); }
+.quality-card small{ color:var(--muted); }
+.quality-note{ grid-column:1/-1; }
+.rows-more{ margin:12px auto; display:block; }
+.bm-crumbs{ color:var(--muted); font-size:.9rem; margin-bottom:10px; display:flex; gap:6px; flex-wrap:wrap; }
+.bm-crumbs a{ color:var(--red-ink); }
+.bm-actions{ display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin:14px 0; }
+.bm-permalink{ color:var(--muted); font-size:.88rem; }
+.bm-permalink code{ color:var(--gold); }
+.bm-copy-status{ color:var(--gold); font-size:.88rem; overflow-wrap:anywhere; }
+.fav-warn{ color:var(--gold); }
+.wiki-box{ display:flex; gap:16px; align-items:flex-start; }
+.wiki-box img{ width:180px; max-width:40%; border-radius:10px; border:1px solid var(--line); }
+.wiki-box p{ color:#e8e4dc; }
+.related-row{ display:flex; gap:10px; flex-wrap:wrap; }
+.related-chip{ background:var(--bg-3); border:1px solid var(--line); border-radius:10px; color:var(--ink); padding:10px 14px; cursor:pointer; display:flex; flex-direction:column; align-items:flex-start; gap:2px; min-height:44px; font:inherit; }
+.related-chip:hover{ border-color:var(--red); }
+.related-chip small{ color:var(--muted); }
+.band-sheet .disco-list.album-grid{ grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:14px; }
+.band-sheet .disco-list.album-grid li{ flex-direction:column; align-items:stretch; padding:12px; }
+.album-cover{ background:var(--bg-3); border:1px solid var(--line); border-radius:10px; padding:0; cursor:pointer; overflow:hidden; aspect-ratio:1; width:100%; }
+.album-cover img{ width:100%; height:100%; object-fit:cover; }
+.cover-ph{ display:flex; flex-direction:column; gap:6px; align-items:center; justify-content:center; height:100%; padding:14px; text-align:center; color:var(--muted); background:radial-gradient(circle at 50% 35%, #26262b, #121214 75%); }
+.cover-ph b{ color:var(--ink); font-family:"Barlow Condensed",sans-serif; font-size:1.15rem; }
+.album-fav{ align-self:flex-end; background:none; border:1px solid var(--line); border-radius:8px; color:var(--gold); width:44px; min-height:44px; cursor:pointer; font-size:1.1rem; }
+.album-detail{ flex-basis:100%; display:flex; gap:16px; background:var(--bg-2); border:1px solid var(--red-dark); border-radius:12px; padding:16px; }
+.album-detail img{ width:200px; max-width:45%; border-radius:10px; align-self:flex-start; }
+.album-highlight{ border-color:var(--gold) !important; }
+.p-mode{ background:none; border:1px solid var(--line); border-radius:8px; color:var(--muted); width:44px; min-height:44px; cursor:pointer; font-size:1rem; }
+.p-mode.on{ color:#fff; background:var(--red); border-color:var(--red); }
+.p-queue{ max-width:1180px; margin:0 auto; padding:0 20px 14px; display:grid; gap:4px; max-height:40vh; overflow:auto; }
+.p-queue[hidden]{ display:none; }
+.p-queue-title{ font-family:"Barlow Condensed",sans-serif; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); }
+.p-queue-item{ text-align:left; background:var(--bg-3); border:1px solid var(--line); border-radius:8px; color:var(--ink); padding:9px 12px; cursor:pointer; min-height:44px; }
+.p-queue-item.on{ border-color:var(--red); color:var(--red-ink); }
+@media (max-width:960px){
+  .disc-grid, .adv-results, .genre-grid, .fest-grid, .rank-grid{ grid-template-columns:1fr 1fr; }
+  .adv-form{ grid-template-columns:1fr 1fr; }
+  .quality-grid{ grid-template-columns:1fr 1fr; }
+}
+@media (max-width:640px){
+  .disc-grid, .adv-results, .genre-grid, .fest-grid, .rank-grid, .quality-grid{ grid-template-columns:1fr; }
+  .adv-form{ grid-template-columns:1fr; }
+  .adv-wide{ grid-column:auto; }
+  .wiki-box, .album-detail{ flex-direction:column; }
+  .wiki-box img, .album-detail img{ max-width:100%; width:100%; }
+  .band-sheet .disco-list.album-grid{ grid-template-columns:1fr 1fr; }
+  .p-queue{ padding:0 12px 12px; }
+}
+@media (max-width:380px){
+  .band-sheet .disco-list.album-grid{ grid-template-columns:1fr; }
+}
+@media (max-width:640px){
+  .topbar-in{ padding:6px 8px 8px; gap:4px 4px; }
+  .brand{ font-size:.85rem; }
+  .nav a{ padding:7px 2px; font-size:.68rem; letter-spacing:0; }
+}
+@media (max-width:640px){
+  .nav a.ext{ min-width:0; padding:7px 2px; font-size:.78rem; letter-spacing:.04em; }
+}
+@media (max-width:640px){
+  .topbar-in{ gap:4px 2px; }
+  .brand{ font-size:.78rem; }
+  .nav a{ font-size:.6rem; padding:7px 1px; }
+  .nav a.ext{ font-size:.74rem; }
+}
+@media (max-width:640px){
+  header.topbar .topbar-in{ max-width:100vw; }
+  header.topbar .nav a.ext{ flex:1 1 0 !important; min-width:0 !important; overflow:hidden; }
+}
+@media (max-width:640px){
+  header.topbar .topbar-in{ padding-left:6px; padding-right:6px; column-gap:3px; }
+}
+select, input{ max-width:100%; }
+.adv-form > *, .disc-grid > *, .adv-results > *, .genre-grid > *, .fest-grid > *, .rank-grid > *, .quality-grid > *{ min-width:0; }
+.adv-form select, .adv-form input, .disc-row select{ width:100%; min-width:0; }
