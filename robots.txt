@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://metalsite.github.io/portal-metal/sitemap.xml

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8" />
+<title>Portal Metal</title>
+<script>
+  /* Link limpo do GitHub Pages: /portal-metal/banda/<slug> (e genero/,
+     pais/, album/) redireciona para a rota interna #/banda/<slug>. */
+  (function () {
+    var m = location.pathname.match(/\/(banda|genero|pais)\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?\/?$/);
+    if (m) {
+      location.replace("/portal-metal/#/" + m[1] + "/" + m[2] + (m[3] ? "/" + m[3] : ""));
+    } else {
+      location.replace("/portal-metal/");
+    }
+  })();
+</script></head>
+<body><p>Redirecionando para o <a href="/portal-metal/">Portal Metal</a>…</p></body></html>
