@@ -192,8 +192,10 @@
   }
 
   /* Lista de bandas do país montada sob demanda e paginada (60 por
-     vez): a página não cria milhares de nós ao abrir. */
-  var ROW_PAGE = 60;
+     vez, 30 no modo leve): a página não cria milhares de nós. */
+  function rowPage() {
+    return document.documentElement.classList.contains("modo-leve") ? 30 : 60;
+  }
   function bandRowHtml(b) {
     return '<button class="band-row" type="button" data-band="' + esc(b.name) + '" data-country="' + esc(b.country) + '">' +
       flagSpan(CODES[b.country], true) +
@@ -218,7 +220,7 @@
     box.setAttribute("data-loaded", lastQuery);
     var shown = 0;
     function more() {
-      var slice = bs.slice(shown, shown + ROW_PAGE);
+      var slice = bs.slice(shown, shown + rowPage());
       shown += slice.length;
       var oldBtn = box.querySelector(".rows-more");
       if (oldBtn) oldBtn.remove();
@@ -247,7 +249,7 @@
       cards[j].setAttribute("aria-expanded", on ? "true" : "false");
     }
     var target = sessionsEl.querySelector('.country-group[data-country="' + country + '"][data-cont="' + cont + '"]');
-    if (target) { fillCountryRows(target); target.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    if (target) { fillCountryRows(target); target.scrollIntoView({ behavior: document.documentElement.classList.contains("modo-leve") ? "auto" : "smooth", block: "start" }); }
   }
 
   function bindSessions() {
@@ -349,7 +351,7 @@
     if (item) item.classList.add("has-video");
     var state = { btn: btn, panel: panel, player: null, item: item };
     openClip = state;
-    panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    panel.scrollIntoView({ behavior: document.documentElement.classList.contains("modo-leve") ? "auto" : "smooth", block: "nearest" });
     if (!videoId) { showClipUnavailable(panel); return; }
     var timedOut = false;
     var timer = setTimeout(function () {

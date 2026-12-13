@@ -27,6 +27,13 @@
   function disco() { return window.PortalMetalDiscografia || {}; }
   function discoOf(b) { return disco()[b.name + "|" + b.country] || disco()[b.name] || []; }
   function hasFull(b) { return discoOf(b).some(function (a) { return !!a[3]; }); }
+  /* Modo leve (pwa.js): sem enriquecimento externo na ficha. */
+  function liteOn() { return document.documentElement.classList.contains("modo-leve"); }
+  function scrollBehavior() {
+    if (liteOn()) return "auto";
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return "auto";
+    return "smooth";
+  }
 
   /* ---------- Gêneros canônicos (19) ---------- */
   var GENRES = [
@@ -317,8 +324,7 @@
       var t = items[i].querySelector(".disco-title");
       if (t && norm(t.textContent) === norm(title)) {
         items[i].classList.add("album-highlight");
-        items[i].scrollIntoView({ behavior: "smooth", block: "center" });
-        openAlbumDetail(items[i]);
+        openAlbumDetail(items[i]); /* abre o detalhe e rola até ele */
         return;
       }
     }
@@ -347,7 +353,7 @@
 
   /* Capas sob demanda: MusicBrainz + Cover Art Archive, fila
      sequencial respeitando o limite da API, só para cartões visíveis. */
-  var coverQueue = [], coverBusy = false;
+  var coverQueue = [], coverBusy = false, currentCoverObserver = null;
   function queueCover(job) { coverQueue.push(job); pumpCovers(); }
   function pumpCovers() {
     if (coverBusy || !coverQueue.length) return;
@@ -358,6 +364,7 @@
     });
   }
   function fetchCover(band, album) {
+    if (liteOn()) return Promise.resolve(null); /* modo leve não busca capa */
     var key = norm(band) + "|" + norm(album);
     if (coverCache.has(key)) return Promise.resolve(coverCache.get(key));
     var q = 'artist:"' + band.replace(/"/g, "") + '" AND releasegroup:"' + album.replace(/"/g, "") + '"';
@@ -378,29 +385,63 @@
         return result;
       }).catch(function () { coverCache.set(key, null); return null; });
   }
+  function coverPlaceholder(li, b) {
+    var title = li.getAttribute("data-album-title") || "";
+    var yearEl = li.querySelector(".disco-year");
+    return '<span class="cover-ph"><b>' + esc(title) + "</b><small>" + esc(yearEl ? yearEl.textContent : "") +
+      '</small><small class="cover-state">' +
+      (liteOn() ? "modo leve: capa desligada" : "capa sob demanda…") + "</small></span>";
+  }
+  function observeCovers(b) {
+    if (currentCoverObserver) { currentCoverObserver.disconnect(); currentCoverObserver = null; }
+    if (liteOn()) return; /* modo leve: nenhuma capa é buscada */
+    var list = document.querySelector("#bm-video .disco-list");
+    if (!list) return;
+    var pending = Array.from(list.querySelectorAll("li")).filter(function (li) {
+      var box = li.querySelector(".album-cover");
+      return box && !box.getAttribute("data-cover-done") && !box.querySelector("img");
+    });
+    if (!("IntersectionObserver" in window)) {
+      pending.forEach(function (li) { loadCoverInto(li, b); });
+      return;
+    }
+    currentCoverObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        currentCoverObserver.unobserve(en.target);
+        loadCoverInto(en.target, b);
+      });
+    }, { rootMargin: "200px" });
+    pending.forEach(function (li) { currentCoverObserver.observe(li); });
+  }
+  /* Alternar o modo leve com a ficha aberta: volta aos placeholders
+     (sem apagar dados) e, ao desligar, as capas voltam sob demanda,
+     reaproveitando o cache já guardado neste navegador. */
+  function resetCovers(b) {
+    document.querySelectorAll(".album-detail").forEach(function (d) { d.remove(); });
+    document.querySelectorAll("#bm-video .disco-list li").forEach(function (li) {
+      var box = li.querySelector(".album-cover");
+      if (!box) return;
+      box.setAttribute("aria-expanded", "false");
+      box.removeAttribute("data-cover-done");
+      box.innerHTML = coverPlaceholder(li, b);
+    });
+  }
   function enhanceAlbums(b) {
     var list = document.querySelector("#bm-video .disco-list");
     if (!list) return;
     list.classList.add("album-grid");
-    var observer = ("IntersectionObserver" in window) ? new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        observer.unobserve(en.target);
-        loadCoverInto(en.target, b);
-      });
-    }, { rootMargin: "200px" }) : null;
     list.querySelectorAll("li").forEach(function (li) {
       if (li.querySelector(".album-cover")) return;
       var titleEl = li.querySelector(".disco-title");
-      var yearEl = li.querySelector(".disco-year");
       if (!titleEl) return;
       var title = titleEl.textContent;
       li.setAttribute("data-album-title", title);
       var cover = document.createElement("button");
       cover.type = "button"; cover.className = "album-cover";
-      cover.setAttribute("aria-label", "Detalhes do álbum " + title + ", de " + b.name);
-      cover.innerHTML = '<span class="cover-ph"><b>' + esc(title) + "</b><small>" + esc(yearEl ? yearEl.textContent : "") +
-        '</small><small class="cover-state">capa sob demanda…</small></span>';
+      cover.setAttribute("aria-label", "Abrir os detalhes do álbum " + title + ", de " + b.name + ", e ir para as faixas e o full album");
+      cover.setAttribute("aria-expanded", "false");
+      cover.innerHTML = coverPlaceholder(li, b);
       li.insertBefore(cover, li.firstChild);
       cover.addEventListener("click", function () { openAlbumDetail(li); });
       var fav = document.createElement("button");
@@ -409,18 +450,19 @@
       fav.setAttribute("aria-label", "Favoritar o álbum " + title);
       fav.setAttribute("aria-pressed", "false"); fav.textContent = "☆";
       li.appendChild(fav);
-      if (observer) observer.observe(li); else loadCoverInto(li, b);
     });
+    observeCovers(b);
     syncFavButtons();
   }
   function loadCoverInto(li, b) {
     var title = li.getAttribute("data-album-title");
     var box = li.querySelector(".album-cover");
-    if (!box || box.getAttribute("data-cover-done")) return;
+    if (!box || box.getAttribute("data-cover-done") || liteOn()) return;
     box.setAttribute("data-cover-done", "1");
     queueCover(function () {
+      if (liteOn()) return Promise.resolve(); /* ligado com a fila andando: não busca */
       return fetchCover(b.name, title).then(function (cover) {
-        if (!document.body.contains(li)) return;
+        if (!document.body.contains(li) || liteOn()) return;
         if (cover) {
           li.setAttribute("data-cover-large", cover.large);
           var img = document.createElement("img");
@@ -438,28 +480,51 @@
     if (state) state.textContent = "capa não localizada nas fontes";
     else if (!box.querySelector("img")) box.innerHTML = '<span class="cover-ph"><small class="cover-state">capa não localizada nas fontes</small></span>';
   }
+  /* Clicar na capa (carregada ou placeholder) abre o detalhe do
+     álbum e desce até ele — onde ficam o botão/player de full album
+     e a tracklist quando cadastrada — com foco no título. Não
+     inicia reprodução: tocar continua sendo o clique no play. */
+  function scrollToAlbumDetail(li, detail) {
+    var heading = detail.querySelector("h4");
+    if (heading) {
+      heading.setAttribute("tabindex", "-1");
+      try { heading.focus({ preventScroll: true }); } catch (err) { heading.focus(); }
+    }
+    var behavior = scrollBehavior();
+    requestAnimationFrame(function () {
+      li.scrollIntoView({ behavior: behavior, block: "start" });
+    });
+  }
   function openAlbumDetail(li) {
     var existing = li.querySelector(".album-detail");
-    if (existing) { existing.remove(); return; }
+    if (existing) { scrollToAlbumDetail(li, existing); return; }
     document.querySelectorAll(".album-detail").forEach(function (d) { d.remove(); });
+    document.querySelectorAll(".album-cover[aria-expanded='true']").forEach(function (c) {
+      c.setAttribute("aria-expanded", "false");
+    });
     var b = currentBand; if (!b) return;
     var title = li.getAttribute("data-album-title") || "";
     var year = (li.querySelector(".disco-year") || {}).textContent || "";
     var label = (li.querySelector(".disco-label") || {}).textContent || "";
-    var large = li.getAttribute("data-cover-large");
+    var large = liteOn() ? null : li.getAttribute("data-cover-large");
     var detail = document.createElement("div");
     detail.className = "album-detail";
     detail.innerHTML =
       (large ? '<img loading="lazy" decoding="async" alt="Capa ampliada do álbum ' + esc(title) + ", de " + esc(b.name) + '" src="' + esc(large) + '" />' : "") +
       "<div><h4>" + esc(b.name) + " — " + esc(title) + "</h4>" +
       "<p>Álbum de estúdio" + (year ? " · " + esc(year) : "") + (label ? " · " + esc(label) : " · gravadora não informada na base") + "</p>" +
-      '<p class="bnote">Use o botão “▶ full album” neste cartão para assistir ao disco completo incorporado. Tracklist detalhada ainda não cadastrada para este álbum na base — nada foi inventado.</p>' +
-      '<button type="button" class="btn btn-ghost" data-fav-album-toggle="' + esc(slugOf.get(b) + "|" + title) + '" aria-pressed="false">☆</button> Favoritar álbum</div>';
+      '<p class="bnote">Use o botão “▶ full album” neste cartão para assistir ao disco completo incorporado. Tracklist detalhada ainda não cadastrada para este álbum na base — nada foi inventado.' +
+      (liteOn() ? " Capa desligada no modo leve." : "") + "</p>" +
+      '<button type="button" class="btn btn-ghost" data-fav-album-toggle="' + esc(slugOf.get(b) + "|" + title) + '" aria-pressed="false" aria-label="Favoritar o álbum ' + esc(title) + '">☆</button> Favoritar álbum</div>';
     li.appendChild(detail);
+    var coverBtn = li.querySelector(".album-cover");
+    if (coverBtn) coverBtn.setAttribute("aria-expanded", "true");
     syncFavButtons();
-    if (!large) queueCover(function () {
+    scrollToAlbumDetail(li, detail);
+    if (!large && !liteOn()) queueCover(function () {
+      if (liteOn()) return Promise.resolve();
       return fetchCover(b.name, title).then(function (cover) {
-        if (cover && document.body.contains(detail)) {
+        if (cover && document.body.contains(detail) && !liteOn()) {
           li.setAttribute("data-cover-large", cover.large);
           var img = document.createElement("img");
           img.loading = "lazy"; img.alt = "Capa ampliada do álbum " + title + ", de " + b.name;
@@ -487,9 +552,15 @@
     if (/desambiguacao|disambiguation|pode referir-se|may refer to/.test(text)) return false;
     return /(banda|band|grupo musical|metal|rock|musical group)/.test(text);
   }
+  function renderLiteWiki() {
+    var box = document.getElementById("bm-wiki");
+    if (!box) return;
+    box.innerHTML = '<p class="clip-title">História</p><p class="bnote">Modo leve ligado: foto e resumo biográfico da Wikipedia e capas dos álbuns estão desligados para economizar dados. Os dados locais da ficha, a discografia, os full albums e os clipes continuam aqui — desligue o modo leve no cabeçalho para ver o enriquecimento.</p>';
+  }
   function loadWiki(b) {
     var box = document.getElementById("bm-wiki");
     if (!box) return;
+    if (liteOn()) { renderLiteWiki(); return; }
     var key = slugOf.get(b);
     if (wikiCache.has(key)) { renderWiki(b, wikiCache.get(key)); return; }
     box.innerHTML = '<p class="clip-title">História</p><p class="bnote">Buscando resumo biográfico na Wikipedia…</p>';
@@ -509,6 +580,7 @@
   function renderWiki(b, info) {
     var box = document.getElementById("bm-wiki");
     if (!box || currentBand !== b) return;
+    if (liteOn()) { renderLiteWiki(); return; }
     if (!info) {
       box.innerHTML = '<p class="clip-title">História</p><p class="bnote">Resumo biográfico e foto ainda não localizados com segurança na Wikipedia para esta banda — nenhum texto ou imagem genérica foi colocado no lugar. Formação, integrantes e trajetória entram na ficha conforme a curadoria confirma as fontes.</p>';
       return;
@@ -517,6 +589,26 @@
       (info.thumb ? '<img loading="lazy" decoding="async" alt="Foto de ' + esc(b.name) + ' (Wikipedia)" src="' + esc(info.thumb) + '" />' : "") +
       "<div><p>" + esc(info.extract) + '</p><p class="bnote">Fonte: <a href="' + esc(info.url) + '" target="_blank" rel="noopener">Wikipedia (' + info.lang.toUpperCase() + ")</a></p></div></div>";
   }
+
+  /* Alternância do modo leve (pwa.js) com a ficha aberta: ligar
+     corta o enriquecimento na hora; desligar restaura foto/biografia
+     e capas sob demanda, sem recarregar a base. */
+  window.addEventListener("portal-metal:modo-leve", function () {
+    var modal = document.getElementById("band-modal");
+    if (currentBand && modal && !modal.hidden) {
+      if (liteOn()) {
+        if (currentCoverObserver) { currentCoverObserver.disconnect(); currentCoverObserver = null; }
+        coverQueue = [];
+        resetCovers(currentBand);
+        renderLiteWiki();
+      } else {
+        resetCovers(currentBand);
+        observeCovers(currentBand);
+        loadWiki(currentBand);
+      }
+    }
+    if (advResults.length) renderAdvPage();
+  });
 
   /* ---------- Roteamento ---------- */
   function closeBandRoute() {
@@ -548,7 +640,7 @@
       var g = genreBySlug(m[1]);
       setMeta(g.label + " | Portal Metal", g.hist, null);
       setAdvGenre(g.slug);
-      document.getElementById("busca-avancada").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("busca-avancada").scrollIntoView({ behavior: scrollBehavior() });
       runAdvanced();
       return;
     }
@@ -562,7 +654,7 @@
       var qEl = document.getElementById("paises-q");
       if (qEl) qEl.value = "";
       window.PortalMetalContinentes.render("");
-      document.getElementById("continentes").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("continentes").scrollIntoView({ behavior: scrollBehavior() });
       setTimeout(function () { window.PortalMetalContinentes.abrirPais(c, first.cont); }, 350);
       return;
     }
@@ -594,7 +686,8 @@
   });
 
   /* ---------- Busca avançada ---------- */
-  var advPage = 0, advResults = [], PAGE = 24;
+  var advPage = 0, advResults = [];
+  function pageSize() { return liteOn() ? 12 : 24; } /* modo leve pagina menor */
   function fillSelect(id, options) {
     var el = document.getElementById(id);
     if (!el) return el;
@@ -692,11 +785,11 @@
     var count = document.getElementById("adv-count");
     var pager = document.getElementById("adv-pager");
     var total = advResults.length;
-    var pages = Math.max(1, Math.ceil(total / PAGE));
+    var pages = Math.max(1, Math.ceil(total / pageSize()));
     advPage = Math.min(advPage, pages - 1);
     count.innerHTML = "<b>" + total.toLocaleString("pt-BR") + "</b> banda(s) encontrada(s)" +
       (total ? " — página " + (advPage + 1) + " de " + pages : ". Ajuste os filtros ou limpe a busca.");
-    box.innerHTML = advResults.slice(advPage * PAGE, advPage * PAGE + PAGE).map(function (b) {
+    box.innerHTML = advResults.slice(advPage * pageSize(), advPage * pageSize() + pageSize()).map(function (b) {
       var albums = discoOf(b);
       var full = albums.filter(function (a) { return a[3]; }).length;
       return '<article class="adv-card"><button type="button" class="adv-open" data-slug="' + esc(slugOf.get(b)) + '">' +
@@ -802,7 +895,7 @@
     box.querySelectorAll("[data-decade]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         document.getElementById("adv-decade").value = btn.getAttribute("data-decade");
-        document.getElementById("busca-avancada").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("busca-avancada").scrollIntoView({ behavior: scrollBehavior() });
         runAdvanced();
       });
     });
@@ -848,7 +941,7 @@
         labelBox.querySelectorAll("[data-label]").forEach(function (btn) {
           btn.addEventListener("click", function () {
             document.getElementById("adv-label").value = btn.getAttribute("data-label");
-            document.getElementById("busca-avancada").scrollIntoView({ behavior: "smooth" });
+            document.getElementById("busca-avancada").scrollIntoView({ behavior: scrollBehavior() });
             runAdvanced();
           });
         });

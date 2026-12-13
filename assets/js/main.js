@@ -37,7 +37,7 @@
     qEl.value = "";
     markGenre("");
     window.PortalMetalContinentes.render("");
-    document.getElementById("continentes").scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("continentes").scrollIntoView({ behavior: document.documentElement.classList.contains("modo-leve") ? "auto" : "smooth", block: "start" });
   });
   markGenre("");
   window.PortalMetalContinentes.render(qEl.value);
