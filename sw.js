@@ -10,7 +10,7 @@
    interromper a navegação nem o player. */
 "use strict";
 
-var CACHE_VERSION = "portal-metal-pwa-v1";
+var CACHE_VERSION = "portal-metal-pwa-v2";
 var CACHE_NAME = CACHE_VERSION;
 
 var CORE = [
