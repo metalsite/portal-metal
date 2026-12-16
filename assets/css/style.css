@@ -73,7 +73,7 @@ p{ margin:0; }
   .nav a.opt + .nav-break + a.ext{ margin-left:6px; }
 }
 @media (max-width:640px){
-  /* Menu em duas linhas: marca + seções na primeira, os quatro fã
+  /* Menu em duas linhas: marca + seções na primeira, os seis fã
      sites com borda retangular dividindo a segunda linha inteira */
   .topbar-in{ padding:6px 12px 8px; gap:6px 6px; min-height:0; flex-wrap:wrap; }
   .brand{ font-size:.95rem; }
@@ -986,3 +986,11 @@ section, .cont-session, .country-group, .tband{ scroll-margin-top:calc(var(--top
    inteira): sem esticar o cartão nem o vizinho da grade. */
 .band-sheet .disco-list.album-grid li{ align-self:start; }
 .band-sheet .disco-list.album-grid .album-detail{ flex-basis:auto; width:100%; }
+
+/* Seis fã sites no menu: no celular os links com borda quebram em
+   duas fileiras de três (Cannibal Corpse não cabe numa fileira de
+   seis), sem esconder nenhum e sem estourar a largura. A altura
+   maior do cabeçalho é medida pelo pwa.js (--topbar-h). */
+@media (max-width:640px){
+  header.topbar .nav a.ext{ flex:1 1 30% !important; font-size:.72rem; letter-spacing:.02em; }
+}
