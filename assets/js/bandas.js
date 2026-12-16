@@ -4807,9 +4807,11 @@
     "Slayer": ["https://metalsite.github.io/slayer/", "Abrir o fã site do Slayer"],
     "Kreator": ["https://metalsite.github.io/kreator/", "Abrir o fã site do Kreator"],
     "Pantera": ["https://metalsite.github.io/pantera/", "Abrir o fã site do Pantera"],
-    "Korzus": ["https://metalsite.github.io/korzus/", "Abrir o fã site do Korzus"]
+    "Korzus": ["https://metalsite.github.io/korzus/", "Abrir o fã site do Korzus"],
+    "Helloween": ["https://metalsite.github.io/helloween/", "Abrir o fã site do Helloween"],
+    "Cannibal Corpse": ["https://metalsite.github.io/cannibal-corpse/", "Abrir o fã site do Cannibal Corpse"]
   };
-  var PORTAL_AUDIO = { "Metallica": 1, "Megadeth": 1, "Anthrax": 1, "Exodus": 1, "Sepultura": 1, "Slayer": 1, "Kreator": 1, "Pantera": 1 };
+  var PORTAL_AUDIO = { "Metallica": 1, "Megadeth": 1, "Anthrax": 1, "Exodus": 1, "Sepultura": 1, "Slayer": 1, "Kreator": 1, "Pantera": 1, "Helloween": 1, "Cannibal Corpse": 1 };
   /* Situação apenas onde confirmada; o restante fica "não informado" (§11) */
   var STATUS = {
     "Metallica": "Ativa", "Slayer": "Ativa", "Megadeth": "Ativa", "Anthrax": "Ativa",
@@ -4931,8 +4933,8 @@
     "Primordial — To the Nameless Dead": "dKadNYb3DOQ"
   };
   var COUNTRY_LINKS = {
-    "Estados Unidos": '<a href="https://metalsite.github.io/slayer/" target="_blank" rel="noopener">Fã site do Slayer</a> · <a href="#banda-metallica">Metallica no portal</a>',
-    "Alemanha": '<a href="https://metalsite.github.io/kreator/" target="_blank" rel="noopener">Fã site do Kreator</a>',
+    "Estados Unidos": '<a href="https://metalsite.github.io/slayer/" target="_blank" rel="noopener">Fã site do Slayer</a> · <a href="https://metalsite.github.io/cannibal-corpse/" target="_blank" rel="noopener">Fã site do Cannibal Corpse</a> · <a href="#banda-metallica">Metallica no portal</a>',
+    "Alemanha": '<a href="https://metalsite.github.io/kreator/" target="_blank" rel="noopener">Fã site do Kreator</a> · <a href="https://metalsite.github.io/helloween/" target="_blank" rel="noopener">Fã site do Helloween</a>',
     "Brasil": '<a href="https://metalsite.github.io/korzus/" target="_blank" rel="noopener">Fã site do Korzus</a> · <a href="#banda-sepultura">Sepultura no portal — Beneath the Remains e Arise com player</a>'
   };
   /* Videoclipes oficiais do YouTube, somente de canais oficiais da
@@ -4947,7 +4949,9 @@
     "Slayer": ["https://metalsite.github.io/slayer/", "Videoclipes oficiais no fã site do Slayer"],
     "Kreator": ["https://metalsite.github.io/kreator/", "Videoclipes oficiais no fã site do Kreator"],
     "Pantera": ["https://metalsite.github.io/pantera/", "Videoclipes oficiais no fã site do Pantera"],
-    "Korzus": ["https://metalsite.github.io/korzus/", "Videoclipes oficiais no fã site do Korzus"]
+    "Korzus": ["https://metalsite.github.io/korzus/", "Videoclipes oficiais no fã site do Korzus"],
+    "Helloween": ["https://metalsite.github.io/helloween/", "Videoclipes oficiais no fã site do Helloween"],
+    "Cannibal Corpse": ["https://metalsite.github.io/cannibal-corpse/", "Videoclipes oficiais no fã site do Cannibal Corpse"]
   };
   var CLIPS = {
     "Pantera": [
