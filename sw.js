@@ -10,7 +10,7 @@
    interromper a navegação nem o player. */
 "use strict";
 
-var CACHE_VERSION = "portal-metal-pwa-v2";
+var CACHE_VERSION = "portal-metal-pwa-v3";
 var CACHE_NAME = CACHE_VERSION;
 
 var CORE = [
@@ -29,7 +29,8 @@ var CORE = [
   "assets/icons/icon-192.png",
   "assets/icons/icon-512.png",
   "assets/icons/icon-maskable-512.png",
-  "assets/icons/apple-touch-icon.png"
+  "assets/icons/apple-touch-icon.png",
+  "assets/img/botao-topo.jpg"
 ];
 
 /* Bandeiras nacionais usadas no portal (assets/img/flags/). */

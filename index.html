@@ -950,6 +950,33 @@
       </div>
     </footer>
 
+    <button class="back-top" id="back-top" type="button" aria-label="Voltar ao topo" title="Voltar ao topo">
+      <img src="assets/img/botao-topo.jpg" alt="" width="256" height="256" decoding="async" />
+    </button>
+    <script>
+      /* Botão "voltar ao topo" com o desenho do portal em chamas:
+         aparece depois de ~400px de rolagem, some perto do topo e
+         sobe suave (sem animação para quem prefere movimento reduzido). */
+      (function () {
+        var btn = document.getElementById("back-top");
+        if (!btn) return;
+        var ticking = false;
+        function update() {
+          ticking = false;
+          btn.classList.toggle("show", window.scrollY > 400);
+        }
+        window.addEventListener("scroll", function () {
+          if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+        }, { passive: true });
+        btn.addEventListener("click", function () {
+          var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+          btn.blur();
+        });
+        update();
+      })();
+    </script>
+
     <script src="assets/js/bandas.js"></script>
     <script src="assets/js/player.js"></script>
     <script src="assets/js/continentes.js"></script>
