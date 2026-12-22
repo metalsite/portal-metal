@@ -95,6 +95,16 @@
       slugOf.set(b, s); bySlug[s] = b;
     });
   })();
+  /* Slugs antigos das bandas duplicadas mescladas na auditoria de
+     2026-12-22 continuam resolvendo para a ficha unificada. */
+  [["almora-turquia", "Almôra", "Turquia"], ["almora-turquia-2001", "Almôra", "Turquia"],
+   ["haji-s-kitchen-estados-unidos", "Haji's Kitchen", "Estados Unidos"],
+   ["haji-s-kitchen-estados-unidos-1993", "Haji's Kitchen", "Estados Unidos"],
+   ["dead-brain-cells", "D.B.C.", "Canadá"],
+   ["kublai-khan", "Kublai Khan TX", "Estados Unidos"]].forEach(function (a) {
+    var b = BANDS.filter(function (x) { return x.name === a[1] && x.country === a[2]; })[0];
+    if (b && !bySlug[a[0]]) bySlug[a[0]] = b;
+  });
   var countries = Array.from(new Set(BANDS.map(function (b) { return b.country; })))
     .sort(function (a, b) { return a.localeCompare(b, "pt-BR"); });
   var countryBySlug = {};
@@ -1003,7 +1013,7 @@
     var statsObserver = new IntersectionObserver(function (entries) {
       if (entries.some(function (e) { return e.isIntersecting; })) { computeStats(); statsObserver.disconnect(); }
     }, { rootMargin: "300px" });
-    ["enciclopedia", "editorial", "qualidade"].forEach(function (id) {
+    ["enciclopedia", "dados", "editorial", "qualidade"].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) statsObserver.observe(el);
     });
