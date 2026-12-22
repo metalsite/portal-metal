@@ -1017,3 +1017,44 @@ section, .cont-session, .country-group, .tband{ scroll-margin-top:calc(var(--top
   .back-top{ width:56px; height:56px; right:12px;
     bottom:calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
 }
+
+/* ---------- Auditoria 2026-12-22: nav completa, arquivo do show,
+   índice de clássicos ---------- */
+.nav a{ padding:10px 8px; font-size:.88rem; }
+@media (max-width:1024px){
+  .nav a{ padding:8px 6px; font-size:.8rem; letter-spacing:.08em; }
+  .nav a.ext{ padding:7px 8px; }
+}
+@media (max-width:640px){
+  .nav a{ padding:7px 5px; font-size:.74rem; }
+  .hero{ margin-top:176px; }
+  section, .cont-session, .country-group, .tband{ scroll-margin-top:188px; }
+}
+.show-archive .show-in{ display:block; padding:26px 30px; }
+@media (max-width:860px){ .show-archive .show-in{ padding:22px 20px; } }
+.classic-index{
+  list-style:none; margin:0; padding:0;
+  display:grid; grid-template-columns:repeat(2, 1fr); gap:14px 28px;
+}
+@media (max-width:760px){ .classic-index{ grid-template-columns:1fr; } }
+.classic-index > li{
+  background:var(--bg-2); border:1px solid var(--line); border-radius:14px;
+  padding:16px 18px;
+}
+.classic-band{ text-decoration:none; display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; min-height:36px; }
+.classic-name{
+  font-family:"Metal Mania", cursive; font-size:1.5rem; letter-spacing:.03em; color:var(--ink);
+}
+.classic-band:hover .classic-name{ color:var(--red-ink); }
+.classic-tag{
+  color:var(--red-ink); font-family:"Barlow Condensed", sans-serif; font-weight:600;
+  letter-spacing:.14em; text-transform:uppercase; font-size:.82rem;
+}
+.classic-index ol{ margin:8px 0 0; padding:0; list-style:none; display:grid; gap:4px; color:var(--muted); font-size:.95rem; }
+.classic-index ol b{ color:var(--faint); font-family:"Barlow Condensed", sans-serif; margin-right:6px; }
+@media (max-width:640px){ .nav a.ext{ font-size:.78rem; letter-spacing:.04em; padding:7px 2px; } }
+
+/* Botão de topo fora da árvore visual enquanto está no topo da página;
+   surge (display:block) depois da rolagem, como antes. */
+.back-top{ display:none; }
+.back-top.show{ display:block; }
