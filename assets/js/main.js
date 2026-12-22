@@ -2,8 +2,7 @@
    A navegação entre seções é por âncoras na página única (menu fixo do
    index.html + rolagem suave do style.css), sem recarregar a página.
    Aqui ficam a busca por banda, país ou cidade (que filtra as sessões
-   de continentes.js), o botão de limpar a busca e a contagem regressiva
-   para o show em São Paulo. */
+   de continentes.js) e o botão de limpar a busca. */
 (function () {
   "use strict";
 
@@ -51,26 +50,4 @@
     window.PortalMetalContinentes.abrirBanda(
       btn.getAttribute("data-band"), btn.getAttribute("data-country"));
   });
-
-  /* ---------- Contagem regressiva do show em SP ---------- */
-(function () {
-  var target = new Date("2026-12-17T17:00:00-03:00").getTime();
-  var d = document.getElementById("cd-d"), h = document.getElementById("cd-h"),
-      m = document.getElementById("cd-m"), s = document.getElementById("cd-s");
-  function pad(n) { return (n < 10 ? "0" : "") + n; }
-  function tick() {
-    var diff = target - Date.now();
-    if (diff <= 0) {
-      d.textContent = "0"; h.textContent = "00"; m.textContent = "00"; s.textContent = "00";
-      return;
-    }
-    var days = Math.floor(diff / 86400000);
-    var hours = Math.floor(diff % 86400000 / 3600000);
-    var mins = Math.floor(diff % 3600000 / 60000);
-    var secs = Math.floor(diff % 60000 / 1000);
-    d.textContent = days; h.textContent = pad(hours); m.textContent = pad(mins); s.textContent = pad(secs);
-  }
-  tick();
-  setInterval(tick, 1000);
-})();
 })();
