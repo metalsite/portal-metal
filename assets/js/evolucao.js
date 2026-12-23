@@ -379,6 +379,24 @@
      vivo — que o MusicBrainz derruba com 503 "server busy" em
      janelas de sobrecarga, o que apagava a discografia inteira do
      Fear Factory. Só IDs verificados entram neste mapa. */
+  /* Capas locais prioritárias: arquivos do próprio site, antes de
+     qualquer busca externa. A fonte externa (Cover Art Archive)
+     limita o navegador e já deixou a discografia do Fear Factory
+     0/10 mesmo com as URLs respondendo 200 — capa verificada uma
+     vez não pode depender da rede de novo. Front oficial da edição
+     original, conferidas visualmente em 2026-12-23. */
+  var COVER_LOCAL = {
+    "fear factory|soul of a new machine": "assets/img/capas/fear-factory-soul-of-a-new-machine.jpg",
+    "fear factory|demanufacture": "assets/img/capas/fear-factory-demanufacture.jpg",
+    "fear factory|obsolete": "assets/img/capas/fear-factory-obsolete.jpg",
+    "fear factory|digimortal": "assets/img/capas/fear-factory-digimortal.jpg",
+    "fear factory|archetype": "assets/img/capas/fear-factory-archetype.jpg",
+    "fear factory|transgression": "assets/img/capas/fear-factory-transgression.jpg",
+    "fear factory|mechanize": "assets/img/capas/fear-factory-mechanize.jpg",
+    "fear factory|the industrialist": "assets/img/capas/fear-factory-the-industrialist.jpg",
+    "fear factory|genexus": "assets/img/capas/fear-factory-genexus.jpg",
+    "fear factory|aggression continuum": "assets/img/capas/fear-factory-aggression-continuum.jpg"
+  };
   var COVER_KNOWN = {
     "fear factory|soul of a new machine": "791d8cb4-a819-36b4-8f88-fe488fbec4e6",
     "fear factory|demanufacture": "bb54def1-20ed-3970-a51e-32f03be5a397",
@@ -455,8 +473,14 @@
   function fetchCover(band, album, year) {
     if (liteOn()) return Promise.resolve(null); /* modo leve não busca capa */
     var key = norm(band) + "|" + norm(album);
-    if (COVER_KNOWN[key]) {
-      var known = [rgCover(COVER_KNOWN[key])].concat((COVER_KNOWN_RELEASES[key] || []).map(function (id) {
+    if (COVER_LOCAL[key] || COVER_KNOWN[key]) {
+      var known = [];
+      if (COVER_LOCAL[key]) {
+        known.push({ id: "local:" + key, release: true,
+                     small: COVER_LOCAL[key], large: COVER_LOCAL[key] });
+      }
+      if (COVER_KNOWN[key]) known.push(rgCover(COVER_KNOWN[key]));
+      known = known.concat((COVER_KNOWN_RELEASES[key] || []).map(function (id) {
         return { id: id, release: true,
                  small: "https://coverartarchive.org/release/" + id + "/front-250",
                  large: "https://coverartarchive.org/release/" + id + "/front-500" };
