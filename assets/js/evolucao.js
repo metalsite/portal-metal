@@ -451,7 +451,16 @@
      cachear o negativo. */
   function mbFetch(url, attempt) {
     attempt = attempt || 0;
-    return fetch(url).then(function (r) {
+    /* Sem teto, uma busca pendurada nunca resolve, a fila
+       sequencial para nela e TODAS as capas seguintes ficam em
+       "capa sob demanda…". 12s e vira transitório com retry. */
+    var opts = {};
+    if ("AbortController" in window) {
+      var ctrl = new AbortController();
+      opts.signal = ctrl.signal;
+      setTimeout(function () { try { ctrl.abort(); } catch (err) {} }, 12000);
+    }
+    return fetch(url, opts).then(function (r) {
       if (r.ok) return r.json().then(function (data) { return { data: data }; });
       if ((r.status === 429 || r.status >= 500) && attempt < 2) {
         var wait = 2000 * (attempt + 1);
@@ -551,6 +560,12 @@
       '</small><small class="cover-state">' +
       (liteOn() ? "modo leve: capa desligada" : "capa sob demanda…") + "</small></span>";
   }
+  /* Capa local ou já confirmada na fonte não depende de rede
+     externa nem de rolagem: carrega direto ao abrir a ficha. */
+  function isKnownCover(b, li) {
+    var key = norm(b.name) + "|" + norm(li.getAttribute("data-album-title") || "");
+    return !!(COVER_LOCAL[key] || COVER_KNOWN[key]);
+  }
   function observeCovers(b) {
     if (currentCoverObserver) { currentCoverObserver.disconnect(); currentCoverObserver = null; }
     if (liteOn()) return; /* modo leve: nenhuma capa é buscada */
@@ -560,18 +575,48 @@
       var box = li.querySelector(".album-cover");
       return box && !box.getAttribute("data-cover-done") && !box.querySelector("img");
     });
+    /* Locais/conhecidas: imediato, sem IntersectionObserver e sem
+       entrar na fila sequencial da API externa. Era esse o caminho
+       que deixava o Fear Factory em "capa sob demanda…" para
+       sempre mesmo com os arquivos publicados no próprio site. */
+    var external = [];
+    pending.forEach(function (li) {
+      if (isKnownCover(b, li)) loadCoverInto(li, b);
+      else external.push(li);
+    });
+    if (!external.length) return;
     if (!("IntersectionObserver" in window)) {
-      pending.forEach(function (li) { loadCoverInto(li, b); });
+      external.forEach(function (li) { loadCoverInto(li, b); });
       return;
     }
+    /* A ficha rola dentro de .band-sheet (overflow:auto), não na
+       janela: o observer precisa desse contêiner como raiz, senão
+       o disparo depende do recorte da viewport e pode não vir. */
+    var sheet = document.querySelector(".band-sheet");
     currentCoverObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
         currentCoverObserver.unobserve(en.target);
         loadCoverInto(en.target, b);
       });
-    }, { rootMargin: "200px" });
-    pending.forEach(function (li) { currentCoverObserver.observe(li); });
+    }, { root: sheet || null, rootMargin: "200px" });
+    external.forEach(function (li) { currentCoverObserver.observe(li); });
+    /* Rede de segurança: se o observer não disparar (navegador,
+       contêiner, cache), os cartões já dentro da área visível da
+       ficha carregam mesmo assim — nunca ficam presos no
+       placeholder esperando uma rolagem que já aconteceu. */
+    setTimeout(function () {
+      external.forEach(function (li) {
+        var box = li.querySelector(".album-cover");
+        if (!box || box.getAttribute("data-cover-done") || box.querySelector("img")) return;
+        if (!document.body.contains(li) || liteOn()) return;
+        var r = li.getBoundingClientRect();
+        if (r.bottom > -200 && r.top < window.innerHeight + 200) {
+          if (currentCoverObserver) currentCoverObserver.unobserve(li);
+          loadCoverInto(li, b);
+        }
+      });
+    }, 1200);
   }
   /* Alternar o modo leve com a ficha aberta: volta aos placeholders
      (sem apagar dados) e, ao desligar, as capas voltam sob demanda,
@@ -663,7 +708,13 @@
     }
     var candidate = candidates[index];
     var img = document.createElement("img");
-    img.loading = "lazy"; img.decoding = "async";
+    /* NUNCA "lazy" aqui: a imagem nasce fora do documento e só
+       entra no cartão depois do onload — imagem lazy destacada
+       nunca entra na viewport, o navegador adia o download para
+       sempre e o cartão fica em "capa sob demanda…" (era o bug,
+       inclusive com capa local). Quem decide quando buscar é o
+       gatilho acima; decidido, carrega já. */
+    img.loading = "eager"; img.decoding = "async";
     img.alt = "Capa do álbum " + title + ", de " + b.name;
     var settled = false;
     /* Rede pendurada não pode travar o cartão para sempre: sem
@@ -697,7 +748,7 @@
     var box = li.querySelector(".album-cover");
     if (!box || box.getAttribute("data-cover-done") || liteOn()) return;
     box.setAttribute("data-cover-done", "1");
-    queueCover(function () {
+    function run() {
       if (liteOn()) return Promise.resolve(); /* ligado com a fila andando: não busca */
       return fetchCover(b.name, title, albumYear(li)).then(function (cover) {
         if (!document.body.contains(li) || liteOn()) return;
@@ -705,7 +756,12 @@
         if (cover) tryCoverCandidates(li, b, title, cover.candidates || [cover], 0, false, round);
         else markNoCover(box);
       });
-    });
+    }
+    /* Local/conhecida não usa a API: fora da fila sequencial (que
+       espera 1,1s entre buscas externas e travava até capa do
+       próprio site atrás de buscas de outra banda). */
+    if (isKnownCover(b, li)) run().catch(function () {});
+    else queueCover(run);
   }
   function markNoCover(box) {
     var state = box.querySelector(".cover-state");
@@ -772,7 +828,7 @@
       }
       var candidate = candidates[index];
       var img = document.createElement("img");
-      img.loading = "lazy"; img.decoding = "async";
+      img.loading = "eager"; img.decoding = "async"; /* destacada: lazy nunca carrega (ver tryCoverCandidates) */
       img.alt = "Capa ampliada do álbum " + title + ", de " + b.name;
       var triedSmall = false, settled = false;
       var timer = setTimeout(function () { img.onerror(); }, 15000);
