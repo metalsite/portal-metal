@@ -10,7 +10,7 @@
    interromper a navegação nem o player. */
 "use strict";
 
-var CACHE_VERSION = "portal-metal-pwa-v7";
+var CACHE_VERSION = "portal-metal-pwa-v8";
 var CACHE_NAME = CACHE_VERSION;
 
 var CORE = [
@@ -30,7 +30,19 @@ var CORE = [
   "assets/icons/icon-512.png",
   "assets/icons/icon-maskable-512.png",
   "assets/icons/apple-touch-icon.png",
-  "assets/img/botao-topo.jpg"
+  "assets/img/botao-topo.jpg",
+  /* Capas locais verificadas (Fear Factory): a fonte externa limita
+     o navegador, então a capa mora no site e entra no pré-cache. */
+  "assets/img/capas/fear-factory-soul-of-a-new-machine.jpg",
+  "assets/img/capas/fear-factory-demanufacture.jpg",
+  "assets/img/capas/fear-factory-obsolete.jpg",
+  "assets/img/capas/fear-factory-digimortal.jpg",
+  "assets/img/capas/fear-factory-archetype.jpg",
+  "assets/img/capas/fear-factory-transgression.jpg",
+  "assets/img/capas/fear-factory-mechanize.jpg",
+  "assets/img/capas/fear-factory-the-industrialist.jpg",
+  "assets/img/capas/fear-factory-genexus.jpg",
+  "assets/img/capas/fear-factory-aggression-continuum.jpg"
 ];
 
 /* Bandeiras nacionais usadas no portal (assets/img/flags/). */
