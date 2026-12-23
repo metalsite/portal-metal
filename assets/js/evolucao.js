@@ -373,27 +373,132 @@
       setTimeout(function () { coverBusy = false; pumpCovers(); }, 1100);
     });
   }
-  function fetchCover(band, album) {
+  /* Capas confirmadas na fonte (MusicBrainz + Cover Art Archive,
+     conferidas em 2026-12-22: cada front-250 respondeu 200 com a
+     capa oficial do álbum). Entram direto, sem depender da busca ao
+     vivo — que o MusicBrainz derruba com 503 "server busy" em
+     janelas de sobrecarga, o que apagava a discografia inteira do
+     Fear Factory. Só IDs verificados entram neste mapa. */
+  var COVER_KNOWN = {
+    "fear factory|soul of a new machine": "791d8cb4-a819-36b4-8f88-fe488fbec4e6",
+    "fear factory|demanufacture": "bb54def1-20ed-3970-a51e-32f03be5a397",
+    "fear factory|obsolete": "c24fea88-b29e-307f-b453-09870cb9322f",
+    "fear factory|digimortal": "0fc656d4-474d-3f36-90af-084f3f689b65",
+    "fear factory|archetype": "8afdf2bc-345f-384d-a483-d5a05146f8a1",
+    "fear factory|transgression": "f563f87b-69e6-30ac-bb62-cf48e47f580b",
+    "fear factory|mechanize": "3a6c3bb4-60f5-4840-8809-13cfc0e8cca8",
+    "fear factory|the industrialist": "563fd1ed-5f0c-4e3b-b84d-ac8a07703a7e",
+    "fear factory|genexus": "ce3fe3e8-8d76-4ab9-bbc2-af8e00afefab",
+    "fear factory|aggression continuum": "5ddffd10-2908-4915-88e4-2edbfdf29e4c"
+  };
+  /* Chave insensível a acento, caixa, pontuação e espaços:
+     "Kill ’Em All" casa com "Kill 'Em All", "…And Justice for All"
+     com "And Justice for All", "T.N.T." com "TNT". */
+  function coverKey(s) { return norm(s).replace(/[^a-z0-9]+/g, ""); }
+  /* Título sem sufixos de edição (remaster, deluxe etc.), para a
+     reedição casar com o álbum da ficha sem aceitar outro disco. */
+  function titleCore(s) {
+    var t = norm(s)
+      .replace(/[\(\[][^\)\]]*(remaster|deluxe|expanded|anniversary|bonus|edition|reissue|special|limited|digipak)[^\)\]]*[\)\]]/g, " ")
+      .replace(/\s+-\s+[^-]*(remaster|deluxe|expanded|anniversary|bonus|edition|reissue)[^-]*$/, " ");
+    return coverKey(t);
+  }
+  function artistKey(s) { return coverKey(String(s || "").replace(/^the\s+/i, "")); }
+  function rgCover(id) {
+    return { id: id, small: "https://coverartarchive.org/release-group/" + id + "/front-250",
+             large: "https://coverartarchive.org/release-group/" + id + "/front-500" };
+  }
+  function coverResult(candidates) {
+    if (!candidates.length) return null;
+    return { id: candidates[0].id, small: candidates[0].small, large: candidates[0].large, candidates: candidates };
+  }
+  /* MusicBrainz sob sobrecarga responde 429/503 ("server busy",
+     busca derrubada) e a rede pode falhar: isso é transitório, não
+     "capa inexistente". Tenta de novo com espera crescente
+     (respeitando Retry-After quando legível) e, se persistir,
+     devolve {transient:true} para quem chamou reagendar — sem
+     cachear o negativo. */
+  function mbFetch(url, attempt) {
+    attempt = attempt || 0;
+    return fetch(url).then(function (r) {
+      if (r.ok) return r.json().then(function (data) { return { data: data }; });
+      if ((r.status === 429 || r.status >= 500) && attempt < 2) {
+        var wait = 2000 * (attempt + 1);
+        var retryAfter = Number(r.headers && r.headers.get("Retry-After"));
+        if (retryAfter > 0) wait = Math.min(retryAfter * 1000, 10000);
+        return new Promise(function (res) { setTimeout(res, wait); })
+          .then(function () { return mbFetch(url, attempt + 1); });
+      }
+      if (r.status === 429 || r.status >= 500) return { transient: true };
+      return { data: null };
+    }).catch(function () {
+      if (attempt < 2) {
+        return new Promise(function (res) { setTimeout(res, 2000 * (attempt + 1)); })
+          .then(function () { return mbFetch(url, attempt + 1); });
+      }
+      return { transient: true };
+    });
+  }
+  function fetchCover(band, album, year) {
     if (liteOn()) return Promise.resolve(null); /* modo leve não busca capa */
     var key = norm(band) + "|" + norm(album);
-    if (coverCache.has(key)) return Promise.resolve(coverCache.get(key));
+    if (COVER_KNOWN[key]) return Promise.resolve(coverResult([rgCover(COVER_KNOWN[key])]));
+    if (coverCache.has(key)) {
+      var cached = coverCache.get(key);
+      if (cached && !cached.candidates) cached = coverResult([cached]);
+      return Promise.resolve(cached);
+    }
     var q = 'artist:"' + band.replace(/"/g, "") + '" AND releasegroup:"' + album.replace(/"/g, "") + '"';
-    return fetch("https://musicbrainz.org/ws/2/release-group/?query=" + encodeURIComponent(q) + "&fmt=json&limit=5")
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (data) {
-        var hit = null;
-        if (data && data["release-groups"]) {
-          hit = data["release-groups"].filter(function (rg) {
-            var artist = (rg["artist-credit"] || []).map(function (c) { return c.name || (c.artist && c.artist.name) || ""; }).join(" ");
-            return norm(rg.title) === norm(album) && norm(artist).indexOf(norm(band)) >= 0;
-          })[0] || null;
+    return mbFetch("https://musicbrainz.org/ws/2/release-group/?query=" + encodeURIComponent(q) + "&fmt=json&limit=25")
+      .then(function (res) {
+        if (res.transient) return { transient: true }; /* não cacheia: tenta de novo depois */
+        var hits = [];
+        if (res.data && res.data["release-groups"]) {
+          hits = res.data["release-groups"].filter(function (rg) {
+            var artist = (rg["artist-credit"] || []).map(function (c) {
+              return (c.name || (c.artist && c.artist.name) || "") + (c.joinphrase || " ");
+            }).join(" ");
+            return titleCore(rg.title) === titleCore(album) &&
+              artistKey(artist).indexOf(artistKey(band)) >= 0;
+          }).map(function (rg) {
+            var secondary = rg["secondary-types"] || [];
+            var score = (rg.score || 0) / 100;
+            if (rg["primary-type"] === "Album") score += 3;
+            if (!secondary.length) score += 2;
+            else if (secondary.some(function (t) { return /compilation|live|remix|soundtrack|interview|demo|spokenword/i.test(t); })) score -= 3;
+            if (year && rg["first-release-date"] && Number(rg["first-release-date"].slice(0, 4)) === Number(year)) score += 3;
+            if (norm(rg.title) === norm(album)) score += 2;
+            return { rg: rg, score: score };
+          }).sort(function (a, b) { return b.score - a.score; });
         }
-        var result = hit ? { id: hit.id, small: "https://coverartarchive.org/release-group/" + hit.id + "/front-250",
-                             large: "https://coverartarchive.org/release-group/" + hit.id + "/front-500" } : null;
+        var seen = {}, candidates = [];
+        hits.forEach(function (h) {
+          if (!seen[h.rg.id] && candidates.length < 4) { seen[h.rg.id] = 1; candidates.push(rgCover(h.rg.id)); }
+        });
+        var result = coverResult(candidates);
         coverCache.set(key, result);
         if (result) persistCache(COVER_CACHE_KEY, coverCache, 300);
         return result;
-      }).catch(function () { coverCache.set(key, null); return null; });
+      });
+  }
+  /* Release-group sem front no Cover Art Archive: a arte pode
+     existir só numa edição específica. Busca as releases do grupo
+     marcadas com capa frontal e devolve essas candidatas (edição
+     mais antiga primeiro). */
+  function fetchReleaseCovers(rgId) {
+    return mbFetch("https://musicbrainz.org/ws/2/release/?release-group=" + encodeURIComponent(rgId) + "&fmt=json&limit=25")
+      .then(function (res) {
+        if (res.transient) return { transient: true };
+        var releases = (res.data && res.data.releases) || [];
+        return releases.filter(function (r) {
+          return r["cover-art-archive"] && r["cover-art-archive"].front;
+        }).sort(function (a, b) { return String(a.date || "9999").localeCompare(String(b.date || "9999")); })
+          .slice(0, 4).map(function (r) {
+            return { id: r.id, release: true,
+                     small: "https://coverartarchive.org/release/" + r.id + "/front-250",
+                     large: "https://coverartarchive.org/release/" + r.id + "/front-500" };
+          });
+      });
   }
   function coverPlaceholder(li, b) {
     var title = li.getAttribute("data-album-title") || "";
@@ -464,24 +569,95 @@
     observeCovers(b);
     syncFavButtons();
   }
-  function loadCoverInto(li, b) {
+  function albumYear(li) {
+    var el = li.querySelector(".disco-year");
+    var y = el ? parseInt(el.textContent, 10) : NaN;
+    return isNaN(y) ? null : y;
+  }
+  /* Fonte ocupada não é capa inexistente: reagenda com espera maior
+     e, se esgotar, deixa o cartão pronto para tentar de novo ao
+     reabrir a ficha — nunca grava o selo definitivo por erro
+     transitório. */
+  function coverTransient(li, b, round) {
+    var box = li.querySelector(".album-cover");
+    if (!box) return;
+    var state = box.querySelector(".cover-state");
+    if (round < 2) {
+      if (state) state.textContent = "fontes ocupadas — buscando a capa de novo…";
+      setTimeout(function () {
+        if (!document.body.contains(li) || liteOn()) return;
+        box.removeAttribute("data-cover-done");
+        loadCoverInto(li, b, round + 1);
+      }, 8000 * (round + 1));
+    } else {
+      if (state) state.textContent = "fontes ocupadas no momento — a capa tenta de novo ao reabrir a ficha";
+      box.removeAttribute("data-cover-done");
+    }
+  }
+  /* Tenta cada candidata em ordem: release-groups ranqueados e, se
+     nenhum tiver front, as edições do melhor grupo com capa. Só
+     depois de esgotar tudo entra o selo honesto. */
+  function tryCoverCandidates(li, b, title, candidates, index, triedReleases, round) {
+    var box = li.querySelector(".album-cover");
+    if (!box || !document.body.contains(li) || liteOn()) return;
+    if (index >= candidates.length) {
+      var rg = candidates.filter(function (c) { return !c.release; })[0];
+      if (rg && !triedReleases) {
+        queueCover(function () {
+          if (liteOn()) return Promise.resolve();
+          return fetchReleaseCovers(rg.id).then(function (releases) {
+            if (!document.body.contains(li) || liteOn()) return;
+            if (releases && releases.transient) { coverTransient(li, b, round); return; }
+            if (releases && releases.length) tryCoverCandidates(li, b, title, releases, 0, true, round);
+            else markNoCover(box);
+          });
+        });
+      } else markNoCover(box);
+      return;
+    }
+    var candidate = candidates[index];
+    var img = document.createElement("img");
+    img.loading = "lazy"; img.decoding = "async";
+    img.alt = "Capa do álbum " + title + ", de " + b.name;
+    var settled = false;
+    /* Rede pendurada não pode travar o cartão para sempre: sem
+       load nem erro em 15s, segue para a próxima candidata. */
+    var timer = setTimeout(function () {
+      if (settled) return;
+      settled = true;
+      tryCoverCandidates(li, b, title, candidates, index + 1, triedReleases, round);
+    }, 15000);
+    img.onload = function () {
+      if (settled) return;
+      settled = true; clearTimeout(timer);
+      if (!document.body.contains(li) || liteOn()) return;
+      li.setAttribute("data-cover-large", candidate.large);
+      li.setAttribute("data-cover-small", candidate.small);
+      box.innerHTML = ""; box.appendChild(img);
+      var key = norm(b.name) + "|" + norm(title);
+      coverCache.set(key, coverResult([candidate].concat(candidates.filter(function (c) { return c !== candidate; }))));
+      persistCache(COVER_CACHE_KEY, coverCache, 300);
+    };
+    img.onerror = function () {
+      if (settled) return;
+      settled = true; clearTimeout(timer);
+      tryCoverCandidates(li, b, title, candidates, index + 1, triedReleases, round);
+    };
+    img.src = candidate.small;
+  }
+  function loadCoverInto(li, b, round) {
+    round = round || 0;
     var title = li.getAttribute("data-album-title");
     var box = li.querySelector(".album-cover");
     if (!box || box.getAttribute("data-cover-done") || liteOn()) return;
     box.setAttribute("data-cover-done", "1");
     queueCover(function () {
       if (liteOn()) return Promise.resolve(); /* ligado com a fila andando: não busca */
-      return fetchCover(b.name, title).then(function (cover) {
+      return fetchCover(b.name, title, albumYear(li)).then(function (cover) {
         if (!document.body.contains(li) || liteOn()) return;
-        if (cover) {
-          li.setAttribute("data-cover-large", cover.large);
-          var img = document.createElement("img");
-          img.loading = "lazy"; img.decoding = "async";
-          img.alt = "Capa do álbum " + title + ", de " + b.name;
-          img.onerror = function () { markNoCover(box); };
-          img.src = cover.small;
-          box.innerHTML = ""; box.appendChild(img);
-        } else markNoCover(box);
+        if (cover && cover.transient) { coverTransient(li, b, round); return; }
+        if (cover) tryCoverCandidates(li, b, title, cover.candidates || [cover], 0, false, round);
+        else markNoCover(box);
       });
     });
   }
@@ -517,10 +693,10 @@
     var year = (li.querySelector(".disco-year") || {}).textContent || "";
     var label = (li.querySelector(".disco-label") || {}).textContent || "";
     var large = liteOn() ? null : li.getAttribute("data-cover-large");
+    var small = liteOn() ? null : li.getAttribute("data-cover-small");
     var detail = document.createElement("div");
     detail.className = "album-detail";
     detail.innerHTML =
-      (large ? '<img loading="lazy" decoding="async" alt="Capa ampliada do álbum ' + esc(title) + ", de " + esc(b.name) + '" src="' + esc(large) + '" />' : "") +
       "<div><h4>" + esc(b.name) + " — " + esc(title) + "</h4>" +
       "<p>Álbum de estúdio" + (year ? " · " + esc(year) : "") + (label ? " · " + esc(label) : " · gravadora não informada na base") + "</p>" +
       '<p class="bnote">Use o botão “▶ full album” neste cartão para assistir ao disco completo incorporado. Tracklist detalhada ainda não cadastrada para este álbum na base — nada foi inventado.' +
@@ -531,16 +707,69 @@
     if (coverBtn) coverBtn.setAttribute("aria-expanded", "true");
     syncFavButtons();
     scrollToAlbumDetail(li, detail);
-    if (!large && !liteOn()) queueCover(function () {
-      if (liteOn()) return Promise.resolve();
-      return fetchCover(b.name, title).then(function (cover) {
-        if (cover && document.body.contains(detail) && !liteOn()) {
-          li.setAttribute("data-cover-large", cover.large);
-          var img = document.createElement("img");
-          img.loading = "lazy"; img.alt = "Capa ampliada do álbum " + title + ", de " + b.name;
-          img.src = cover.large;
-          detail.insertBefore(img, detail.firstChild);
+    if (liteOn()) return;
+    /* Capa ampliada com a mesma cadeia de candidatas do cartão:
+       front-500, front-250, próximos release-groups e edições. */
+    function showDetailCover(candidates, index, triedReleases) {
+      if (!document.body.contains(detail) || liteOn()) return;
+      if (index >= candidates.length) {
+        var rg = candidates.filter(function (c) { return !c.release; })[0];
+        if (rg && !triedReleases) {
+          queueCover(function () {
+            if (liteOn()) return Promise.resolve();
+            return fetchReleaseCovers(rg.id).then(function (releases) {
+              if (releases && releases.length) showDetailCover(releases, 0, true);
+            });
+          });
         }
+        return;
+      }
+      var candidate = candidates[index];
+      var img = document.createElement("img");
+      img.loading = "lazy"; img.decoding = "async";
+      img.alt = "Capa ampliada do álbum " + title + ", de " + b.name;
+      var triedSmall = false, settled = false;
+      var timer = setTimeout(function () { img.onerror(); }, 15000);
+      img.onload = function () {
+        if (settled) return;
+        settled = true; clearTimeout(timer);
+        if (!document.body.contains(detail) || liteOn()) return;
+        li.setAttribute("data-cover-large", candidate.large);
+        li.setAttribute("data-cover-small", candidate.small);
+        detail.insertBefore(img, detail.firstChild);
+      };
+      img.onerror = function () {
+        if (settled) return;
+        if (!triedSmall && candidate.small && img.src !== candidate.small) {
+          triedSmall = true;
+          clearTimeout(timer);
+          timer = setTimeout(function () { img.onerror(); }, 15000);
+          img.src = candidate.small;
+        } else {
+          settled = true; clearTimeout(timer);
+          showDetailCover(candidates, index + 1, triedReleases);
+        }
+      };
+      img.src = candidate.large;
+    }
+    if (large) showDetailCover([{ large: large, small: small }], 0, true);
+    else queueCover(function () {
+      if (liteOn()) return Promise.resolve();
+      return fetchCover(b.name, title, albumYear(li)).then(function (cover) {
+        if (!document.body.contains(detail) || liteOn()) return;
+        if (cover && cover.transient) {
+          /* fonte ocupada: uma nova tentativa com espera, sem selo */
+          setTimeout(function () {
+            if (!document.body.contains(detail) || liteOn()) return;
+            queueCover(function () {
+              return fetchCover(b.name, title, albumYear(li)).then(function (again) {
+                if (again && !again.transient) showDetailCover(again.candidates || [again], 0, false);
+              });
+            });
+          }, 8000);
+          return;
+        }
+        if (cover) showDetailCover(cover.candidates || [cover], 0, false);
       });
     });
   }
