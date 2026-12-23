@@ -391,6 +391,19 @@
     "fear factory|genexus": "ce3fe3e8-8d76-4ab9-bbc2-af8e00afefab",
     "fear factory|aggression continuum": "5ddffd10-2908-4915-88e4-2edbfdf29e4c"
   };
+  /* Edições verificadas como candidatas de reserva (front-250
+     respondeu 200 image/jpeg e a capa foi conferida visualmente
+     em 2026-12-23): ao vivo, Transgression e Mechanize caíam no
+     selo "capa não localizada" mesmo com o release-group certo —
+     a imagem do nó do Archive.org falhou uma vez no navegador e,
+     com uma única candidata, a falha transitória virava selo
+     definitivo. Com a edição original (US 2005 / US 2010) e uma
+     segunda edição na cadeia, uma falha isolada não apaga a capa. */
+  var COVER_KNOWN_RELEASES = {
+    "fear factory|transgression": ["3c030cfd-a6d4-49b8-a9cc-ab2b3802e039"],
+    "fear factory|mechanize": ["245deee8-21a2-4065-b441-977e7ab91868",
+                               "8af4fad7-f452-48c7-8e4a-7ada84f1ad64"]
+  };
   /* Chave insensível a acento, caixa, pontuação e espaços:
      "Kill ’Em All" casa com "Kill 'Em All", "…And Justice for All"
      com "And Justice for All", "T.N.T." com "TNT". */
@@ -442,7 +455,14 @@
   function fetchCover(band, album, year) {
     if (liteOn()) return Promise.resolve(null); /* modo leve não busca capa */
     var key = norm(band) + "|" + norm(album);
-    if (COVER_KNOWN[key]) return Promise.resolve(coverResult([rgCover(COVER_KNOWN[key])]));
+    if (COVER_KNOWN[key]) {
+      var known = [rgCover(COVER_KNOWN[key])].concat((COVER_KNOWN_RELEASES[key] || []).map(function (id) {
+        return { id: id, release: true,
+                 small: "https://coverartarchive.org/release/" + id + "/front-250",
+                 large: "https://coverartarchive.org/release/" + id + "/front-500" };
+      }));
+      return Promise.resolve(coverResult(known));
+    }
     if (coverCache.has(key)) {
       var cached = coverCache.get(key);
       if (cached && !cached.candidates) cached = coverResult([cached]);
@@ -609,10 +629,12 @@
             if (!document.body.contains(li) || liteOn()) return;
             if (releases && releases.transient) { coverTransient(li, b, round); return; }
             if (releases && releases.length) tryCoverCandidates(li, b, title, releases, 0, true, round);
+            else if (round < 1) coverTransient(li, b, round); /* falha de imagem pode ser transitória: tenta outra rodada antes do selo */
             else markNoCover(box);
           });
         });
-      } else markNoCover(box);
+      } else if (round < 1 && candidates.length) coverTransient(li, b, round);
+      else markNoCover(box);
       return;
     }
     var candidate = candidates[index];
